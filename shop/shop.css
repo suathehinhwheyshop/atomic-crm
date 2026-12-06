@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Storefront look ("label facts" direction of the plan): ink on white, heavy
+   rules, square corners, and WheyShop's own orange-red as the only accent.
+   Deliberately separate from the CRM theme in src/index.css. */
+@theme {
+  --color-ink: #231f20;
+  --color-paper: #ffffff;
+  --color-brand: #fa4f26;
+  --color-muted: #6b6667;
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  /* No double-tap zoom delay on controls. */
+  a,
+  button,
+  input,
+  textarea {
+    touch-action: manipulation;
+  }
+}

@@ -1,0 +1,97 @@
+# WheyShop storefront (`shop/`)
+
+Customer-facing web shop opened from the WheyShop Zalo Official Account. It replaces
+the third-party Zalo Mini App. The plan, with decisions and phases, is in
+[`docs/plans/zalo-storefront-plan.html`](../docs/plans/zalo-storefront-plan.html).
+
+## Status: phase 0
+
+The app currently serves one page, the **device check** (`device-check/`). It is opened
+inside Zalo on real phones to learn what the in-app browser allows before the shop is
+built: detection of Zalo, load speed, storage between opens, saving a QR image, copying
+text, jumping back to the OA chat, and the link preview. The tester copies a plain-text
+report from the bottom of the page and sends it back.
+
+Three things about that report:
+
+- The Zalo user-agent rule in `device-check/environment.ts` is an assumption until the
+  report confirms it. The report carries the raw user agent and the full address of the
+  page, including whatever Zalo appends to a link.
+- Speed is judged on the **first open** on the device, which is kept in storage: the
+  check list makes the tester reopen the page, and a reopen is faster because the files
+  are cached. The report has both the first open and the current load.
+- An open is counted once per arrival. A reload or a step back in history continues the
+  same open, otherwise storage that only lasts one session would look persistent.
+
+The check "back to the OA chat" needs the OA id in `config.ts`. It is not read from the
+page address on purpose (see the comment there).
+
+## Commands
+
+```bash
+npm run dev:shop       # dev server on http://localhost:5177
+npm run build:shop     # production build into dist-shop/
+npm run preview:shop   # serve the production build locally
+npm run test:unit:app -- shop/   # tests (real browser, see vitest.config.ts)
+```
+
+`build:shop` does not run `tsc`, so a type error elsewhere in the repository cannot
+block a storefront deploy. Types are checked by `npm run typecheck`.
+
+The dev server answers on this machine only and serves nothing outside `shop/` and
+`node_modules/`. To open it from a phone on the same Wi-Fi: `npm run dev:shop -- --host`.
+
+## Layout
+
+| Path | Role |
+|---|---|
+| `index.html` | HTML entry: language, title, link-preview (Open Graph) tags |
+| `main.tsx`, `App.tsx` | Entry point and root component |
+| `crashNotice.ts` | Shows the error instead of a blank page when the app breaks |
+| `shop.css` | Tailwind entry and design tokens, separate from the CRM theme |
+| `config.ts` | Shop-wide settings (Zalo OA id) |
+| `public/` | Files served as-is: logo, favicon, link-preview image, `_headers` |
+| `device-check/` | Phase 0 page, its logic and tests |
+
+Unlike `ops/` and `prototype/`, the storefront uses `shop/` as its Vite root
+(`vite.shop.config.ts`) because it needs its own HTML entry.
+
+## Conventions
+
+- Validate untrusted data (URL parameters, stored values) with `zod/mini`: the full
+  `zod` entry adds about 19 kB gzip to the customer bundle.
+- Customer-facing copy is Vietnamese and lives in `messages.ts` files; code, comments
+  and tests stay in English.
+- The Content Security Policy in `public/_headers` allows the site's own files and
+  nothing else: no inline scripts or styles, no other origin. Widen one source list
+  together with the feature that needs it.
+- Keep `Intl` formatters out of code that runs on page load: building the first one
+  takes tens of milliseconds on a slow phone.
+
+## Hosting: Cloudflare Pages
+
+| Setting | Value |
+|---|---|
+| Build command | `npm run build:shop` |
+| Build output directory | `dist-shop` |
+| Root directory | repository root (default) |
+| Node.js version | read from `.nvmrc` |
+| Build watch paths (include) | `shop/*`, `vite.shop.config.ts`, `package.json`, `package-lock.json` |
+| `SHOP_SITE_URL` (optional variable) | Public `https://` origin once a custom domain is attached, e.g. `https://shop.example.com` |
+
+Pages serves `index.html` for unknown paths as long as the build has no `404.html`,
+which is what client-side routes need. Link-preview tags need absolute URLs: the build
+takes the origin from `SHOP_SITE_URL`, else from the `CF_PAGES_URL` variable Pages
+sets, and fails on a value that is not an `https://` URL.
+
+`public/_headers` sets the security headers on every response and lets phones keep the
+hashed files under `/assets/` for a year. To check after a deploy:
+
+```bash
+curl -sI https://<deployment>/any/unknown/path   # security headers, no long cache
+curl -sI https://<deployment>/assets/<file>.js   # Cache-Control: ... immutable
+```
+
+A bare image opened in its own tab (for example after "Tải ảnh" in a browser that
+ignores downloads) also gets the policy, so Chromium logs that it could not apply its
+own inline styling to that view. The image still shows.

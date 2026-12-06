@@ -1,0 +1,9 @@
+// Numeric id of the WheyShop Zalo Official Account, used for the "back to the
+// chat" link (https://zalo.me/<id>). Empty until the shop owner provides it;
+// the device check then says that this link cannot be tried yet. The id is
+// deliberately not read from the page address: anyone could then hand out a
+// WheyShop link whose chat button opens another account.
+export const ZALO_OA_ID = "";
+
+export const zaloOaChatUrl = (oaId: string): string =>
+  `https://zalo.me/${oaId}`;

@@ -63,5 +63,6 @@ dist-prototype/
 service-account*.json
 *-credentials.json
 dist-ops/
+dist-shop/
 ops-sources.json
 Dockerfile
