@@ -3149,7 +3149,7 @@
       "https://bizweb.dktcdn.net/100/517/390/products/a1-e395658c-244d-4067-b7ca-250fc101c057.jpg",
       "https://bizweb.dktcdn.net/100/517/390/products/tp-cfc5483f-1b23-46a8-bc43-47553ea5d9cf.jpg"
     ],
-    "status": "preorder",
+    "status": "in-stock",
     "preorderFlavors": [],
     "freeShipping": true,
     "soldCount": 2440,
@@ -3183,7 +3183,7 @@
     ],
     "ratingAvg": 5.0,
     "ratingCount": 33,
-    "perkBadge": "Đặt trước"
+    "perkBadge": "Freeship"
   },
   {
     "slug": "dai-chay-bo-the-thao-aonijie-w8109",
@@ -4187,7 +4187,7 @@
     "images": [
       "https://bizweb.dktcdn.net/100/517/390/products/now-vitamin-d3-5000iu-120-vien-f2c739ee-e16f-410f-8118-6ed443a8556f.webp"
     ],
-    "status": "preorder",
+    "status": "in-stock",
     "preorderFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
@@ -4214,7 +4214,7 @@
     ],
     "ratingAvg": 4.5,
     "ratingCount": 11,
-    "perkBadge": "Đặt trước"
+    "perkBadge": "Freeship"
   },
   {
     "slug": "hyper-mass-8-8lbs-4kg",
