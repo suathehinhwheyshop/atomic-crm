@@ -10,7 +10,9 @@ import { Link, useLocation } from "react-router";
 
 import { ZALO_OA_ID, zaloOaChatUrl } from "../config";
 import { formatVnd } from "./format";
+import { LoyaltySheets } from "./LoyaltySheets";
 import { shopMessages } from "./messages";
+import { useLoyalty } from "./useLoyalty";
 import { useShop } from "./useShop";
 
 interface ShopShellProps {
@@ -27,6 +29,7 @@ export function ShopShell({
   stickyBottom,
 }: ShopShellProps) {
   const { summary, lastAddedNotice } = useShop();
+  const { checkinStatus, toast } = useLoyalty();
   const { pathname } = useLocation();
   const oaChatHref = ZALO_OA_ID ? zaloOaChatUrl(ZALO_OA_ID) : "/don-hang";
 
@@ -42,6 +45,19 @@ export function ShopShell({
           {shopMessages.card.addedToast}: {lastAddedNotice}
         </div>
       )}
+
+      {toast !== null && (
+        <div
+          role="status"
+          className={`fixed top-12 left-1/2 z-50 w-[min(22rem,92vw)] -translate-x-1/2 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white shadow-lg ${
+            toast.isVip ? "border border-[#f3d98b] bg-[#5c3d00]" : "bg-ink/95"
+          }`}
+        >
+          {toast.text}
+        </div>
+      )}
+
+      <LoyaltySheets />
 
       <main className="flex-1 pb-24">{children}</main>
 
@@ -123,7 +139,7 @@ export function ShopShell({
 
             <Link
               to="/don-hang"
-              className={`flex flex-col items-center gap-0.5 py-1 ${
+              className={`relative flex flex-col items-center gap-0.5 py-1 ${
                 pathname.startsWith("/don-hang")
                   ? "font-bold text-brand-ink"
                   : "text-muted"
@@ -133,6 +149,12 @@ export function ShopShell({
                 className="h-5 w-5"
                 strokeWidth={pathname.startsWith("/don-hang") ? 2.1 : 1.75}
               />
+              {checkinStatus === "ready" && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1 right-4 h-2 w-2 rounded-full bg-brand"
+                />
+              )}
               <span>{shopMessages.dock.orders}</span>
             </Link>
           </nav>

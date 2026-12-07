@@ -11,11 +11,13 @@ import {
 import { ZALO_OA_ID } from "./config";
 import { DeviceCheckPage } from "./device-check/DeviceCheckPage";
 import type { Diagnostics } from "./device-check/diagnostics";
+import type { KeyValueStore } from "./device-check/stores";
 import { usePageTimings } from "./device-check/timings";
 import { CartPage } from "./storefront/CartPage";
 import { CategoryPage } from "./storefront/CategoryPage";
 import { CheckoutPage } from "./storefront/CheckoutPage";
 import { HomePage } from "./storefront/HomePage";
+import { LoyaltyProvider } from "./storefront/LoyaltyContext";
 import { OrdersPage } from "./storefront/OrdersPage";
 import { ProductPage } from "./storefront/ProductPage";
 import { ShopProvider } from "./storefront/ShopContext";
@@ -24,6 +26,7 @@ import type { ShopStorage } from "./storefront/useShop";
 interface AppProps {
   diagnostics: Diagnostics;
   storage?: ShopStorage;
+  loyaltyStore?: KeyValueStore;
 }
 
 function ScrollToTop() {
@@ -76,12 +79,14 @@ export function ShopRoutes({ diagnostics }: { diagnostics: Diagnostics }) {
   );
 }
 
-export default function App({ diagnostics, storage }: AppProps) {
+export default function App({ diagnostics, storage, loyaltyStore }: AppProps) {
   return (
-    <ShopProvider storage={storage}>
-      <BrowserRouter>
-        <ShopRoutes diagnostics={diagnostics} />
-      </BrowserRouter>
-    </ShopProvider>
+    <LoyaltyProvider store={loyaltyStore}>
+      <ShopProvider storage={storage}>
+        <BrowserRouter>
+          <ShopRoutes diagnostics={diagnostics} />
+        </BrowserRouter>
+      </ShopProvider>
+    </LoyaltyProvider>
   );
 }

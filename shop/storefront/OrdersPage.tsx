@@ -6,10 +6,11 @@ import { ZALO_OA_ID, zaloOaChatUrl } from "../config";
 import { copyText } from "../device-check/clipboard";
 import { BRANCHES } from "./catalog";
 import { formatVnd } from "./format";
+import { WalletCard } from "./LoyaltyWidgets";
 import { shopMessages } from "./messages";
 import { SampleQrSvg } from "./ProductArtwork";
-import { useShop } from "./useShop";
 import { ShopShell } from "./ShopShell";
+import { useShop } from "./useShop";
 
 export function OrdersPage() {
   const { code } = useParams();
@@ -37,6 +38,12 @@ export function OrdersPage() {
           {shopMessages.orders.tabTitle}
         </h1>
       </header>
+
+      {code === undefined && (
+        <div className="px-3.5 pt-4">
+          <WalletCard />
+        </div>
+      )}
 
       {activeOrder === undefined ? (
         <div className="mx-3.5 mt-6 rounded-2xl border border-line bg-card p-6 text-center">

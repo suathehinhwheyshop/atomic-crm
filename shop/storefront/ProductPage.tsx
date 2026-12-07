@@ -1,5 +1,7 @@
 import {
   ArrowLeft,
+  Coins,
+  Crown,
   Gift,
   MessageCircle,
   ShoppingBag,
@@ -24,16 +26,20 @@ import {
   pricePerServing,
   servingSavingsPercent,
 } from "./format";
+import { computeEarnedPoints, computeVipPrice } from "./loyalty";
+import { VipStrip } from "./LoyaltyWidgets";
 import { shopMessages } from "./messages";
 import { ProductArtwork } from "./ProductArtwork";
 import { ProductDetailsSection } from "./ProductDetailsSection";
 import { ShopShell } from "./ShopShell";
+import { useLoyalty } from "./useLoyalty";
 import { useShop } from "./useShop";
 
 export function ProductPage() {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { cart, summary, addItem, saveWsgg30 } = useShop();
+  const { loyalty, openVipSheet } = useLoyalty();
   const product = findProduct(slug ?? "");
   const galleryRef = useRef<HTMLDivElement>(null);
 
@@ -77,10 +83,20 @@ export function ProductPage() {
     product.sizes.find((size) => size.id === selectedSizeId) ??
     product.sizes[product.sizes.length - 1];
   const baseSize = product.sizes[0];
+  const isClearance = product.group === "clearance";
+  const showVipPrice = loyalty.isVip && !isClearance;
+  const displayPrice = showVipPrice
+    ? computeVipPrice(activeSize.price, isClearance)
+    : activeSize.price;
+  const strikePrice = showVipPrice
+    ? activeSize.price
+    : activeSize.compareAtPrice;
+  const vipSaved = Math.max(0, activeSize.price - displayPrice);
+  const estEarn = isClearance ? 0 : computeEarnedPoints(displayPrice);
   const offPct = discountPercent(activeSize.price, activeSize.compareAtPrice);
-  const perServing = pricePerServing(activeSize.price, activeSize.servings);
+  const perServing = pricePerServing(displayPrice, activeSize.servings);
   const isCouponSaved = cart.savedCoupon === COUPON_WSGG30.code;
-  const canUseWsgg30 = activeSize.price >= COUPON_WSGG30.minSubtotal;
+  const canUseWsgg30 = displayPrice >= COUPON_WSGG30.minSubtotal;
   const activeFlavor = selectedFlavor || product.flavors[0] || "";
   const isPreorder = isFlavorPreorder(product, activeFlavor);
   const effectiveGift: GiftOption = product.hasShakerGift ? giftChoice : "none";
@@ -267,21 +283,63 @@ export function ProductPage() {
           </div>
         )}
 
+        {!isClearance && (
+          <div className="mb-3">
+            {showVipPrice ? (
+              <button
+                type="button"
+                onClick={openVipSheet}
+                className="flex w-full items-center justify-between gap-2 rounded-xl border border-[#f3d98b] bg-[#fef7e0] px-3 py-2 text-left text-xs text-[#6b4700]"
+              >
+                <span className="inline-flex items-center gap-1.5">
+                  <Crown className="h-3.5 w-3.5 text-[#9a6700]" />
+                  <strong className="text-[#9a6700]">Giá VIP WheyShop</strong>
+                  {vipSaved > 0 && (
+                    <span>(tiết kiệm {formatVnd(vipSaved)})</span>
+                  )}
+                </span>
+                <span className="font-semibold">{loyalty.vipPhone}</span>
+              </button>
+            ) : (
+              <VipStrip compact />
+            )}
+          </div>
+        )}
+
         <div className="flex flex-wrap items-baseline gap-2">
-          <strong className="text-2xl font-extrabold tracking-tight text-brand">
-            {formatVnd(activeSize.price)}
+          <strong
+            className={`text-2xl font-extrabold tracking-tight tabular-nums ${
+              showVipPrice ? "text-[#9a6700]" : "text-brand"
+            }`}
+          >
+            {formatVnd(displayPrice)}
           </strong>
-          {activeSize.compareAtPrice !== undefined && (
-            <s className="text-sm text-muted">
-              {formatVnd(activeSize.compareAtPrice)}
+          {strikePrice !== undefined && (
+            <s className="text-sm text-muted tabular-nums">
+              {formatVnd(strikePrice)}
             </s>
           )}
-          {offPct !== null && (
-            <span className="rounded-md bg-paper px-1.5 py-0.5 text-xs font-bold text-ink">
-              -{offPct}%
+          {showVipPrice ? (
+            <span className="rounded-full border border-[#f3d98b] bg-[#fef7e0] px-2 py-0.5 text-[10.5px] font-extrabold text-[#9a6700]">
+              GIÁ VIP
             </span>
+          ) : (
+            offPct !== null && (
+              <span className="rounded-md bg-paper px-1.5 py-0.5 text-xs font-bold text-ink">
+                -{offPct}%
+              </span>
+            )
           )}
         </div>
+
+        {estEarn > 0 && (
+          <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-good-weak px-2.5 py-1 text-[11.5px] font-semibold text-good">
+            <Coins className="h-3.5 w-3.5 shrink-0" />
+            <span>
+              Tích +{formatVnd(estEarn)} điểm (1%) khi hoàn tất · Đổi tối đa 10%
+            </span>
+          </div>
+        )}
 
         <h1 className="mt-1.5 text-[17px] leading-snug font-bold text-ink">
           {product.name}

@@ -1,4 +1,4 @@
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { ArrowLeft, Coins, Crown, Lock, ShieldCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
 
@@ -11,20 +11,35 @@ import {
   type PaymentMethod,
 } from "./cart";
 import { formatVnd } from "./format";
+import {
+  computeEarnedPoints,
+  computeMaxRedeemablePoints,
+  computeVipPrice,
+} from "./loyalty";
 import { shopMessages } from "./messages";
 import { ShopShell } from "./ShopShell";
+import { useLoyalty } from "./useLoyalty";
 import { useShop } from "./useShop";
 
 export function CheckoutPage() {
   const navigate = useNavigate();
   const { summary, orders, placeOrder } = useShop();
+  const {
+    loyalty,
+    totalBalance,
+    openZaloSheet,
+    deactivateVip,
+    recordOrderPoints,
+  } = useLoyalty();
   const lastOrder = orders[0];
   const hasSavedRecipient =
     lastOrder !== undefined &&
     lastOrder.phone.length > 0 &&
     lastOrder.customerName.length > 0;
 
-  const [phone, setPhone] = useState(() => lastOrder?.phone ?? "");
+  const [phone, setPhone] = useState(
+    () => (loyalty.isVip ? loyalty.vipPhone : lastOrder?.phone) ?? "",
+  );
   const [customerName, setCustomerName] = useState(
     () => lastOrder?.customerName ?? "",
   );
@@ -37,8 +52,9 @@ export function CheckoutPage() {
   );
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("qr");
   const [note, setNote] = useState("");
+  const [usePoints, setUsePoints] = useState(true);
   const [isEditingRecipient, setIsEditingRecipient] = useState(
-    () => !hasSavedRecipient,
+    () => !hasSavedRecipient || loyalty.isVip,
   );
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [placedOrderCode, setPlacedOrderCode] = useState<string | null>(null);
@@ -51,10 +67,50 @@ export function CheckoutPage() {
     return <Navigate to="/gio-hang" replace />;
   }
 
+  const hasClearanceItem = summary.lines.some(
+    (line) => line.product.group === "clearance",
+  );
+  const vipSavings = loyalty.isVip
+    ? summary.lines.reduce((sum, line) => {
+        if (line.product.group === "clearance") return sum;
+        const vipUnit = computeVipPrice(line.size.price, false);
+        return (
+          sum + Math.max(0, line.size.price - vipUnit) * line.item.quantity
+        );
+      }, 0)
+    : 0;
+  const clearanceSubtotal = summary.lines.reduce(
+    (sum, line) =>
+      line.product.group === "clearance" ? sum + line.lineTotal : sum,
+    0,
+  );
+  const eligibleAfterPromo = Math.max(
+    0,
+    summary.total - clearanceSubtotal - vipSavings,
+  );
+  const maxRedeemable = computeMaxRedeemablePoints(
+    eligibleAfterPromo,
+    totalBalance,
+  );
+  const pointsDiscount = loyalty.isZaloLinked && usePoints ? maxRedeemable : 0;
+  const finalTotal = Math.max(0, summary.total - vipSavings - pointsDiscount);
+  const estEarn = computeEarnedPoints(
+    Math.max(0, eligibleAfterPromo - pointsDiscount),
+  );
+  const effectivePhone = loyalty.isVip ? loyalty.vipPhone : phone;
+
+  const handleTogglePoints = () => {
+    if (!loyalty.isZaloLinked) {
+      openZaloSheet();
+      return;
+    }
+    setUsePoints((prev) => !prev);
+  };
+
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
     const draft: CheckoutDraft = {
-      phone,
+      phone: effectivePhone,
       customerName,
       deliveryMode,
       address,
@@ -70,6 +126,13 @@ export function CheckoutPage() {
     }
 
     const created = placeOrder(draft);
+    if (loyalty.isZaloLinked && (pointsDiscount > 0 || estEarn > 0)) {
+      recordOrderPoints({
+        orderCode: created.code,
+        redeemedPoints: pointsDiscount,
+        earnedPoints: estEarn,
+      });
+    }
     setPlacedOrderCode(created.code);
   };
 
@@ -83,8 +146,8 @@ export function CheckoutPage() {
           )}{" "}
           · 0đ ship
         </span>
-        <strong className="text-lg font-extrabold text-brand">
-          {formatVnd(summary.total)}
+        <strong className="text-lg font-extrabold text-brand tabular-nums">
+          {formatVnd(finalTotal)}
         </strong>
       </div>
       <button
@@ -153,20 +216,46 @@ export function CheckoutPage() {
               <div>
                 <label
                   htmlFor="checkout-phone"
-                  className="mb-1 block text-xs font-semibold text-muted"
+                  className="mb-1 flex items-center gap-1 text-xs font-semibold text-muted"
                 >
-                  {shopMessages.checkout.phoneLabel}
+                  <span>{shopMessages.checkout.phoneLabel}</span>
+                  {loyalty.isVip && (
+                    <span className="inline-flex items-center gap-0.5 text-[#9a6700]">
+                      <Lock className="h-3 w-3" />
+                      (Khoá theo SĐT VIP)
+                    </span>
+                  )}
                 </label>
                 <input
                   id="checkout-phone"
                   type="tel"
                   inputMode="tel"
                   autoComplete="tel"
-                  value={phone}
+                  readOnly={loyalty.isVip}
+                  value={effectivePhone}
                   onChange={(event) => setPhone(event.target.value)}
                   placeholder={shopMessages.checkout.phonePlaceholder}
-                  className="h-11 w-full rounded-xl bg-paper px-3.5 text-base font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-muted focus:ring-2 focus:ring-ink/15 focus:outline-none"
+                  className={`h-11 w-full rounded-xl px-3.5 text-base font-medium focus:outline-none ${
+                    loyalty.isVip
+                      ? "border border-[#f3d98b] bg-[#fef7e0] font-bold text-[#5c3d00]"
+                      : "bg-paper text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-muted focus:ring-2 focus:ring-ink/15"
+                  }`}
                 />
+                {loyalty.isVip && (
+                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-[#7c5300]">
+                    <span>Đơn Giá VIP bắt buộc giao đúng SĐT VIP.</span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        deactivateVip();
+                        setPhone("");
+                      }}
+                      className="shrink-0 font-bold text-brand-ink underline"
+                    >
+                      Đặt hộ (giá thường)
+                    </button>
+                  </div>
+                )}
                 {errors.phone !== undefined && (
                   <p role="alert" className="mt-1 text-xs text-red-600">
                     {shopMessages.checkout.phoneError}
@@ -354,6 +443,81 @@ export function CheckoutPage() {
               className="h-11 w-full rounded-xl bg-paper px-3.5 text-base text-ink placeholder:text-[15px] placeholder:text-muted focus:ring-2 focus:ring-ink/15 focus:outline-none"
             />
           </div>
+        </section>
+
+        {/* Loyalty points toggle + summary */}
+        <section className="rounded-2xl border border-line bg-card p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5 text-sm font-extrabold text-ink">
+                <Coins className="h-4 w-4 text-brand" />
+                <span>Dùng điểm WheyShop trừ tiền</span>
+              </div>
+              <p className="mt-0.5 text-[11.5px] text-muted">
+                {loyalty.isZaloLinked
+                  ? `Số dư ${formatVnd(totalBalance)} · Tối đa đơn này: ${formatVnd(maxRedeemable)} (≤ 10%, trần 100k)`
+                  : "Đăng nhập Zalo 1 chạm để kiểm tra và dùng điểm"}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={loyalty.isZaloLinked && usePoints}
+              aria-label="Dùng điểm WheyShop trừ tiền"
+              onClick={handleTogglePoints}
+              className={`relative h-6.5 w-11 shrink-0 rounded-full transition-colors ${
+                loyalty.isZaloLinked && usePoints ? "bg-brand" : "bg-[#d5d3dc]"
+              }`}
+            >
+              <span
+                className={`block h-5 w-5 rounded-full bg-white shadow-xs transition-transform ${
+                  loyalty.isZaloLinked && usePoints
+                    ? "translate-x-5"
+                    : "translate-x-0.5"
+                }`}
+              />
+            </button>
+          </div>
+
+          {hasClearanceItem && (
+            <p className="mt-2 rounded-lg bg-paper px-2.5 py-1.5 text-[11px] text-muted">
+              Lưu ý: Sản phẩm <strong>Hàng thanh lý</strong> không áp dụng tích
+              điểm và không tính vào hạn mức đổi điểm.
+            </p>
+          )}
+
+          <dl className="mt-3 space-y-1.5 border-t border-line pt-3 text-xs">
+            {vipSavings > 0 && (
+              <div className="flex justify-between font-semibold text-[#9a6700]">
+                <dt className="inline-flex items-center gap-1">
+                  <Crown className="h-3.5 w-3.5" />
+                  Ưu đãi Giá VIP
+                </dt>
+                <dd className="tabular-nums">-{formatVnd(vipSavings)}</dd>
+              </div>
+            )}
+            {pointsDiscount > 0 && (
+              <div className="flex justify-between font-semibold text-good">
+                <dt>Trừ điểm WheyShop</dt>
+                <dd className="tabular-nums">-{formatVnd(pointsDiscount)}</dd>
+              </div>
+            )}
+            <div className="flex justify-between font-bold text-ink">
+              <dt>Tổng thanh toán</dt>
+              <dd className="text-brand tabular-nums">
+                {formatVnd(finalTotal)}
+              </dd>
+            </div>
+          </dl>
+
+          {estEarn > 0 && (
+            <div className="mt-2.5 flex items-center justify-center gap-1.5 rounded-xl bg-good-weak px-3 py-2 text-[11.5px] font-bold text-good">
+              <Coins className="h-3.5 w-3.5 shrink-0" />
+              <span>
+                Điểm thưởng chờ nhận (+1% hàng chính): +{formatVnd(estEarn)}
+              </span>
+            </div>
+          )}
         </section>
 
         <div className="flex items-start gap-2 rounded-xl border border-line bg-[#fafafa] px-3.5 py-2.5 text-xs text-muted">

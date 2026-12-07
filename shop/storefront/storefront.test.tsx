@@ -5,6 +5,7 @@ import { render } from "vitest-browser-react";
 import { ShopRoutes } from "../App";
 import type { Diagnostics } from "../device-check/diagnostics";
 import { memoryStore } from "../device-check/memoryStore";
+import { LoyaltyProvider } from "./LoyaltyContext";
 import { ShopProvider } from "./ShopContext";
 
 const TEST_DIAGNOSTICS: Diagnostics = {
@@ -26,11 +27,13 @@ const renderStorefront = async (initialPath = "/") => {
     orders: memoryStore(),
   };
   return render(
-    <ShopProvider storage={storage}>
-      <MemoryRouter initialEntries={[initialPath]}>
-        <ShopRoutes diagnostics={TEST_DIAGNOSTICS} />
-      </MemoryRouter>
-    </ShopProvider>,
+    <LoyaltyProvider store={memoryStore()}>
+      <ShopProvider storage={storage}>
+        <MemoryRouter initialEntries={[initialPath]}>
+          <ShopRoutes diagnostics={TEST_DIAGNOSTICS} />
+        </MemoryRouter>
+      </ShopProvider>
+    </LoyaltyProvider>,
   );
 };
 
@@ -120,6 +123,34 @@ describe("Phase 1 storefront flow", () => {
     await expect
       .element(screen.getByText("Nguyên bản"))
       .not.toBeInTheDocument();
+  });
+
+  it("supports daily check-in via 1-tap Zalo sheet and VIP phone activation", async () => {
+    const screen = await renderStorefront("/");
+
+    // Tapping check-in before Zalo link opens the 1-tap Zalo sheet.
+    await screen.getByRole("button", { name: "Điểm danh" }).click();
+    await expect
+      .element(
+        screen.getByRole("dialog", { name: "Đăng nhập nhanh bằng Zalo" }),
+      )
+      .toBeVisible();
+
+    await screen
+      .getByRole("button", { name: "Tiếp tục bằng Zalo (1 chạm)" })
+      .click();
+
+    // Check-in card collapses into a single green confirmation bar.
+    await expect
+      .element(screen.getByText(/Đã điểm danh hôm nay \(\+2\.000đ\)/))
+      .toBeVisible();
+
+    // Activate VIP pricing using a valid Vietnamese mobile number.
+    await screen.getByRole("button", { name: /Nhập SĐT mở Giá VIP/ }).click();
+    await screen.getByLabelText("Số điện thoại VIP").fill("0912345678");
+    await screen.getByRole("button", { name: "Kiểm tra & mở Giá VIP" }).click();
+
+    await expect.element(screen.getByText(/Đang hiện Giá VIP/)).toBeVisible();
   });
 
   it("keeps the phase 0 device check reachable at /device-check", async () => {

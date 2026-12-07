@@ -3,8 +3,10 @@ import { Link } from "react-router";
 
 import { findSize, type Product } from "./catalog";
 import { discountPercent, formatVnd, pricePerServing } from "./format";
+import { computeVipPrice } from "./loyalty";
 import { shopMessages } from "./messages";
 import { ProductArtwork } from "./ProductArtwork";
+import { useLoyalty } from "./useLoyalty";
 import { useShop } from "./useShop";
 
 interface ProductCardProps {
@@ -14,9 +16,18 @@ interface ProductCardProps {
 
 export function ProductCard({ product, compact = false }: ProductCardProps) {
   const { addItem } = useShop();
+  const { loyalty } = useLoyalty();
   const defaultSize = findSize(product);
+  const isClearance = product.group === "clearance";
+  const showVipPrice = loyalty.isVip && !isClearance;
+  const displayPrice = showVipPrice
+    ? computeVipPrice(defaultSize.price, isClearance)
+    : defaultSize.price;
+  const strikePrice = showVipPrice
+    ? defaultSize.price
+    : defaultSize.compareAtPrice;
   const offPct = discountPercent(defaultSize.price, defaultSize.compareAtPrice);
-  const perServing = pricePerServing(defaultSize.price, defaultSize.servings);
+  const perServing = pricePerServing(displayPrice, defaultSize.servings);
   const isPreorder = product.status === "preorder";
 
   const handleQuickAdd = () => {
@@ -95,13 +106,22 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
         </Link>
 
         <div className="mt-1.5 flex flex-col">
-          <strong className="text-[15px] leading-5 font-extrabold tracking-tight text-brand tabular-nums">
-            {formatVnd(defaultSize.price)}
-          </strong>
-          <span className="min-h-[15px] text-[11px] leading-[15px] text-muted/80 tabular-nums">
-            {defaultSize.compareAtPrice !== undefined && (
-              <s>{formatVnd(defaultSize.compareAtPrice)}</s>
+          <div className="flex items-center gap-1">
+            <strong
+              className={`text-[15px] leading-5 font-extrabold tracking-tight tabular-nums ${
+                showVipPrice ? "text-[#9a6700]" : "text-brand"
+              }`}
+            >
+              {formatVnd(displayPrice)}
+            </strong>
+            {showVipPrice && (
+              <span className="rounded-full border border-[#f3d98b] bg-[#fef7e0] px-1.5 py-0.5 text-[9.5px] leading-none font-extrabold text-[#9a6700]">
+                VIP
+              </span>
             )}
+          </div>
+          <span className="min-h-[15px] text-[11px] leading-[15px] text-muted/80 tabular-nums">
+            {strikePrice !== undefined && <s>{formatVnd(strikePrice)}</s>}
           </span>
         </div>
 

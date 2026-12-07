@@ -12,6 +12,7 @@ import {
   productsByIds,
   type HomeSectionKey,
 } from "./catalog";
+import { CheckinWidget, VipStrip } from "./LoyaltyWidgets";
 import { shopMessages } from "./messages";
 import { ProductCard } from "./ProductCard";
 import { ShopShell } from "./ShopShell";
@@ -266,6 +267,13 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
             {shopMessages.sections.dealsSubtitle}
           </p>
         </section>
+      )}
+
+      {!dealsOnly && (
+        <>
+          <CheckinWidget />
+          <VipStrip />
+        </>
       )}
 
       <section className="mx-3.5 mt-3 flex items-stretch overflow-hidden rounded-xl border border-line bg-card">
