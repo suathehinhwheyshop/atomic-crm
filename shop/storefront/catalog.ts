@@ -224,11 +224,15 @@ export const HOME_SECTION_ORDER: readonly HomeSectionKey[] = [
   "thanh_ly",
 ];
 
+export const MAIN_PRODUCTS_COUNT = PRODUCTS.filter(
+  (product) => product.group === "main",
+).length;
+
 export const DEALS_SECTION_ORDER: readonly HomeSectionKey[] = [
   "flash_sale",
   "dat_truoc",
-  "thanh_ly",
   "combo",
+  "thanh_ly",
 ];
 
 export const CART_UPSELL_SLUG = "now-omega-3-90-vien";

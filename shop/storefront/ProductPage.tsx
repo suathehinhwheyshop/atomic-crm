@@ -2,8 +2,8 @@ import {
   ArrowLeft,
   Gift,
   MessageCircle,
-  ShieldCheck,
   ShoppingBag,
+  Star,
   X,
   ZoomIn,
 } from "lucide-react";
@@ -15,6 +15,7 @@ import {
   COUPON_WSGG30,
   SHAKER_GIFT,
   findProduct,
+  isFlavorPreorder,
   type GiftOption,
 } from "./catalog";
 import {
@@ -26,7 +27,6 @@ import {
 import { shopMessages } from "./messages";
 import { ProductArtwork } from "./ProductArtwork";
 import { ProductDetailsSection } from "./ProductDetailsSection";
-import { splitProductFacts } from "./productFacts";
 import { ShopShell } from "./ShopShell";
 import { useShop } from "./useShop";
 
@@ -81,15 +81,13 @@ export function ProductPage() {
   const perServing = pricePerServing(activeSize.price, activeSize.servings);
   const isCouponSaved = cart.savedCoupon === COUPON_WSGG30.code;
   const canUseWsgg30 = activeSize.price >= COUPON_WSGG30.minSubtotal;
+  const activeFlavor = selectedFlavor || product.flavors[0] || "";
+  const isPreorder = isFlavorPreorder(product, activeFlavor);
+  const effectiveGift: GiftOption = product.hasShakerGift ? giftChoice : "none";
 
-  const { servingTitle, highlights, remainingFacts } = splitProductFacts(
-    product.labelFacts,
-    activeSize.servings,
-  );
-  const labelImage =
-    product.images.length > 1
-      ? product.images[product.images.length - 1]
-      : undefined;
+  const hasRating =
+    product.ratingAvg !== undefined && (product.ratingCount ?? 0) > 0;
+  const hasSold = product.soldCount > 0;
 
   const scrollToImage = (idx: number) => {
     setActiveImageIdx(idx);
@@ -110,17 +108,11 @@ export function ProductPage() {
     }
   };
 
-  const effectiveGift: GiftOption = product.hasShakerGift ? giftChoice : "none";
-  const isPreorder =
-    product.status === "preorder" ||
-    (product.status === "mixed" &&
-      product.preorderFlavors.includes(selectedFlavor));
-
   const handleAddToCart = () => {
     addItem({
       slug: product.slug,
       sizeId: activeSize.id,
-      flavor: selectedFlavor || product.flavors[0] || "",
+      flavor: activeFlavor,
       gift: effectiveGift,
       productLabel: product.shortName,
     });
@@ -295,23 +287,38 @@ export function ProductPage() {
           {product.name}
         </h1>
 
+        {(hasRating || hasSold) && (
+          <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-muted">
+            {hasRating && (
+              <span className="inline-flex items-center gap-1 font-semibold text-ink">
+                <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                {product.ratingAvg!.toFixed(1)} ({product.ratingCount})
+              </span>
+            )}
+            {hasRating && hasSold && <span aria-hidden="true">·</span>}
+            {hasSold && (
+              <span>{shopMessages.card.sold(product.soldCount)}</span>
+            )}
+          </p>
+        )}
+
         {isPreorder && (
-          <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-brand-weak px-2.5 py-1 text-xs font-semibold text-brand-ink">
+          <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">
             <span>{shopMessages.product.preorderBadge}</span>
-            <span className="font-normal text-ink">
+            <span className="font-medium text-ink">
               · {shopMessages.product.preorderNote}
             </span>
           </div>
         )}
 
-        <p className="mt-1.5 text-xs text-muted">
-          {perServing !== null
-            ? shopMessages.product.perServingLine(
-                formatVnd(perServing),
-                product.proteinPerServing,
-              )
-            : `${product.brand} · ${shopMessages.product.authenticBadge}`}
-        </p>
+        {perServing !== null && (
+          <p className="mt-1.5 text-xs text-muted">
+            {shopMessages.product.perServingLine(
+              formatVnd(perServing),
+              product.proteinPerServing,
+            )}
+          </p>
+        )}
 
         {canUseWsgg30 && (
           <div className="mt-3 flex items-center justify-between rounded-xl bg-brand-weak px-3 py-2 text-xs">
@@ -383,17 +390,15 @@ export function ProductPage() {
         )}
 
         <div className="mt-4 border-t border-line pt-3.5">
-          <div className="flex items-baseline justify-between gap-2 text-xs">
-            <strong className="text-ink">
-              {shopMessages.product.flavorHeading}
-            </strong>
-            <span className="truncate font-medium text-good">
-              Còn hàng · HN · Vinh · ĐN · HCM
-            </span>
-          </div>
+          <strong className="block text-xs text-ink">
+            {shopMessages.product.flavorHeading}
+          </strong>
           <div className="mt-2 flex flex-wrap gap-1.5">
             {product.flavors.map((flavor) => {
-              const isSelected = flavor === selectedFlavor;
+              const isSelected = flavor === activeFlavor;
+              const flavorPreorder =
+                product.status === "mixed" &&
+                product.preorderFlavors.includes(flavor);
               return (
                 <button
                   key={flavor}
@@ -406,6 +411,7 @@ export function ProductPage() {
                   }`}
                 >
                   {flavor}
+                  {flavorPreorder && ` (${shopMessages.product.preorderBadge})`}
                 </button>
               );
             })}
@@ -454,101 +460,6 @@ export function ProductPage() {
           </div>
         )}
       </div>
-
-      {/* Nutrition Breakdown + Label Photo */}
-      {(highlights.length > 0 || remainingFacts.length > 0) && (
-        <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-4">
-          <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-sm font-extrabold text-ink">
-              {servingTitle !== null
-                ? `Trong mỗi khẩu phần (${servingTitle})`
-                : shopMessages.product.labelFactsHeading}
-            </h2>
-            <span className="text-[11px] text-muted">Theo nhãn hãng</span>
-          </div>
-
-          {highlights.length > 0 && (
-            <div className="mt-3 grid grid-cols-4 gap-1.5 text-center">
-              {highlights.map((item) => (
-                <div
-                  key={item.label}
-                  className="rounded-xl bg-[#f7f7f8] px-1.5 py-2.5"
-                >
-                  <div
-                    className={`text-[15px] leading-tight font-extrabold ${
-                      item.accent === "brand"
-                        ? "text-brand"
-                        : item.accent === "good"
-                          ? "text-good"
-                          : "text-ink"
-                    }`}
-                  >
-                    {item.value}
-                  </div>
-                  <div className="mt-1 text-[10.5px] font-medium text-muted">
-                    {item.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {remainingFacts.length > 0 && (
-            <div
-              className={`mt-3 border-t border-line pt-3 ${
-                labelImage !== undefined
-                  ? "grid grid-cols-[1fr_5.25rem] items-start gap-3"
-                  : ""
-              }`}
-            >
-              <dl className="space-y-1.5 text-xs">
-                {remainingFacts.map((fact) => (
-                  <div key={fact.label} className="flex justify-between gap-2">
-                    <dt className="text-muted">{fact.label}</dt>
-                    <dd className="text-right font-semibold text-ink">
-                      {fact.value}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-
-              {labelImage !== undefined && (
-                <button
-                  type="button"
-                  onClick={() => setZoomedImage(labelImage)}
-                  className="overflow-hidden rounded-xl border border-line bg-[#f7f7f8] p-1 text-center active:opacity-80"
-                >
-                  <img
-                    src={labelImage}
-                    alt="Ảnh nhãn thành phần"
-                    loading="lazy"
-                    className="h-18 w-full rounded-lg object-cover"
-                  />
-                  <span className="mt-1 block text-[10px] font-semibold text-ink">
-                    Ảnh nhãn gốc
-                  </span>
-                </button>
-              )}
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* Authenticity badge + full details from ProductDetailsSection */}
-      <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-4 text-xs leading-relaxed">
-        <div className="flex items-center gap-1.5 text-sm font-extrabold text-good">
-          <ShieldCheck className="h-4 w-4" />
-          Nguồn gốc &amp; Cam kết WheyShop
-        </div>
-        <dl className="mt-2.5 grid grid-cols-[5.5rem_1fr] gap-x-2 gap-y-1.5">
-          <dt className="text-muted">Thương hiệu</dt>
-          <dd className="font-semibold text-ink">{product.brand}</dd>
-          <dt className="text-muted">Phân phối</dt>
-          <dd className="text-ink">
-            WheyShop · đủ tem phụ &amp; hoá đơn chính hãng
-          </dd>
-        </dl>
-      </section>
 
       <ProductDetailsSection product={product} />
 

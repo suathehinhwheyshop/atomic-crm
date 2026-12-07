@@ -1,9 +1,9 @@
 import { Check, ChevronDown, FileCheck2, Star } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { Link } from "react-router";
 import * as z from "zod/mini";
 
-import { productsByIds, type Product } from "./catalog";
+import { productsByIds, type LabelFact, type Product } from "./catalog";
 import { shopMessages } from "./messages";
 import { ProductCard } from "./ProductCard";
 
@@ -78,7 +78,15 @@ const isSafeImageUrl = (src: string): boolean =>
 const isSafeInternalPath = (to?: string): to is string =>
   to !== undefined && to.startsWith("/san-pham/");
 
-const COLLAPSED_BLOCK_LIMIT = 5;
+const isHighlightedFactRow = (label: string): boolean => {
+  const lower = label.trim().toLowerCase();
+  return lower === "protein" || lower === "giá mỗi lần dùng";
+};
+
+const isNutritionHeading = (text: string): boolean =>
+  text.toLowerCase().includes("thành phần");
+
+const COLLAPSED_BLOCK_LIMIT = 6;
 const INITIAL_REVIEWS_LIMIT = 5;
 
 function RichSegments({ segments }: { segments: readonly TextSegment[] }) {
@@ -98,6 +106,43 @@ function RichSegments({ segments }: { segments: readonly TextSegment[] }) {
         ),
       )}
     </>
+  );
+}
+
+function NutritionFactsTable({ facts }: { facts: readonly LabelFact[] }) {
+  if (facts.length === 0) return null;
+  return (
+    <table className="my-2 w-full border-collapse overflow-hidden rounded-xl border border-line text-xs">
+      <tbody className="divide-y divide-line">
+        {facts.map((fact) => {
+          const isBold = isHighlightedFactRow(fact.label);
+          return (
+            <tr
+              key={`${fact.label}-${fact.value}`}
+              className={isBold ? "bg-brand-weak/45" : "bg-card"}
+            >
+              <th
+                scope="row"
+                className={`w-[46%] px-3 py-2 text-left align-top ${
+                  isBold ? "font-extrabold text-ink" : "font-medium text-muted"
+                }`}
+              >
+                {fact.label}
+              </th>
+              <td
+                className={`px-3 py-2 text-right align-top ${
+                  isBold
+                    ? "font-extrabold text-brand-ink"
+                    : "font-semibold text-ink"
+                }`}
+              >
+                {fact.value}
+              </td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
   );
 }
 
@@ -129,9 +174,6 @@ export function ProductDetailsSection({ product }: { product: Product }) {
     isSafeImageUrl(img.src),
   );
   const blocks = detail?.blocks ?? [];
-  const visibleBlocks = isContentExpanded
-    ? blocks
-    : blocks.slice(0, COLLAPSED_BLOCK_LIMIT);
   const facts =
     detail !== null && detail.facts.length > 0
       ? detail.facts
@@ -147,6 +189,24 @@ export function ProductDetailsSection({ product }: { product: Product }) {
     ? reviewList
     : reviewList.slice(0, INITIAL_REVIEWS_LIMIT);
   const relatedProducts = productsByIds(detail?.relatedSlugs ?? []).slice(0, 6);
+
+  // Place the single nutrition table directly under the article's "Thành phần"
+  // heading when present; otherwise render it once right after the description.
+  const nutritionHeadingIdx =
+    facts.length > 0
+      ? blocks.findIndex(
+          (b) => b.type === "heading" && isNutritionHeading(b.text),
+        )
+      : -1;
+
+  const collapseLimit =
+    nutritionHeadingIdx >= 0
+      ? Math.max(COLLAPSED_BLOCK_LIMIT, nutritionHeadingIdx + 1)
+      : COLLAPSED_BLOCK_LIMIT;
+  const visibleBlocks = isContentExpanded
+    ? blocks
+    : blocks.slice(0, collapseLimit);
+  const renderedFactsInline = nutritionHeadingIdx >= 0;
 
   return (
     <>
@@ -175,54 +235,64 @@ export function ProductDetailsSection({ product }: { product: Product }) {
         </h2>
 
         {blocks.length === 0 ? (
-          <p className="mt-1.5 text-ink">{product.summary}</p>
+          <>
+            <p className="mt-1.5 text-ink">{product.summary}</p>
+            {facts.length > 0 && (
+              <div className="mt-3">
+                <h3 className="text-[13px] font-extrabold text-ink">
+                  {shopMessages.product.labelFactsHeading}
+                </h3>
+                <NutritionFactsTable facts={facts} />
+              </div>
+            )}
+          </>
         ) : (
           <div className="mt-2 space-y-2.5">
-            {visibleBlocks.map((block, index) => {
-              if (block.type === "heading") {
-                return (
-                  <h3
-                    key={`h-${index}`}
-                    className="pt-1 text-[13.5px] font-extrabold text-ink"
-                  >
+            {visibleBlocks.map((block, index) => (
+              <Fragment key={`blk-${index}`}>
+                {block.type === "heading" && (
+                  <h3 className="pt-1 text-[13.5px] font-extrabold text-ink">
                     {block.text}
                   </h3>
-                );
-              }
-              if (block.type === "paragraph") {
-                return (
-                  <p key={`p-${index}`} className="text-ink">
+                )}
+                {block.type === "paragraph" && (
+                  <p className="text-ink">
                     <RichSegments segments={block.segments} />
                   </p>
-                );
-              }
-              if (block.type === "list") {
-                return (
-                  <ul
-                    key={`l-${index}`}
-                    className="list-disc space-y-1 pl-4 text-ink"
-                  >
+                )}
+                {block.type === "list" && (
+                  <ul className="list-disc space-y-1 pl-4 text-ink">
                     {block.items.map((segs, itemIdx) => (
                       <li key={`li-${index}-${itemIdx}`}>
                         <RichSegments segments={segs} />
                       </li>
                     ))}
                   </ul>
-                );
-              }
-              if (!isSafeImageUrl(block.src)) return null;
-              return (
-                <img
-                  key={`img-${index}`}
-                  src={block.src}
-                  alt={block.alt || product.name}
-                  loading="lazy"
-                  className="w-full rounded-xl border border-line object-contain"
-                />
-              );
-            })}
+                )}
+                {block.type === "image" && isSafeImageUrl(block.src) && (
+                  <img
+                    src={block.src}
+                    alt={block.alt || product.name}
+                    loading="lazy"
+                    className="w-full rounded-xl border border-line object-contain"
+                  />
+                )}
+                {index === nutritionHeadingIdx && (
+                  <NutritionFactsTable facts={facts} />
+                )}
+              </Fragment>
+            ))}
 
-            {blocks.length > COLLAPSED_BLOCK_LIMIT && (
+            {!renderedFactsInline && facts.length > 0 && (
+              <div className="pt-1">
+                <h3 className="text-[13px] font-extrabold text-ink">
+                  {shopMessages.product.labelFactsHeading}
+                </h3>
+                <NutritionFactsTable facts={facts} />
+              </div>
+            )}
+
+            {blocks.length > collapseLimit && (
               <button
                 type="button"
                 onClick={() => setIsContentExpanded((prev) => !prev)}
@@ -236,25 +306,6 @@ export function ProductDetailsSection({ product }: { product: Product }) {
           </div>
         )}
       </section>
-
-      {facts.length > 0 && (
-        <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5">
-          <h2 className="text-sm font-extrabold text-ink">
-            {shopMessages.product.labelFactsHeading}
-          </h2>
-          <dl className="mt-2 divide-y divide-line text-xs">
-            {facts.map((fact) => (
-              <div
-                key={`${fact.label}-${fact.value}`}
-                className="grid grid-cols-[9rem_1fr] gap-2 py-2"
-              >
-                <dt className="text-muted">{fact.label}</dt>
-                <dd className="font-medium text-ink">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
 
       {specs.length > 0 && (
         <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5">
@@ -417,11 +468,11 @@ export function ProductDetailsSection({ product }: { product: Product }) {
       )}
 
       {relatedProducts.length > 0 && (
-        <section className="mt-4 px-3.5">
-          <h2 className="mb-2.5 text-sm font-extrabold text-ink">
+        <section className="mt-4">
+          <h2 className="mb-2.5 px-3.5 text-sm font-extrabold text-ink">
             {shopMessages.product.relatedHeading}
           </h2>
-          <div className="flex gap-2.5 overflow-x-auto pb-2">
+          <div className="no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3.5 pb-2">
             {relatedProducts.map((item) => (
               <ProductCard key={item.slug} product={item} compact />
             ))}

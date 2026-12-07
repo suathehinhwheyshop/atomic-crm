@@ -1,20 +1,150 @@
 import { Search, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 
-import { CATEGORIES, COUPON_WSGG30, PRODUCTS } from "./catalog";
+import {
+  CATEGORIES,
+  COUPON_WSGG30,
+  DEALS_SECTION_ORDER,
+  HOMEPAGE_DATA,
+  HOME_SECTION_ORDER,
+  MAIN_PRODUCTS_COUNT,
+  productsByIds,
+  type HomeSectionKey,
+} from "./catalog";
 import { shopMessages } from "./messages";
-import { ProductArtwork } from "./ProductArtwork";
 import { ProductCard } from "./ProductCard";
 import { ShopShell } from "./ShopShell";
 import { useShop } from "./useShop";
 
-const HOME_FEATURED_LIMIT = 12;
-const HOME_CATEGORY_LIMIT = 8;
+const BANNER_AUTO_MS = 4000;
+
+function BannerSlider() {
+  const banners = HOMEPAGE_DATA.banners;
+  const scrollerRef = useRef<HTMLDivElement>(null);
+  const [activeIdx, setActiveIdx] = useState(0);
+
+  useEffect(() => {
+    if (banners.length <= 1) return undefined;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return undefined;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIdx((prev) => {
+        const next = (prev + 1) % banners.length;
+        const el = scrollerRef.current;
+        if (el !== null && el.clientWidth > 0) {
+          el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+        }
+        return next;
+      });
+    }, BANNER_AUTO_MS);
+    return () => window.clearInterval(timer);
+  }, [banners.length]);
+
+  const handleScroll = () => {
+    const el = scrollerRef.current;
+    if (el === null || el.clientWidth === 0) return;
+    const idx = Math.round(el.scrollLeft / el.clientWidth);
+    if (idx !== activeIdx && idx >= 0 && idx < banners.length) {
+      setActiveIdx(idx);
+    }
+  };
+
+  const jumpTo = (idx: number) => {
+    setActiveIdx(idx);
+    const el = scrollerRef.current;
+    if (el !== null && el.clientWidth > 0) {
+      el.scrollTo({ left: idx * el.clientWidth, behavior: "smooth" });
+    }
+  };
+
+  return (
+    <section aria-label="Banner" className="bg-card pt-2.5 pb-1">
+      <div className="relative mx-3.5 overflow-hidden rounded-2xl">
+        <div
+          ref={scrollerRef}
+          onScroll={handleScroll}
+          className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto"
+        >
+          {banners.map((banner) => {
+            const img = (
+              <img
+                src={banner.image}
+                alt={banner.alt}
+                className="block aspect-[720/341] w-full object-cover"
+              />
+            );
+            return (
+              <div key={banner.order} className="w-full flex-none snap-center">
+                {banner.to !== null ? (
+                  <Link to={banner.to} className="block">
+                    {img}
+                  </Link>
+                ) : (
+                  img
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {banners.length > 1 && (
+          <div className="absolute right-0 bottom-2 left-0 flex justify-center gap-1.5">
+            {banners.map((banner, idx) => (
+              <button
+                key={banner.order}
+                type="button"
+                onClick={() => jumpTo(idx)}
+                aria-label={`Banner ${idx + 1}`}
+                className={`h-1.5 rounded-full transition-all ${
+                  idx === activeIdx
+                    ? "w-4 bg-white shadow-xs"
+                    : "w-1.5 bg-white/55"
+                }`}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function ProductShelf({ sectionKey }: { sectionKey: HomeSectionKey }) {
+  const section = HOMEPAGE_DATA.sections[sectionKey];
+  const items = productsByIds(section.ids);
+  if (items.length === 0) return null;
+
+  return (
+    <section className="pt-4">
+      <div className="mb-2.5 flex items-baseline justify-between px-3.5">
+        <h2 className="text-[15.5px] font-extrabold tracking-tight text-ink">
+          {section.title}
+        </h2>
+        <Link
+          to={`/danh-muc?section=${sectionKey}`}
+          className="text-xs font-semibold text-brand-ink"
+        >
+          {shopMessages.sections.seeAll} ({items.length})
+        </Link>
+      </div>
+      <div className="no-scrollbar flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-3.5 pb-1">
+        {items.slice(0, 12).map((product) => (
+          <ProductCard key={product.slug} product={product} compact />
+        ))}
+      </div>
+    </section>
+  );
+}
 
 export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
   const { cart, summary, saveWsgg30 } = useShop();
   const [query, setQuery] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const isCouponSaved = cart.savedCoupon === COUPON_WSGG30.code;
 
@@ -28,18 +158,12 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
     );
   };
 
-  const displayedProducts = dealsOnly
-    ? PRODUCTS.filter((p) => p.hasShakerGift)
-    : PRODUCTS.slice(0, HOME_FEATURED_LIMIT);
-
-  const homeCategories = CATEGORIES.filter((cat) => cat.id !== "all").slice(
-    0,
-    HOME_CATEGORY_LIMIT,
-  );
+  const homeCategories = CATEGORIES.filter((cat) => cat.id !== "all");
+  const sectionOrder = dealsOnly ? DEALS_SECTION_ORDER : HOME_SECTION_ORDER;
 
   return (
     <ShopShell>
-      <header className="sticky top-0 z-20 border-b border-line bg-card">
+      <header className="sticky top-0 z-30 border-b border-line bg-card">
         <div className="flex items-center gap-2.5 px-3.5 py-2.5">
           <Link to="/" className="shrink-0">
             <img
@@ -49,16 +173,29 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
             />
           </Link>
 
-          <form onSubmit={handleSearch} className="relative flex-1">
-            <Search className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-muted" />
+          <form
+            onSubmit={handleSearch}
+            onClick={() => inputRef.current?.focus()}
+            className="flex h-10 flex-1 items-center rounded-xl border border-line bg-paper pr-1 pl-3 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15"
+          >
             <input
+              ref={inputRef}
               type="search"
+              enterKeyHint="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={shopMessages.searchPlaceholder}
               aria-label={shopMessages.searchPlaceholder}
-              className="h-10 w-full rounded-xl bg-paper pr-3.5 pl-9.5 text-base text-ink placeholder:text-[14px] placeholder:text-muted focus:ring-2 focus:ring-ink/15 focus:outline-none"
+              className="h-full min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-[14px] placeholder:text-muted focus:outline-none"
             />
+            <button
+              type="submit"
+              onClick={(event) => event.stopPropagation()}
+              aria-label={shopMessages.searchButtonLabel}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-white active:opacity-85"
+            >
+              <Search className="h-4 w-4" />
+            </button>
           </form>
 
           <Link
@@ -75,55 +212,49 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
           </Link>
         </div>
 
-        <div className="flex items-center gap-4 px-3.5 pb-2.5 text-[11.5px] text-muted">
+        <div className="flex items-center gap-4 px-3.5 pb-2 text-[11.5px] text-muted">
           <span className="inline-flex items-center gap-1 font-semibold text-good">
             <ShieldCheck className="h-3.5 w-3.5" />
             {shopMessages.strip.authentic}
           </span>
           <span className="inline-flex items-center gap-1 font-medium text-ink">
-            <Truck className="h-3.5 w-3.5 text-muted" />
+            <Truck className="h-3.5 w-3.5 text-brand-ink" />
             {shopMessages.strip.freeship}
           </span>
         </div>
       </header>
 
       {!dealsOnly && (
-        <section
-          aria-label={shopMessages.sections.categories}
-          className="bg-card px-3.5 pt-3 pb-4"
-        >
-          <div className="grid grid-cols-4 gap-x-2.5 gap-y-3">
-            {homeCategories.map((cat) => {
-              const thumbImage = PRODUCTS.find(
-                (p) => p.category === cat.id && p.images.length > 0,
-              )?.images[0];
-              return (
+        <>
+          <BannerSlider />
+
+          <section
+            aria-label={shopMessages.sections.categories}
+            className="bg-card px-3.5 pt-3 pb-4"
+          >
+            <div className="grid grid-cols-5 gap-x-2 gap-y-3">
+              {homeCategories.map((cat) => (
                 <Link
                   key={cat.id}
                   to={`/danh-muc?cat=${cat.id}`}
-                  className="flex flex-col items-center text-center text-[11.5px] font-medium text-ink active:opacity-75"
+                  className="flex flex-col items-center text-center text-[11px] font-medium text-ink active:opacity-75"
                 >
-                  <div className="mb-1.5 aspect-square w-full overflow-hidden rounded-2xl bg-[#f7f7f8] p-2">
-                    {thumbImage !== undefined ? (
-                      <img
-                        src={thumbImage}
-                        alt={cat.label}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-contain"
-                      />
-                    ) : (
-                      <ProductArtwork kind={cat.artwork} />
-                    )}
+                  <div className="mb-1.5 aspect-square w-full overflow-hidden rounded-2xl bg-[#ECE4E2]">
+                    <img
+                      src={`/category-icons/${cat.id}-192.webp`}
+                      alt={cat.label}
+                      decoding="async"
+                      className="h-full w-full object-contain"
+                    />
                   </div>
-                  <span className="line-clamp-1 leading-tight">
+                  <span className="line-clamp-2 leading-tight">
                     {cat.label}
                   </span>
                 </Link>
-              );
-            })}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        </>
       )}
 
       {dealsOnly && (
@@ -164,38 +295,20 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
         </button>
       </section>
 
-      <section className="px-3.5 pt-4">
-        <div className="mb-2.5 flex items-baseline justify-between">
-          <h2 className="text-[15.5px] font-extrabold tracking-tight text-ink">
-            {dealsOnly
-              ? shopMessages.sections.dealsTitle
-              : shopMessages.sections.featured}
-          </h2>
-          {!dealsOnly && (
-            <Link
-              to="/danh-muc"
-              className="text-xs font-medium text-muted active:text-ink"
-            >
-              Tất cả {PRODUCTS.length} SP →
-            </Link>
-          )}
-        </div>
+      {sectionOrder.map((key) => (
+        <ProductShelf key={key} sectionKey={key} />
+      ))}
 
-        <div className="grid grid-cols-2 gap-2.5">
-          {displayedProducts.map((product) => (
-            <ProductCard key={product.slug} product={product} />
-          ))}
-        </div>
-
-        {!dealsOnly && PRODUCTS.length > HOME_FEATURED_LIMIT && (
+      {!dealsOnly && (
+        <div className="px-3.5 pt-5">
           <Link
             to="/danh-muc"
-            className="mt-4 block rounded-xl border border-line bg-card py-3 text-center text-xs font-bold text-ink active:opacity-80"
+            className="block rounded-xl border border-line bg-card py-3 text-center text-xs font-bold text-ink active:opacity-80"
           >
-            Xem tất cả {PRODUCTS.length} sản phẩm →
+            Xem tất cả {MAIN_PRODUCTS_COUNT} sản phẩm →
           </Link>
-        )}
-      </section>
+        </div>
+      )}
     </ShopShell>
   );
 }

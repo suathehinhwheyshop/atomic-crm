@@ -111,7 +111,7 @@ export function CategoryPage() {
 
   return (
     <ShopShell>
-      <header className="sticky top-0 z-20 border-b border-line bg-card">
+      <header className="sticky top-0 z-30 border-b border-line bg-card">
         <div className="flex items-center gap-1.5 px-2 py-2">
           <Link
             to="/"
@@ -121,17 +121,27 @@ export function CategoryPage() {
             <ArrowLeft className="h-5 w-5" />
           </Link>
 
-          <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-muted" />
+          <form
+            onSubmit={(event) => event.preventDefault()}
+            className="flex h-10 flex-1 items-center rounded-xl border border-line bg-paper pr-1 pl-3 focus-within:border-brand"
+          >
             <input
               type="search"
+              enterKeyHint="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={shopMessages.searchPlaceholder}
               aria-label={shopMessages.searchPlaceholder}
-              className="h-9 w-full rounded-full bg-paper pr-3 pl-9 text-[13.5px] text-ink placeholder:text-muted focus:outline-2 focus:outline-brand"
+              className="h-full min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-[14px] placeholder:text-muted focus:outline-none"
             />
-          </div>
+            <button
+              type="submit"
+              aria-label={shopMessages.searchButtonLabel}
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand text-white"
+            >
+              <Search className="h-4 w-4" />
+            </button>
+          </form>
 
           <Link
             to="/gio-hang"
