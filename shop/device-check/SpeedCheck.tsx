@@ -21,13 +21,13 @@ export function SpeedCheck({ firstOpen }: SpeedCheckProps) {
 
   return (
     <>
-      <dl className="grid grid-cols-3 gap-2 border-y-2 border-ink py-2">
+      <dl className="grid grid-cols-3 gap-2 rounded-xl bg-paper p-3">
         {figures.map(({ label, value }) => (
           <div key={label} className="flex flex-col-reverse">
-            <dt className="mt-1 text-[11px] leading-tight font-semibold tracking-wide text-muted uppercase">
+            <dt className="mt-1 text-xs leading-tight font-medium text-muted">
               {label}
             </dt>
-            <dd className="text-2xl leading-none font-black tabular-nums">
+            <dd className="text-2xl leading-none font-extrabold tabular-nums">
               {value ?? "–"}
               <span className="ml-0.5 text-xs font-bold">
                 {messages.speed.unit}

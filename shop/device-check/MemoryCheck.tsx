@@ -47,7 +47,7 @@ export function MemoryCheck({
           type="button"
           aria-pressed={hasReportedForgotten}
           onClick={onReportForgotten}
-          className={`${ACTION_STYLE} aria-pressed:bg-ink aria-pressed:text-paper`}
+          className={`${ACTION_STYLE} aria-pressed:bg-brand aria-pressed:text-ink`}
         >
           {messages.memory.stillFirst}
         </button>

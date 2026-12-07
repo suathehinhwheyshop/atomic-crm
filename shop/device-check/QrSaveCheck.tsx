@@ -76,7 +76,7 @@ export function QrSaveCheck({
         alt={messages.qr.imageAlt}
         width={176}
         height={176}
-        className="size-44 border border-ink"
+        className="size-44 rounded-xl border border-line"
       />
       <p className="text-muted">{messages.qr.note}</p>
 

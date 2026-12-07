@@ -114,7 +114,7 @@ export function DeviceCheckPage({
 
   return (
     <div className="mx-auto max-w-120 px-4 pb-32">
-      <header className="flex items-center gap-3 border-b-8 border-ink py-3">
+      <header className="flex items-center gap-3 py-4">
         <img
           src="/logo.png"
           alt=""
@@ -123,22 +123,22 @@ export function DeviceCheckPage({
           className="size-11"
         />
         <div>
-          <p className="text-xl leading-none font-black tracking-tight">
+          <p className="text-xl leading-none font-extrabold tracking-tight">
             {messages.brand}
           </p>
-          <p className="mt-1 text-[11px] leading-none font-bold tracking-widest text-muted uppercase">
+          <p className="mt-1.5 text-xs leading-none font-semibold text-muted">
             {messages.tagline}
           </p>
         </div>
       </header>
 
       <main>
-        <h1 className="mt-5 text-4xl leading-none font-black tracking-tight">
+        <h1 className="mt-3 text-3xl leading-tight font-extrabold tracking-tight">
           {messages.title}
         </h1>
         <p className="mt-3 text-sm leading-snug">{messages.intro}</p>
 
-        <ol className="mt-5 border-t-4 border-ink">
+        <ol className="mt-5 space-y-3">
           <CheckRow
             number={1}
             title={messages.zalo.title}
@@ -264,22 +264,22 @@ export function DeviceCheckPage({
 
         <section
           aria-label={messages.report.title}
-          className="mt-6 border-t-4 border-ink pt-3"
+          className="mt-6 rounded-2xl bg-card p-4 shadow-[inset_0_0_0_1px_var(--color-line)]"
         >
-          <h2 className="text-base font-extrabold">{messages.report.title}</h2>
+          <h2 className="text-base font-bold">{messages.report.title}</h2>
           <p className="mt-1 text-xs text-muted">{messages.report.hint}</p>
-          <pre className="mt-2 border border-ink p-2 font-mono text-[11px] leading-snug break-all whitespace-pre-wrap select-all">
+          <pre className="mt-2 rounded-xl bg-paper p-3 font-mono text-[11px] leading-snug break-all whitespace-pre-wrap select-all">
             {report}
           </pre>
         </section>
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 border-t-4 border-ink bg-paper px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
+      <div className="fixed inset-x-0 bottom-0 border-t border-line bg-card px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))]">
         <div className="mx-auto max-w-120">
           <button
             type="button"
             onClick={copyReport}
-            className="h-12 w-full bg-brand text-sm font-black tracking-wide text-ink uppercase"
+            className="h-12 w-full rounded-full bg-brand text-base font-bold text-ink"
           >
             {reportButtonLabel}
           </button>

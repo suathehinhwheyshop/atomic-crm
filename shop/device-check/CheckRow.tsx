@@ -5,10 +5,10 @@ import { messages } from "./messages";
 import type { Outcome } from "./results";
 
 const CHIP_STYLE: Record<CheckStatus, string> = {
-  pass: "bg-ink text-paper",
-  fail: "bg-brand text-ink",
-  todo: "border border-ink",
-  measuring: "border border-ink",
+  pass: "bg-good-weak text-good",
+  fail: "bg-brand-weak text-brand-ink",
+  todo: "bg-paper text-muted",
+  measuring: "bg-paper text-muted",
 };
 
 interface CheckRowProps {
@@ -21,16 +21,19 @@ interface CheckRowProps {
 /** One numbered line of the check list: title, status chip, details. */
 export function CheckRow({ number, title, status, children }: CheckRowProps) {
   return (
-    <li aria-label={title} className="border-b border-ink py-4">
+    <li
+      aria-label={title}
+      className="rounded-2xl bg-card p-4 shadow-[inset_0_0_0_1px_var(--color-line)]"
+    >
       <div className="flex items-start gap-3">
-        <span className="w-7 shrink-0 text-3xl leading-none font-black tabular-nums">
+        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-brand-weak text-sm leading-none font-bold text-brand-ink tabular-nums">
           {number}
         </span>
-        <h2 className="flex-1 pt-0.5 text-base leading-tight font-extrabold">
+        <h2 className="flex-1 pt-1 text-base leading-tight font-bold">
           {title}
         </h2>
         <span
-          className={`shrink-0 px-2 py-1 text-[11px] leading-none font-bold tracking-wider uppercase ${CHIP_STYLE[status]}`}
+          className={`shrink-0 rounded-full px-2.5 py-1.5 text-xs leading-none font-bold ${CHIP_STYLE[status]}`}
         >
           {messages.status[status]}
         </span>
@@ -65,8 +68,8 @@ export function VerdictButtons({
           type="button"
           aria-pressed={value === outcome}
           onClick={() => onChange(outcome)}
-          className={`h-11 min-w-20 border-2 border-ink px-3 text-sm font-bold ${
-            value === outcome ? "bg-ink text-paper" : "bg-paper text-ink"
+          className={`h-11 min-w-20 rounded-full px-4 text-sm font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink)] ${
+            value === outcome ? "bg-ink text-card" : "bg-card text-ink"
           }`}
         >
           {outcome === "pass" ? messages.yes : messages.no}
@@ -78,4 +81,4 @@ export function VerdictButtons({
 
 /** Shared look of the page's action buttons and links. */
 export const ACTION_STYLE =
-  "inline-flex h-11 items-center border-2 border-ink bg-paper px-4 text-sm font-extrabold text-ink disabled:opacity-40";
+  "inline-flex h-11 items-center rounded-full bg-card px-5 text-sm font-bold text-brand-ink shadow-[inset_0_0_0_1.5px_var(--color-brand)] disabled:opacity-40";
