@@ -3,7 +3,7 @@
 // the device check then says that this link cannot be tried yet. The id is
 // deliberately not read from the page address: anyone could then hand out a
 // WheyShop link whose chat button opens another account.
-export const ZALO_OA_ID = "";
+export const ZALO_OA_ID = "2976595427428579246";
 
 export const zaloOaChatUrl = (oaId: string): string =>
   `https://zalo.me/${oaId}`;
