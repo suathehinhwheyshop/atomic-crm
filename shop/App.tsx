@@ -1,8 +1,10 @@
+import { useEffect } from "react";
 import {
   BrowserRouter,
   Navigate,
   Route,
   Routes,
+  useLocation,
   useParams,
 } from "react-router";
 
@@ -24,6 +26,19 @@ interface AppProps {
   storage?: ShopStorage;
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
+function KeyedProductRoute() {
+  const { slug } = useParams();
+  return <ProductPage key={slug ?? ""} />;
+}
+
 function DeviceCheckRoute({ diagnostics }: { diagnostics: Diagnostics }) {
   const timings = usePageTimings();
   const { origin, pathname } = window.location;
@@ -38,28 +53,26 @@ function DeviceCheckRoute({ diagnostics }: { diagnostics: Diagnostics }) {
   );
 }
 
-function KeyedProductPage() {
-  const { slug } = useParams();
-  return <ProductPage key={slug} />;
-}
-
 export function ShopRoutes({ diagnostics }: { diagnostics: Diagnostics }) {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/uu-dai" element={<HomePage dealsOnly />} />
-      <Route path="/danh-muc" element={<CategoryPage />} />
-      <Route path="/san-pham/:slug" element={<KeyedProductPage />} />
-      <Route path="/gio-hang" element={<CartPage />} />
-      <Route path="/dat-hang" element={<CheckoutPage />} />
-      <Route path="/don-hang" element={<OrdersPage />} />
-      <Route path="/don-hang/:code" element={<OrdersPage />} />
-      <Route
-        path="/device-check"
-        element={<DeviceCheckRoute diagnostics={diagnostics} />}
-      />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+    <>
+      <ScrollToTop />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/uu-dai" element={<HomePage dealsOnly />} />
+        <Route path="/danh-muc" element={<CategoryPage />} />
+        <Route path="/san-pham/:slug" element={<KeyedProductRoute />} />
+        <Route path="/gio-hang" element={<CartPage />} />
+        <Route path="/dat-hang" element={<CheckoutPage />} />
+        <Route path="/don-hang" element={<OrdersPage />} />
+        <Route path="/don-hang/:code" element={<OrdersPage />} />
+        <Route
+          path="/device-check"
+          element={<DeviceCheckRoute diagnostics={diagnostics} />}
+        />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }
 

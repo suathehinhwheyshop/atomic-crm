@@ -12,8 +12,8 @@ import {
 } from "./cart";
 import { formatVnd } from "./format";
 import { shopMessages } from "./messages";
-import { useShop } from "./useShop";
 import { ShopShell } from "./ShopShell";
+import { useShop } from "./useShop";
 
 export function CheckoutPage() {
   const navigate = useNavigate();
@@ -57,7 +57,7 @@ export function CheckoutPage() {
   };
 
   const stickySubmit = (
-    <div className="flex items-center justify-between border-t border-line bg-card px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+    <div className="flex items-center justify-between border-t border-line bg-card/98 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xs">
       <div>
         <span className="block text-xs text-muted">
           {shopMessages.checkout.summaryLine(
@@ -72,7 +72,7 @@ export function CheckoutPage() {
       <button
         type="submit"
         form="checkout-form"
-        className="rounded-xl bg-brand px-5 py-3 text-sm font-extrabold text-white"
+        className="rounded-xl bg-brand px-5 py-3 text-sm font-extrabold text-white active:opacity-85"
       >
         {shopMessages.checkout.submitCta}
       </button>
@@ -85,12 +85,12 @@ export function CheckoutPage() {
       showMiniCart={false}
       stickyBottom={stickySubmit}
     >
-      <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-line bg-card px-2 py-2.5">
+      <header className="sticky top-0 z-20 flex items-center gap-2 bg-card px-2 py-2.5 shadow-[0_1px_0_var(--color-line)]">
         <button
           type="button"
-          onClick={() => navigate(-1)}
+          onClick={() => navigate("/gio-hang")}
           aria-label={shopMessages.backButtonLabel}
-          className="grid h-9 w-9 place-items-center rounded-full text-ink"
+          className="grid h-10 w-10 place-items-center rounded-full text-ink active:bg-paper"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -105,28 +105,28 @@ export function CheckoutPage() {
         noValidate
         className="space-y-3 px-3.5 pt-3"
       >
-        <section className="rounded-2xl border border-line bg-card p-3.5">
+        <section className="rounded-2xl bg-card p-4 shadow-[0_1px_2px_rgba(29,26,27,0.05)]">
           <h2 className="text-sm font-extrabold text-ink">
             {shopMessages.checkout.recipientHeading}
           </h2>
 
-          <div className="mt-2.5 space-y-2.5 text-xs">
+          <div className="mt-3 space-y-3">
             <div>
               <label
                 htmlFor="checkout-phone"
-                className="mb-1 block font-semibold text-muted"
+                className="mb-1 block text-xs font-semibold text-muted"
               >
                 {shopMessages.checkout.phoneLabel}
               </label>
               <input
                 id="checkout-phone"
                 type="tel"
-                inputMode="numeric"
+                inputMode="tel"
                 autoComplete="tel"
                 value={phone}
                 onChange={(event) => setPhone(event.target.value)}
                 placeholder={shopMessages.checkout.phonePlaceholder}
-                className="h-10 w-full rounded-xl border border-line bg-paper px-3 text-sm font-semibold text-ink focus:border-brand focus:outline-none"
+                className="h-11 w-full rounded-xl bg-paper px-3.5 text-base font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-muted focus:ring-2 focus:ring-brand/30 focus:outline-none"
               />
               {errors.phone !== undefined && (
                 <p role="alert" className="mt-1 text-xs text-red-600">
@@ -138,7 +138,7 @@ export function CheckoutPage() {
             <div>
               <label
                 htmlFor="checkout-name"
-                className="mb-1 block font-semibold text-muted"
+                className="mb-1 block text-xs font-semibold text-muted"
               >
                 {shopMessages.checkout.nameLabel}
               </label>
@@ -149,7 +149,7 @@ export function CheckoutPage() {
                 value={customerName}
                 onChange={(event) => setCustomerName(event.target.value)}
                 placeholder={shopMessages.checkout.namePlaceholder}
-                className="h-10 w-full rounded-xl border border-line bg-paper px-3 text-sm font-semibold text-ink focus:border-brand focus:outline-none"
+                className="h-11 w-full rounded-xl bg-paper px-3.5 text-base font-medium text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-muted focus:ring-2 focus:ring-brand/30 focus:outline-none"
               />
               {errors.customerName !== undefined && (
                 <p role="alert" className="mt-1 text-xs text-red-600">
@@ -160,7 +160,7 @@ export function CheckoutPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-line bg-card p-3.5">
+        <section className="rounded-2xl bg-card p-4 shadow-[0_1px_2px_rgba(29,26,27,0.05)]">
           <h2 className="text-sm font-extrabold text-ink">
             {shopMessages.checkout.fulfillmentHeading}
           </h2>
@@ -169,7 +169,7 @@ export function CheckoutPage() {
             <button
               type="button"
               onClick={() => setDeliveryMode("shipping")}
-              className={`rounded-lg py-2 ${
+              className={`rounded-lg py-2.5 transition-colors ${
                 deliveryMode === "shipping"
                   ? "bg-card text-ink shadow-2xs"
                   : "text-muted"
@@ -180,7 +180,7 @@ export function CheckoutPage() {
             <button
               type="button"
               onClick={() => setDeliveryMode("pickup")}
-              className={`rounded-lg py-2 ${
+              className={`rounded-lg py-2.5 transition-colors ${
                 deliveryMode === "pickup"
                   ? "bg-card text-ink shadow-2xs"
                   : "text-muted"
@@ -191,10 +191,10 @@ export function CheckoutPage() {
           </div>
 
           {deliveryMode === "shipping" ? (
-            <div className="mt-3 text-xs">
+            <div className="mt-3">
               <label
                 htmlFor="checkout-address"
-                className="mb-1 block font-semibold text-muted"
+                className="mb-1 block text-xs font-semibold text-muted"
               >
                 {shopMessages.checkout.addressLabel}
               </label>
@@ -204,14 +204,14 @@ export function CheckoutPage() {
                 value={address}
                 onChange={(event) => setAddress(event.target.value)}
                 placeholder={shopMessages.checkout.addressPlaceholder}
-                className="w-full rounded-xl border border-line bg-paper p-3 text-sm text-ink focus:border-brand focus:outline-none"
+                className="w-full rounded-xl bg-paper p-3.5 text-base text-ink placeholder:text-[15px] placeholder:text-muted focus:ring-2 focus:ring-brand/30 focus:outline-none"
               />
               {errors.address !== undefined && (
                 <p role="alert" className="mt-1 text-xs text-red-600">
                   {shopMessages.checkout.addressError}
                 </p>
               )}
-              <p className="mt-2 font-medium text-good">
+              <p className="mt-2 text-xs font-medium text-good">
                 {shopMessages.checkout.shippingTimeNote}
               </p>
             </div>
@@ -243,7 +243,7 @@ export function CheckoutPage() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-line bg-card p-3.5">
+        <section className="rounded-2xl bg-card p-4 shadow-[0_1px_2px_rgba(29,26,27,0.05)]">
           <h2 className="text-sm font-extrabold text-ink">
             {shopMessages.checkout.paymentHeading}
           </h2>
@@ -252,42 +252,64 @@ export function CheckoutPage() {
             <button
               type="button"
               onClick={() => setPaymentMethod("qr")}
-              className={`block w-full rounded-xl border p-3 text-left ${
+              className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left ${
                 paymentMethod === "qr"
-                  ? "border-brand bg-brand-weak/50"
+                  ? "border-brand bg-brand-weak/45"
                   : "border-line"
               }`}
             >
-              <strong className="block text-[13px] text-ink">
-                {shopMessages.checkout.payQrTitle}
-              </strong>
-              <span className="text-muted">
-                {shopMessages.checkout.payQrSub}
+              <span
+                className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 ${
+                  paymentMethod === "qr" ? "border-brand" : "border-muted/40"
+                }`}
+              >
+                {paymentMethod === "qr" && (
+                  <span className="h-2 w-2 rounded-full bg-brand" />
+                )}
               </span>
+              <div>
+                <strong className="block text-[13.5px] text-ink">
+                  {shopMessages.checkout.payQrTitle}
+                </strong>
+                <span className="text-muted">
+                  {shopMessages.checkout.payQrSub}
+                </span>
+              </div>
             </button>
 
             <button
               type="button"
               onClick={() => setPaymentMethod("cod")}
-              className={`block w-full rounded-xl border p-3 text-left ${
+              className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left ${
                 paymentMethod === "cod"
-                  ? "border-brand bg-brand-weak/50"
+                  ? "border-brand bg-brand-weak/45"
                   : "border-line"
               }`}
             >
-              <strong className="block text-[13px] text-ink">
-                {shopMessages.checkout.payCodTitle}
-              </strong>
-              <span className="text-muted">
-                {shopMessages.checkout.payCodSub}
+              <span
+                className={`mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 ${
+                  paymentMethod === "cod" ? "border-brand" : "border-muted/40"
+                }`}
+              >
+                {paymentMethod === "cod" && (
+                  <span className="h-2 w-2 rounded-full bg-brand" />
+                )}
               </span>
+              <div>
+                <strong className="block text-[13.5px] text-ink">
+                  {shopMessages.checkout.payCodTitle}
+                </strong>
+                <span className="text-muted">
+                  {shopMessages.checkout.payCodSub}
+                </span>
+              </div>
             </button>
           </div>
 
-          <div className="mt-3 text-xs">
+          <div className="mt-3">
             <label
               htmlFor="checkout-note"
-              className="mb-1 block font-semibold text-muted"
+              className="mb-1 block text-xs font-semibold text-muted"
             >
               {shopMessages.checkout.noteLabel}
             </label>
@@ -297,7 +319,7 @@ export function CheckoutPage() {
               value={note}
               onChange={(event) => setNote(event.target.value)}
               placeholder={shopMessages.checkout.notePlaceholder}
-              className="h-9.5 w-full rounded-xl border border-line bg-paper px-3 text-xs text-ink focus:border-brand focus:outline-none"
+              className="h-11 w-full rounded-xl bg-paper px-3.5 text-base text-ink placeholder:text-[15px] placeholder:text-muted focus:ring-2 focus:ring-brand/30 focus:outline-none"
             />
           </div>
         </section>

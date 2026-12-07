@@ -53,7 +53,7 @@ describe("Phase 1 storefront flow", () => {
       .click();
 
     await expect
-      .element(screen.getByText(/49\.300đ mỗi lần dùng/))
+      .element(screen.getByText(/Khoảng 49\.300đ mỗi lần dùng/))
       .toBeVisible();
 
     // Buy now navigates directly to the cart with the shaker gift and WSGG30 discount.
@@ -67,10 +67,17 @@ describe("Phase 1 storefront flow", () => {
       .toBeVisible();
     await expect.element(screen.getByText("3.620.000đ")).toBeVisible();
 
-    // Proceed to one-page checkout.
+    // Proceed to one-page checkout and verify inputs are >= 16px (prevents iOS auto-zoom).
     await screen.getByRole("link", { name: "Đặt hàng" }).click();
 
-    await screen.getByLabelText("Số điện thoại").fill("0912345678");
+    const phoneInput = screen.getByLabelText("Số điện thoại");
+    await expect.element(phoneInput).toBeVisible();
+    const fontSizePx = Number.parseFloat(
+      window.getComputedStyle(phoneInput.element()).fontSize,
+    );
+    expect(fontSizePx).toBeGreaterThanOrEqual(16);
+
+    await phoneInput.fill("0912345678");
     await screen.getByLabelText("Họ tên").fill("Nguyễn Văn An");
     await screen
       .getByLabelText("Địa chỉ nhận hàng")

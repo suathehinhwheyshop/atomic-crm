@@ -9,6 +9,7 @@ import {
   setCartItemQuantity,
   validateCheckout,
 } from "./cart";
+import { normalizeSearchText } from "./catalog";
 import {
   discountPercent,
   formatVnd,
@@ -29,11 +30,19 @@ describe("storefront formatting and per-serving math", () => {
     expect(pricePerServing(3_650_000, 74)).toBe(49_300);
     expect(servingSavingsPercent(3_000_000, 50, 3_650_000, 74)).toBe(18);
   });
+
+  it("matches Vietnamese queries without diacritics", () => {
+    expect(normalizeSearchText("Sữa tăng cân")).toContain(
+      normalizeSearchText("tang can"),
+    );
+    expect(normalizeSearchText("Dầu cá Omega-3")).toContain(
+      normalizeSearchText("dau ca"),
+    );
+  });
 });
 
 describe("cart calculations and storage resilience", () => {
   it("includes free shaker gift by default and applies WSGG30 above 1,000,000 VND", () => {
-    // Arrange
     const withWhey = addItemToCart(
       { ...EMPTY_CART, savedCoupon: "WSGG30", appliedCoupon: "WSGG30" },
       {
@@ -44,10 +53,8 @@ describe("cart calculations and storage resilience", () => {
       },
     );
 
-    // Act
     const summary = computeCartSummary(withWhey);
 
-    // Assert
     expect(summary.totalItems).toBe(1);
     expect(summary.shakerGiftCount).toBe(1);
     expect(summary.subtotal).toBe(3_650_000);
@@ -59,7 +66,7 @@ describe("cart calculations and storage resilience", () => {
 
   it("deducts 30,000 VND per tub when customer declines the shaker gift", () => {
     const cart = addItemToCart(EMPTY_CART, {
-      slug: "nutrabio-whey-protein-isolate-3-3lbs-50-servings",
+      slug: "nutrabio-whey-protein-isolate-5lbs-74-servings",
       sizeId: "s1",
       flavor: "Creamy Vanilla",
       gift: "discount30k",
@@ -70,7 +77,7 @@ describe("cart calculations and storage resilience", () => {
 
     expect(summary.shakerGiftCount).toBe(0);
     expect(summary.noGiftSavings).toBe(60_000);
-    expect(summary.total).toBe(5_940_000);
+    expect(summary.total).toBe(7_240_000);
   });
 
   it("does not apply WSGG30 when subtotal is below 1,000,000 VND", () => {

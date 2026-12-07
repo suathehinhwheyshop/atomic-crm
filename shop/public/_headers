@@ -1,8 +1,7 @@
 # Response headers for the storefront on Cloudflare Pages
 # (https://developers.cloudflare.com/pages/configuration/headers/).
-# The build has no inline scripts or styles and loads nothing from another
-# origin, so every source list stays at 'self'. Widen a list only together
-# with the feature that needs it (product images on a CDN, the chat server).
+# Keep every source list tight; img-src includes bizweb.dktcdn.net for the
+# wheyshop.vn product catalog photos.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
