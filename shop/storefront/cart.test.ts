@@ -37,8 +37,8 @@ describe("cart calculations and storage resilience", () => {
     const withWhey = addItemToCart(
       { ...EMPTY_CART, savedCoupon: "WSGG30", appliedCoupon: "WSGG30" },
       {
-        slug: "nutrabio-whey-protein-isolate",
-        sizeId: "5lbs",
+        slug: "nutrabio-whey-protein-isolate-5lbs-74-servings",
+        sizeId: "s1",
         flavor: "Gourmet Chocolate",
         gift: "shaker",
       },
@@ -59,8 +59,8 @@ describe("cart calculations and storage resilience", () => {
 
   it("deducts 30,000 VND per tub when customer declines the shaker gift", () => {
     const cart = addItemToCart(EMPTY_CART, {
-      slug: "nutrabio-whey-protein-isolate",
-      sizeId: "3.3lbs",
+      slug: "nutrabio-whey-protein-isolate-3-3lbs-50-servings",
+      sizeId: "s1",
       flavor: "Creamy Vanilla",
       gift: "discount30k",
       quantity: 2,
@@ -77,9 +77,9 @@ describe("cart calculations and storage resilience", () => {
     const cart = addItemToCart(
       { ...EMPTY_CART, appliedCoupon: "WSGG30" },
       {
-        slug: "ostrovit-vitamin-vit-min",
-        sizeId: "90tabs",
-        flavor: "Viên nén",
+        slug: "now-omega-3-90-vien",
+        sizeId: "s1",
+        flavor: "Nguyên bản",
         gift: "none",
       },
     );
@@ -87,14 +87,14 @@ describe("cart calculations and storage resilience", () => {
     const summary = computeCartSummary(cart);
 
     expect(summary.couponApplied).toBe(false);
-    expect(summary.total).toBe(250_000);
+    expect(summary.total).toBe(350_000);
   });
 
   it("removes line when quantity drops to zero and falls back cleanly on broken storage", () => {
     const added = addItemToCart(EMPTY_CART, {
-      slug: "ostrovit-vitamin-vit-min",
-      sizeId: "90tabs",
-      flavor: "Viên nén",
+      slug: "now-omega-3-90-vien",
+      sizeId: "s1",
+      flavor: "Nguyên bản",
       gift: "none",
     });
     const removed = setCartItemQuantity(added, added.items[0].key, 0);

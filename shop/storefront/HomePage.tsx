@@ -2,7 +2,12 @@ import { Search, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 
-import { CATEGORIES, COUPON_WSGG30, PRODUCTS } from "./catalog";
+import {
+  CATEGORIES,
+  COUPON_WSGG30,
+  FEATURED_PRODUCTS,
+  PRODUCTS,
+} from "./catalog";
 import { shopMessages } from "./messages";
 import { ProductArtwork } from "./ProductArtwork";
 import { ProductCard } from "./ProductCard";
@@ -26,8 +31,8 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
   };
 
   const displayedProducts = dealsOnly
-    ? PRODUCTS.filter((p) => p.hasShakerGift || p.perkBadge !== undefined)
-    : PRODUCTS;
+    ? PRODUCTS.filter((p) => p.hasShakerGift).slice(0, 24)
+    : FEATURED_PRODUCTS;
 
   return (
     <ShopShell>

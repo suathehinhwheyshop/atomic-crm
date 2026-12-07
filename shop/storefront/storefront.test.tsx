@@ -52,7 +52,9 @@ describe("Phase 1 storefront flow", () => {
       .first()
       .click();
 
-    await expect.element(screen.getByText("Rẻ hơn 18% mỗi lần")).toBeVisible();
+    await expect
+      .element(screen.getByText(/49\.300đ mỗi lần dùng/))
+      .toBeVisible();
 
     // Buy now navigates directly to the cart with the shaker gift and WSGG30 discount.
     await screen.getByRole("button", { name: /Mua ngay/ }).click();

@@ -1,4 +1,10 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useParams,
+} from "react-router";
 
 import { ZALO_OA_ID } from "./config";
 import { DeviceCheckPage } from "./device-check/DeviceCheckPage";
@@ -32,13 +38,18 @@ function DeviceCheckRoute({ diagnostics }: { diagnostics: Diagnostics }) {
   );
 }
 
+function KeyedProductPage() {
+  const { slug } = useParams();
+  return <ProductPage key={slug} />;
+}
+
 export function ShopRoutes({ diagnostics }: { diagnostics: Diagnostics }) {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/uu-dai" element={<HomePage dealsOnly />} />
       <Route path="/danh-muc" element={<CategoryPage />} />
-      <Route path="/san-pham/:slug" element={<ProductPage />} />
+      <Route path="/san-pham/:slug" element={<KeyedProductPage />} />
       <Route path="/gio-hang" element={<CartPage />} />
       <Route path="/dat-hang" element={<CheckoutPage />} />
       <Route path="/don-hang" element={<OrdersPage />} />
