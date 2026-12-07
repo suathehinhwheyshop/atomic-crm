@@ -98,18 +98,18 @@ describe("cart calculations and storage resilience", () => {
     expect(summary.total).toBe(350_000);
   });
 
-  it("marks shipping as not free when cart only contains clearance or accessory items", () => {
+  it("marks shipping as not free when cart only contains non-freeship items", () => {
     const cart = addItemToCart(EMPTY_CART, {
-      slug: "thanh-ly-nordic-naturals-omega-3-690mg",
+      slug: "hop-dung-vitamin-wheyshop",
       sizeId: "s1",
-      flavor: "Nguyên bản",
+      flavor: "",
       gift: "none",
     });
 
     const summary = computeCartSummary(cart);
 
     expect(summary.hasFreeShipping).toBe(false);
-    expect(summary.total).toBe(400_000);
+    expect(summary.total).toBe(150_000);
   });
 
   it("removes line when quantity drops to zero and falls back cleanly on broken storage", () => {

@@ -19,7 +19,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 690000,
         "sku": "NOW-KSM-66-A-1",
         "compareAtPrice": 850000,
@@ -58,7 +58,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 Viên",
         "price": 630000,
         "sku": "NOW-ASTAXANT-1",
         "compareAtPrice": 790000,
@@ -496,7 +496,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 350000,
         "sku": "NOW-OMEGA-3--1",
         "compareAtPrice": 380000,
@@ -538,7 +538,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "180 viên",
         "price": 550000,
         "sku": "NOW-ASHWAGAN-1",
         "compareAtPrice": 750000,
@@ -937,7 +937,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "120 viên",
         "price": 350000,
         "sku": "NUTRICOST-L--1",
         "compareAtPrice": 550000,
@@ -974,7 +974,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "240 viên",
         "price": 410000,
         "sku": "NUTRICOST-MA-1",
         "compareAtPrice": 990000,
@@ -1016,7 +1016,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "Mặc định",
         "price": 300000,
         "sku": "NUTRICOST-TR-1",
         "compareAtPrice": 990000
@@ -1060,7 +1060,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "180 viên",
         "price": 1000000,
         "sku": "THORNE-ZINC--1",
         "compareAtPrice": 1950000,
@@ -1094,7 +1094,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "Mặc định",
         "price": 750000,
         "sku": "ALLMAX-CREAT-1",
         "compareAtPrice": 1000000,
@@ -1216,7 +1216,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "180 viên",
         "price": 680000,
         "sku": "BIOTECH-MEGA-1",
         "compareAtPrice": 1000000,
@@ -1257,7 +1257,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "180 viên",
         "price": 750000,
         "sku": "NOW-MAGNESIU-1",
         "compareAtPrice": 990000,
@@ -1341,7 +1341,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "135 Viên",
         "price": 1250000,
         "sku": "SR-MAGTEIN-M-1",
         "compareAtPrice": 1450000,
@@ -1425,7 +1425,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "Mặc định",
         "price": 150000,
         "sku": "HOP-DUNG-VIT-1"
       }
@@ -1457,7 +1457,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 950000,
         "sku": "NOW-MAGTEIN--1",
         "compareAtPrice": 1150000,
@@ -1500,7 +1500,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "120 viên",
         "price": 1500000,
         "sku": "NORDIC-NATUR-1",
         "compareAtPrice": 1990000,
@@ -1540,7 +1540,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "60 viên",
         "price": 550000,
         "sku": "THORNE-ZINC--1",
         "compareAtPrice": 650000,
@@ -1577,7 +1577,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "100 viên",
         "price": 430000,
         "sku": "NOW-NAC-600M-1",
         "compareAtPrice": 500000,
@@ -1617,7 +1617,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "60 viên",
         "price": 1590000,
         "sku": "LIPOSOMAL-GL-1",
         "compareAtPrice": 1700000,
@@ -1654,7 +1654,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "60 viên",
         "price": 1950000,
         "sku": "LIPOSOMAL-GL-1",
         "compareAtPrice": 2550000,
@@ -1690,7 +1690,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "240 viên",
         "price": 660000,
         "sku": "WEBBER-MILK--1",
         "compareAtPrice": 790000,
@@ -1829,7 +1829,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "120 viên",
         "price": 450000,
         "sku": "DOCTOR-S-BES-1",
         "compareAtPrice": 550000,
@@ -1917,7 +1917,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "120 viên",
         "price": 550000,
         "sku": "NOW-MAGNESIU-1",
         "compareAtPrice": 750000,
@@ -2056,7 +2056,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "120 viên",
         "price": 799000,
         "sku": "WEBBER-NATUR-1",
         "compareAtPrice": 950000,
@@ -2250,7 +2250,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "100 viên",
         "price": 680000,
         "sku": "BIOTECHUSA-O-1",
         "compareAtPrice": 800000,
@@ -2293,7 +2293,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "100 viên",
         "price": 450000,
         "sku": "BIOTECH-CALC-1",
         "compareAtPrice": 550000,
@@ -2335,7 +2335,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 550000,
         "sku": "NUTREX-VITAD-1",
         "compareAtPrice": 750000,
@@ -2421,7 +2421,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 750000,
         "sku": "BIOTECH-TRIB-1",
         "compareAtPrice": 850000,
@@ -2506,7 +2506,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "60 servings",
         "price": 500000,
         "sku": "NUTREX-CREAT-1",
         "compareAtPrice": 650000,
@@ -2631,7 +2631,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 250000,
         "sku": "OSTROVIT-VIT-1",
         "compareAtPrice": 350000,
@@ -2751,7 +2751,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 550000,
         "sku": "BIOTECH-CA-D-1",
         "compareAtPrice": 650000,
@@ -2834,7 +2834,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 620000,
         "sku": "NOW-ZMA-90-V-1",
         "compareAtPrice": 790000,
@@ -2875,7 +2875,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "450ml",
         "price": 70000,
         "sku": "BINH-NUOC-CH-1",
         "compareAtPrice": 140000
@@ -2952,7 +2952,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "250ml",
         "price": 30000,
         "sku": "BINH-NUOC-CH-1",
         "compareAtPrice": 90000
@@ -3081,7 +3081,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "250ml",
         "price": 60000,
         "sku": "BINH-NUOC-CH-1",
         "compareAtPrice": 110000
@@ -3363,7 +3363,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "Mặc định",
         "price": 100000,
         "sku": "DAY-NHAY-THE-1",
         "compareAtPrice": 200000
@@ -3394,7 +3394,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "MÀU XANH 50-125lbs",
         "price": 170000,
         "sku": "DAY-KHANG-LU-1",
         "compareAtPrice": 350000
@@ -3482,7 +3482,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 500000,
         "sku": "OSTROVIT-AST-1",
         "compareAtPrice": 600000,
@@ -3518,7 +3518,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "120 viên",
         "price": 370000,
         "sku": "NOW-VITAMIN--1",
         "compareAtPrice": 450000,
@@ -3551,12 +3551,7 @@
     "hasShakerGift": false,
     "flavors": [],
     "sizes": [
-      {
-        "id": "s1",
-        "label": "Tiêu chuẩn",
-        "price": 50000,
-        "sku": "BINH-NUOC-CH-1"
-      }
+      { "id": "s1", "label": "170ml", "price": 50000, "sku": "BINH-NUOC-CH-1" }
     ],
     "summary": "Thương hiệu: Aonijie Xuất xứ: Trung Quốc Dung tích: 170ml",
     "labelFacts": []
@@ -3580,7 +3575,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "Mặc định",
         "price": 100000,
         "sku": "BINH-NUOC-TH-1"
       }
@@ -3608,7 +3603,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 350000,
         "sku": "OSTROVIT-VIT-1",
         "compareAtPrice": 450000,
@@ -3692,7 +3687,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "Mặc định",
         "price": 99000,
         "sku": "DAY-KEO-LUNG-1",
         "compareAtPrice": 250000
@@ -3723,7 +3718,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 250000,
         "sku": "OSTROVIT-VIT-1",
         "compareAtPrice": 450000,
@@ -3915,7 +3910,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 420000,
         "sku": "OSTROVIT-GLU-1",
         "compareAtPrice": 550000,
@@ -3956,7 +3951,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "100 viên",
         "price": 690000,
         "sku": "HYDROXYCUT-E-1",
         "compareAtPrice": 790000,
@@ -4010,7 +4005,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "60 viên",
         "price": 420000,
         "sku": "MUTANT-MULTI-1",
         "compareAtPrice": 650000,
@@ -4127,7 +4122,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "600ml",
         "price": 290000,
         "sku": "SMARTSHAKE-R-1",
         "compareAtPrice": 350000
@@ -4201,7 +4196,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "120 viên",
         "price": 330000,
         "sku": "NOW-VITAMIN--1",
         "compareAtPrice": 490000,
@@ -4356,7 +4351,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "200 viên",
         "price": 560000,
         "sku": "NOW-OMEGA-3--1",
         "compareAtPrice": 750000,
@@ -4455,7 +4450,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "60 viên",
         "price": 590000,
         "sku": "LIPO-6-BLACK-1",
         "compareAtPrice": 850000,
@@ -4738,88 +4733,6 @@
     "perkBadge": "Freeship"
   },
   {
-    "slug": "thanh-ly-nordic-naturals-omega-3-690mg",
-    "group": "clearance",
-    "name": "[ THANH LÝ ] Nordic Naturals Omega-3 690mg (60 viên)",
-    "shortName": "[ THANH LÝ ] Nordic Naturals Omega-3…",
-    "brand": "Nordic Naturals",
-    "category": "omega",
-    "images": [
-      "https://bizweb.dktcdn.net/100/517/390/products/20250711-105936-jpg-v-1752207081153-5b1dd68e-864f-4266-94f3-071cfe830511.jpg"
-    ],
-    "status": "in-stock",
-    "preorderFlavors": [],
-    "freeShipping": false,
-    "soldCount": 385,
-    "hasShakerGift": false,
-    "flavors": [],
-    "sizes": [
-      {
-        "id": "s1",
-        "label": "Viên bị dính",
-        "price": 400000,
-        "sku": "THANH-LY-NOR-1",
-        "compareAtPrice": 850000,
-        "servings": 30
-      }
-    ],
-    "summary": "Thương hiệu: Nordic Naturals Xuất xứ: Mỹ Định lượng: 60 viên Hàng thanh lý không áp dụng đổi trả",
-    "labelFacts": [
-      { "label": "Khẩu phần", "value": "2 viên nang mềm" },
-      { "label": "Số lần dùng mỗi hộp", "value": "30" },
-      { "label": "Calo", "value": "20" },
-      { "label": "Chất béo tổng", "value": "2 g" },
-      { "label": "Cholesterol", "value": "5 mg" },
-      { "label": "Tổng omega-3 (dạng triglyceride)", "value": "690 mg" },
-      { "label": "EPA", "value": "330 mg" },
-      { "label": "DHA", "value": "220 mg" }
-    ],
-    "perkBadge": "Thanh lý"
-  },
-  {
-    "slug": "thanh-ly-muscle-mass-gainer-12lbs-5-4kg",
-    "group": "clearance",
-    "name": "[ THANH LÝ ] Muscle Mass Gainer 12Lbs (5.4kg)",
-    "shortName": "[ THANH LÝ ] Muscle Mass Gainer 12Lbs…",
-    "brand": "Labrada",
-    "category": "mass",
-    "images": [
-      "https://bizweb.dktcdn.net/100/517/390/products/1-ccec0d6e-094c-474c-920c-f127af8d0e8b-3650d72d-8013-4ed3-a9a1-c294550e5952.jpg",
-      "https://bizweb.dktcdn.net/100/517/390/products/tp2-min-53722cbf-513d-4632-b7e4-c3fe37378226-e002aefd-0d57-4850-95b3-30b556479b63.png",
-      "https://bizweb.dktcdn.net/100/517/390/products/screen-shot-2026-09-25-at-14-19-12.png",
-      "https://bizweb.dktcdn.net/100/517/390/products/screen-shot-2026-09-25-at-14-19-20.png"
-    ],
-    "status": "in-stock",
-    "preorderFlavors": [],
-    "freeShipping": false,
-    "soldCount": 4115,
-    "hasShakerGift": false,
-    "flavors": [],
-    "sizes": [
-      {
-        "id": "s1",
-        "label": "Rách nhỏ",
-        "price": 1800000,
-        "sku": "THANH-LY-MUS-1",
-        "compareAtPrice": 2850000,
-        "servings": 16
-      }
-    ],
-    "summary": "Thương hiệu: Labrada Xuất xứ: Mỹ Định lượng: 12lbs ~ 5.4kg Sản phẩm được nhập khẩu bởi Công ty TNHH THƯƠNG MẠI BBT và phân phối bán lẻ tại WheyShop.",
-    "labelFacts": [
-      { "label": "Khẩu phần", "value": "9 muỗng (khoảng 340 g)" },
-      { "label": "Số lần dùng mỗi hộp", "value": "16" },
-      { "label": "Calo", "value": "1.265 kcal" },
-      { "label": "Chất béo", "value": "4,5 g" },
-      { "label": "Chất béo bão hòa", "value": "2 g" },
-      { "label": "Cholesterol", "value": "60 mg" },
-      { "label": "Natri", "value": "310 mg" },
-      { "label": "Carbohydrate", "value": "254 g" }
-    ],
-    "proteinPerServing": "52 g protein mỗi muỗng",
-    "perkBadge": "Thanh lý"
-  },
-  {
     "slug": "combo-nutrabio-whey-protein-isolate-3-3lbs-50-servings",
     "group": "combo",
     "name": "[COMBO] NutraBio Whey Protein Isolate 3.3Lbs (50 Servings)",
@@ -5065,7 +4978,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "90 viên",
         "price": 230000,
         "sku": "COMBO-OSTROV-1",
         "compareAtPrice": 250000
@@ -5138,7 +5051,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "180 viên",
         "price": 720000,
         "sku": "COMBO-NOW-MA-1",
         "compareAtPrice": 750000
@@ -5700,7 +5613,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "100 viên",
         "price": 430000,
         "sku": "COMBO-BIOTEC-1",
         "compareAtPrice": 450000
@@ -5729,7 +5642,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "180 viên",
         "price": 680000,
         "sku": "COMBO-BIOTEC-1"
       }
@@ -5908,7 +5821,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "100 viên",
         "price": 650000,
         "sku": "COMBO-BIOTEC-1",
         "compareAtPrice": 680000
@@ -5941,7 +5854,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "60 viên",
         "price": 1850000,
         "sku": "COMBO-CODE-A-1",
         "compareAtPrice": 1950000
@@ -5974,7 +5887,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "60 viên",
         "price": 1520000,
         "sku": "COMBO-CODE-A-1",
         "compareAtPrice": 1590000
@@ -6007,7 +5920,7 @@
     "sizes": [
       {
         "id": "s1",
-        "label": "Tiêu chuẩn",
+        "label": "120 viên",
         "price": 750000,
         "sku": "COMBO-WEBBER-1",
         "compareAtPrice": 799000
