@@ -24,6 +24,7 @@ import {
 } from "./format";
 import { shopMessages } from "./messages";
 import { ProductArtwork } from "./ProductArtwork";
+import { ProductDetailsSection } from "./ProductDetailsSection";
 import { ShopShell } from "./ShopShell";
 import { useShop } from "./useShop";
 
@@ -426,31 +427,7 @@ export function ProductPage() {
         </section>
       )}
 
-      {product.labelFacts.length > 0 && (
-        <section className="mx-3.5 mt-3 rounded-2xl bg-card p-3.5 shadow-[0_1px_2px_rgba(29,26,27,0.05)]">
-          <h2 className="text-sm font-extrabold text-ink">
-            {shopMessages.product.labelFactsHeading}
-          </h2>
-          <dl className="mt-2 divide-y divide-line text-xs">
-            {product.labelFacts.map((fact) => (
-              <div
-                key={fact.label}
-                className="grid grid-cols-[8.5rem_1fr] gap-2 py-2"
-              >
-                <dt className="text-muted">{fact.label}</dt>
-                <dd className="font-medium text-ink">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
-
-      <section className="mx-3.5 mt-3 rounded-2xl bg-card p-3.5 text-xs leading-relaxed shadow-[0_1px_2px_rgba(29,26,27,0.05)]">
-        <h2 className="text-sm font-extrabold text-ink">
-          {shopMessages.product.descriptionHeading}
-        </h2>
-        <p className="mt-1.5 text-ink">{product.summary}</p>
-      </section>
+      <ProductDetailsSection product={product} />
     </ShopShell>
   );
 }
