@@ -1,0 +1,335 @@
+import { ArrowLeft, Minus, Plus, Truck } from "lucide-react";
+import { useState, type FormEvent } from "react";
+import { Link, useNavigate } from "react-router";
+
+import {
+  CART_UPSELL_SLUG,
+  COUPON_WSGG30,
+  SHAKER_GIFT,
+  findProduct,
+  findSize,
+} from "./catalog";
+import { formatVnd } from "./format";
+import { shopMessages } from "./messages";
+import { ProductArtwork } from "./ProductArtwork";
+import { useShop } from "./useShop";
+import { ShopShell } from "./ShopShell";
+
+export function CartPage() {
+  const navigate = useNavigate();
+  const {
+    cart,
+    summary,
+    addItem,
+    updateQuantity,
+    applyCouponCode,
+    removeCoupon,
+  } = useShop();
+  const [couponInput, setCouponInput] = useState(
+    () => cart.appliedCoupon ?? cart.savedCoupon ?? "",
+  );
+  const [couponFeedback, setCouponFeedback] = useState<string | null>(null);
+
+  const upsellProduct = findProduct(CART_UPSELL_SLUG);
+  const hasUpsellInCart = summary.lines.some(
+    (line) => line.product.slug === CART_UPSELL_SLUG,
+  );
+
+  const handleApplyCoupon = (event: FormEvent) => {
+    event.preventDefault();
+    const ok = applyCouponCode(couponInput);
+    setCouponFeedback(
+      ok ? null : `Mã chưa hợp lệ (thử ${COUPON_WSGG30.code}).`,
+    );
+  };
+
+  if (summary.lines.length === 0) {
+    return (
+      <ShopShell showMiniCart={false}>
+        <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-line bg-card px-2 py-2.5">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            aria-label={shopMessages.backButtonLabel}
+            className="grid h-9 w-9 place-items-center rounded-full text-ink"
+          >
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+          <h1 className="text-base font-extrabold text-ink">
+            {shopMessages.cart.title(0)}
+          </h1>
+        </header>
+
+        <div className="mx-3.5 mt-6 rounded-2xl border border-line bg-card p-6 text-center">
+          <h2 className="text-base font-bold text-ink">
+            {shopMessages.cart.emptyTitle}
+          </h2>
+          <p className="mt-1 text-xs text-muted">
+            {shopMessages.cart.emptyHint}
+          </p>
+          <Link
+            to="/danh-muc"
+            className="mt-4 inline-block rounded-xl bg-brand px-4 py-2.5 text-xs font-bold text-white"
+          >
+            {shopMessages.cart.browseButton}
+          </Link>
+        </div>
+      </ShopShell>
+    );
+  }
+
+  const stickyCheckout = (
+    <div className="flex items-center justify-between border-t border-line bg-card px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div>
+        <span className="block text-xs text-muted">
+          {shopMessages.cart.total}
+        </span>
+        <strong className="text-lg font-extrabold text-brand-ink">
+          {formatVnd(summary.total)}
+        </strong>
+      </div>
+      <Link
+        to="/dat-hang"
+        className="rounded-xl bg-brand px-6 py-3 text-sm font-extrabold text-white"
+      >
+        {shopMessages.cart.checkoutCta}
+      </Link>
+    </div>
+  );
+
+  return (
+    <ShopShell
+      showBottomTabs={false}
+      showMiniCart={false}
+      stickyBottom={stickyCheckout}
+    >
+      <header className="sticky top-0 z-20 flex items-center gap-2 border-b border-line bg-card px-2 py-2.5">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          aria-label={shopMessages.backButtonLabel}
+          className="grid h-9 w-9 place-items-center rounded-full text-ink"
+        >
+          <ArrowLeft className="h-5 w-5" />
+        </button>
+        <h1 className="text-base font-extrabold text-ink">
+          {shopMessages.cart.title(summary.totalItems)}
+        </h1>
+      </header>
+
+      <div className="mx-3.5 mt-3 flex items-center gap-2 rounded-xl bg-good-weak px-3.5 py-2.5 text-xs font-semibold text-good">
+        <Truck className="h-4 w-4 shrink-0" />
+        <span>{shopMessages.cart.freeshipBanner}</span>
+      </div>
+
+      <section className="mx-3.5 mt-3 divide-y divide-line rounded-2xl border border-line bg-card">
+        {summary.lines.map((line) => (
+          <div key={line.item.key} className="flex items-start gap-3 p-3.5">
+            <Link
+              to={`/san-pham/${line.product.slug}`}
+              className="h-14 w-14 shrink-0 overflow-hidden rounded-xl"
+            >
+              <ProductArtwork
+                kind={line.product.artwork}
+                accentColor={line.product.accentColor}
+              />
+            </Link>
+
+            <div className="min-w-0 flex-1 text-xs">
+              <Link
+                to={`/san-pham/${line.product.slug}`}
+                className="block truncate text-[13.5px] font-bold text-ink"
+              >
+                {line.product.shortName} ({line.size.label})
+              </Link>
+              <span className="text-muted">{line.item.flavor}</span>
+              {line.noGiftDiscount > 0 && (
+                <span className="mt-0.5 block text-[11px] font-semibold text-good">
+                  {shopMessages.cart.noGiftApplied}
+                </span>
+              )}
+
+              <div className="mt-2 inline-flex items-center rounded-lg border border-line bg-paper">
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateQuantity(line.item.key, line.item.quantity - 1)
+                  }
+                  aria-label={`${shopMessages.cart.decreaseQty}: ${line.product.shortName}`}
+                  className="grid h-7 w-7 place-items-center text-ink"
+                >
+                  <Minus className="h-3.5 w-3.5" />
+                </button>
+                <strong className="min-w-7 text-center text-xs">
+                  {line.item.quantity}
+                </strong>
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateQuantity(line.item.key, line.item.quantity + 1)
+                  }
+                  aria-label={`${shopMessages.cart.increaseQty}: ${line.product.shortName}`}
+                  className="grid h-7 w-7 place-items-center text-ink"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="text-right text-xs">
+              <strong className="block text-sm font-extrabold text-ink">
+                {formatVnd(line.lineTotal - line.noGiftDiscount)}
+              </strong>
+              {line.size.compareAtPrice !== undefined && (
+                <s className="text-muted">
+                  {formatVnd(line.size.compareAtPrice * line.item.quantity)}
+                </s>
+              )}
+            </div>
+          </div>
+        ))}
+
+        {summary.shakerGiftCount > 0 && (
+          <div className="flex items-center gap-3 bg-brand-weak/30 p-3.5">
+            <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl">
+              <ProductArtwork kind={SHAKER_GIFT.artwork} />
+            </div>
+            <div className="flex-1 text-xs">
+              <strong className="block text-[13px] text-ink">
+                {SHAKER_GIFT.name}
+              </strong>
+              <span className="mr-1.5 inline-block rounded-full bg-brand-weak px-2 py-0.5 text-[10.5px] font-bold text-brand-ink">
+                {shopMessages.cart.giftBadge}
+              </span>
+              <span className="text-muted">
+                {shopMessages.cart.giftSubtitle(summary.shakerGiftCount)}
+              </span>
+            </div>
+            <div className="text-right text-xs">
+              <strong className="block text-sm font-extrabold text-good">
+                0đ
+              </strong>
+              <s className="text-muted">
+                {formatVnd(SHAKER_GIFT.worthPrice * summary.shakerGiftCount)}
+              </s>
+            </div>
+          </div>
+        )}
+      </section>
+
+      {upsellProduct !== undefined && !hasUpsellInCart && (
+        <section className="mx-3.5 mt-3 flex items-center gap-3 rounded-2xl border border-brand/30 bg-card p-3">
+          <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl">
+            <ProductArtwork
+              kind={upsellProduct.artwork}
+              accentColor={upsellProduct.accentColor}
+            />
+          </div>
+          <div className="min-w-0 flex-1 text-xs">
+            <span className="block text-[11px] font-semibold text-brand-ink">
+              {shopMessages.cart.upsellEyebrow}
+            </span>
+            <strong className="block truncate text-[13px] text-ink">
+              {upsellProduct.name}
+            </strong>
+            <span className="font-bold text-brand-ink">
+              {formatVnd(findSize(upsellProduct).price)}
+            </span>{" "}
+            {findSize(upsellProduct).compareAtPrice !== undefined && (
+              <s className="text-muted">
+                {formatVnd(findSize(upsellProduct).compareAtPrice!)}
+              </s>
+            )}
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              addItem({
+                slug: upsellProduct.slug,
+                sizeId: findSize(upsellProduct).id,
+                flavor: upsellProduct.flavors[0] ?? "",
+                gift: "none",
+                productLabel: upsellProduct.shortName,
+              })
+            }
+            className="shrink-0 rounded-lg bg-brand-weak px-3 py-1.5 text-xs font-bold text-brand-ink"
+          >
+            {shopMessages.cart.upsellAdd}
+          </button>
+        </section>
+      )}
+
+      <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5">
+        <form onSubmit={handleApplyCoupon} className="flex gap-2">
+          <input
+            type="text"
+            value={couponInput}
+            onChange={(event) => setCouponInput(event.target.value)}
+            placeholder={shopMessages.cart.couponPlaceholder}
+            aria-label={shopMessages.cart.couponPlaceholder}
+            className="h-9 flex-1 rounded-lg border border-line bg-paper px-3 text-xs font-semibold uppercase text-ink placeholder:normal-case placeholder:font-normal focus:border-brand focus:outline-none"
+          />
+          {cart.appliedCoupon !== null ? (
+            <button
+              type="button"
+              onClick={() => {
+                removeCoupon();
+                setCouponFeedback(null);
+              }}
+              className="rounded-lg border border-line px-3 text-xs font-bold text-muted"
+            >
+              {shopMessages.cart.couponRemove}
+            </button>
+          ) : (
+            <button
+              type="submit"
+              className="rounded-lg bg-ink px-3.5 text-xs font-bold text-white"
+            >
+              {shopMessages.cart.couponApply}
+            </button>
+          )}
+        </form>
+        {couponFeedback !== null && (
+          <p className="mt-1.5 text-xs text-brand-ink">{couponFeedback}</p>
+        )}
+        {cart.appliedCoupon === COUPON_WSGG30.code &&
+          !summary.couponApplied && (
+            <p className="mt-1.5 text-xs text-muted">
+              {shopMessages.cart.couponMinHint}
+            </p>
+          )}
+
+        <dl className="mt-3 space-y-1.5 border-t border-line pt-3 text-xs">
+          <div className="flex justify-between">
+            <dt className="text-muted">{shopMessages.cart.subtotal}</dt>
+            <dd className="font-semibold text-ink">
+              {formatVnd(summary.subtotal)}
+            </dd>
+          </div>
+          {summary.noGiftSavings > 0 && (
+            <div className="flex justify-between text-good">
+              <dt>{shopMessages.cart.noGiftDiscountRow}</dt>
+              <dd className="font-semibold">
+                -{formatVnd(summary.noGiftSavings)}
+              </dd>
+            </div>
+          )}
+          {summary.couponSavings > 0 && (
+            <div className="flex justify-between text-good">
+              <dt>{shopMessages.cart.couponDiscountRow(COUPON_WSGG30.code)}</dt>
+              <dd className="font-semibold">
+                -{formatVnd(summary.couponSavings)}
+              </dd>
+            </div>
+          )}
+          <div className="flex justify-between">
+            <dt className="text-muted">{shopMessages.cart.shippingFee}</dt>
+            <dd className="font-semibold text-good">
+              {shopMessages.cart.shippingFree}
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </ShopShell>
+  );
+}

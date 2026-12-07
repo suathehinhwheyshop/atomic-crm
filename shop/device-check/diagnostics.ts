@@ -51,7 +51,7 @@ export const collectDiagnostics = (): Diagnostics => {
     openedAt,
     navigationType,
     userAgent,
-    environment: detectEnvironment(userAgent),
+    environment: detectEnvironment(userAgent, window.location.search),
     localVisits: recordVisit(
       localStorageStore(VISITS_STORAGE_KEY),
       openedAt,

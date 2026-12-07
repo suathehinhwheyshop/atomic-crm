@@ -1,14 +1,24 @@
+import { BrowserRouter, Navigate, Route, Routes } from "react-router";
+
 import { ZALO_OA_ID } from "./config";
 import { DeviceCheckPage } from "./device-check/DeviceCheckPage";
 import type { Diagnostics } from "./device-check/diagnostics";
 import { usePageTimings } from "./device-check/timings";
+import { CartPage } from "./storefront/CartPage";
+import { CategoryPage } from "./storefront/CategoryPage";
+import { CheckoutPage } from "./storefront/CheckoutPage";
+import { HomePage } from "./storefront/HomePage";
+import { OrdersPage } from "./storefront/OrdersPage";
+import { ProductPage } from "./storefront/ProductPage";
+import { ShopProvider } from "./storefront/ShopContext";
+import type { ShopStorage } from "./storefront/useShop";
 
 interface AppProps {
   diagnostics: Diagnostics;
+  storage?: ShopStorage;
 }
 
-// Phase 0 has a single page. The storefront routes replace this in phase 1.
-export default function App({ diagnostics }: AppProps) {
+function DeviceCheckRoute({ diagnostics }: { diagnostics: Diagnostics }) {
   const timings = usePageTimings();
   const { origin, pathname } = window.location;
 
@@ -19,5 +29,35 @@ export default function App({ diagnostics }: AppProps) {
       oaId={ZALO_OA_ID || null}
       pageUrl={`${origin}${pathname}`}
     />
+  );
+}
+
+export function ShopRoutes({ diagnostics }: { diagnostics: Diagnostics }) {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/uu-dai" element={<HomePage dealsOnly />} />
+      <Route path="/danh-muc" element={<CategoryPage />} />
+      <Route path="/san-pham/:slug" element={<ProductPage />} />
+      <Route path="/gio-hang" element={<CartPage />} />
+      <Route path="/dat-hang" element={<CheckoutPage />} />
+      <Route path="/don-hang" element={<OrdersPage />} />
+      <Route path="/don-hang/:code" element={<OrdersPage />} />
+      <Route
+        path="/device-check"
+        element={<DeviceCheckRoute diagnostics={diagnostics} />}
+      />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+export default function App({ diagnostics, storage }: AppProps) {
+  return (
+    <ShopProvider storage={storage}>
+      <BrowserRouter>
+        <ShopRoutes diagnostics={diagnostics} />
+      </BrowserRouter>
+    </ShopProvider>
   );
 }

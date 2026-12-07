@@ -3323,14 +3323,19 @@ flowchart TB
               <tr>
                 <th>Trình duyệt trong Zalo</th>
                 <td>
-                  <span class="tag tag-q">Chưa kiểm</span> Em chưa thử trên máy
-                  thật: nhớ thông tin, lưu ảnh, tốc độ, thanh công cụ của Zalo
-                  có che thanh đáy không. Trang thử nhận ra Zalo bằng chữ “Zalo”
-                  trong chuỗi nhận dạng trình duyệt; đó là giả định của em.
+                  <span class="tag tag-ok">Đã kiểm 2 máy</span> Ngày 07/12/2026:
+                  <strong>iPhone</strong> (iOS 18.7,
+                  <code>Zalo iOS/261102804</code>) tải xong 1,79s (firstPaint
+                  1,18s). <strong>Android</strong> mở bằng tab Chromium rút gọn
+                  UA (không có chữ “Zalo” trong UA) nhưng gắn
+                  <code>zarsrc=30&amp;utm_source=zalo&amp;gidzl=…</code>, tải
+                  xong 1,30s (firstPaint 1,44s). Đã sửa code nhận diện Zalo trên
+                  Android theo tham số URL này.
                 </td>
                 <td>
-                  Giai đoạn 0, trước khi viết phần còn lại. Kết quả anh dán về
-                  có kèm chuỗi nhận dạng thật để em sửa cho đúng.
+                  Đã sửa <code>environment.ts</code>. Vì Android mở bằng
+                  Chromium tab nên lưu ảnh QR, sao chép và nhớ giỏ hàng dùng
+                  đúng trình duyệt Chrome chuẩn của máy.
                 </td>
               </tr>
               <tr>

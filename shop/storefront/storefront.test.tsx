@@ -1,0 +1,93 @@
+import { MemoryRouter } from "react-router";
+import { describe, expect, it } from "vitest";
+import { render } from "vitest-browser-react";
+
+import { ShopRoutes } from "../App";
+import type { Diagnostics } from "../device-check/diagnostics";
+import { memoryStore } from "../device-check/memoryStore";
+import { ShopProvider } from "./ShopContext";
+
+const TEST_DIAGNOSTICS: Diagnostics = {
+  openedAt: new Date("2026-12-07T08:30:00.000Z"),
+  navigationType: "navigate",
+  userAgent: "Mozilla/5.0 (iPhone) Zalo iOS/261102804",
+  environment: { isZalo: true, platform: "ios" },
+  localVisits: { count: 1, previousAt: null },
+  cookieVisits: { count: 1, previousAt: null },
+  source: "zalo",
+  url: "https://wheyshop-shop.pages.dev/",
+  screen: "430 × 800 @3x",
+  canShareFiles: false,
+};
+
+const renderStorefront = async (initialPath = "/") => {
+  const storage = {
+    cart: memoryStore(),
+    orders: memoryStore(),
+  };
+  return render(
+    <ShopProvider storage={storage}>
+      <MemoryRouter initialEntries={[initialPath]}>
+        <ShopRoutes diagnostics={TEST_DIAGNOSTICS} />
+      </MemoryRouter>
+    </ShopProvider>,
+  );
+};
+
+describe("Phase 1 storefront flow", () => {
+  it("completes an end-to-end order from home page through product, cart, and checkout", async () => {
+    const screen = await renderStorefront("/");
+
+    // Save the WSGG30 coupon on the home screen.
+    await screen.getByRole("button", { name: "Lưu mã" }).click();
+    await expect
+      .element(screen.getByRole("button", { name: "Đã lưu" }))
+      .toBeVisible();
+
+    // Open NutraBio Whey Protein Isolate product detail page.
+    await screen
+      .getByRole("link", {
+        name: "NutraBio Whey Protein Isolate 5Lbs (74 Servings)",
+      })
+      .first()
+      .click();
+
+    await expect.element(screen.getByText("Rẻ hơn 18% mỗi lần")).toBeVisible();
+
+    // Buy now navigates directly to the cart with the shaker gift and WSGG30 discount.
+    await screen.getByRole("button", { name: /Mua ngay/ }).click();
+
+    await expect
+      .element(screen.getByRole("heading", { name: "Giỏ hàng (1)" }))
+      .toBeVisible();
+    await expect
+      .element(screen.getByText("Bình lắc WheyShop 700ml"))
+      .toBeVisible();
+    await expect.element(screen.getByText("3.620.000đ")).toBeVisible();
+
+    // Proceed to one-page checkout.
+    await screen.getByRole("link", { name: "Đặt hàng" }).click();
+
+    await screen.getByLabelText("Số điện thoại").fill("0912345678");
+    await screen.getByLabelText("Họ tên").fill("Nguyễn Văn An");
+    await screen
+      .getByLabelText("Địa chỉ nhận hàng")
+      .fill("123 Cầu Giấy, Quận Cầu Giấy, Hà Nội");
+
+    await screen.getByRole("button", { name: "Xác nhận đặt hàng" }).click();
+
+    // Lands on order confirmation with order code WS-1024 and transfer note WS1024.
+    await expect
+      .element(screen.getByRole("heading", { name: "Đã nhận đơn WS-1024" }))
+      .toBeVisible();
+    await expect.element(screen.getByText("WS1024")).toBeVisible();
+  });
+
+  it("keeps the phase 0 device check reachable at /device-check", async () => {
+    const screen = await renderStorefront("/device-check");
+
+    await expect
+      .element(screen.getByRole("heading", { name: "Kiểm tra trong Zalo" }))
+      .toBeVisible();
+  });
+});

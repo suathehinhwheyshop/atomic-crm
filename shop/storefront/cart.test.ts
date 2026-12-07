@@ -1,0 +1,140 @@
+import { describe, expect, it } from "vitest";
+
+import { memoryStore, refusingStore } from "../device-check/memoryStore";
+import {
+  EMPTY_CART,
+  addItemToCart,
+  computeCartSummary,
+  readCartState,
+  setCartItemQuantity,
+  validateCheckout,
+} from "./cart";
+import {
+  discountPercent,
+  formatVnd,
+  pricePerServing,
+  servingSavingsPercent,
+} from "./format";
+
+describe("storefront formatting and per-serving math", () => {
+  it("formats VND amounts with dot thousand separators", () => {
+    expect(formatVnd(0)).toBe("0đ");
+    expect(formatVnd(3_650_000)).toBe("3.650.000đ");
+    expect(formatVnd(-30_000)).toBe("-30.000đ");
+  });
+
+  it("computes discount percentage and per-serving savings", () => {
+    expect(discountPercent(3_650_000, 3_850_000)).toBe(5);
+    expect(discountPercent(500_000, 500_000)).toBeNull();
+    expect(pricePerServing(3_650_000, 74)).toBe(49_300);
+    expect(servingSavingsPercent(3_000_000, 50, 3_650_000, 74)).toBe(18);
+  });
+});
+
+describe("cart calculations and storage resilience", () => {
+  it("includes free shaker gift by default and applies WSGG30 above 1,000,000 VND", () => {
+    // Arrange
+    const withWhey = addItemToCart(
+      { ...EMPTY_CART, savedCoupon: "WSGG30", appliedCoupon: "WSGG30" },
+      {
+        slug: "nutrabio-whey-protein-isolate",
+        sizeId: "5lbs",
+        flavor: "Gourmet Chocolate",
+        gift: "shaker",
+      },
+    );
+
+    // Act
+    const summary = computeCartSummary(withWhey);
+
+    // Assert
+    expect(summary.totalItems).toBe(1);
+    expect(summary.shakerGiftCount).toBe(1);
+    expect(summary.subtotal).toBe(3_650_000);
+    expect(summary.couponApplied).toBe(true);
+    expect(summary.couponSavings).toBe(30_000);
+    expect(summary.shippingFee).toBe(0);
+    expect(summary.total).toBe(3_620_000);
+  });
+
+  it("deducts 30,000 VND per tub when customer declines the shaker gift", () => {
+    const cart = addItemToCart(EMPTY_CART, {
+      slug: "nutrabio-whey-protein-isolate",
+      sizeId: "3.3lbs",
+      flavor: "Creamy Vanilla",
+      gift: "discount30k",
+      quantity: 2,
+    });
+
+    const summary = computeCartSummary(cart);
+
+    expect(summary.shakerGiftCount).toBe(0);
+    expect(summary.noGiftSavings).toBe(60_000);
+    expect(summary.total).toBe(5_940_000);
+  });
+
+  it("does not apply WSGG30 when subtotal is below 1,000,000 VND", () => {
+    const cart = addItemToCart(
+      { ...EMPTY_CART, appliedCoupon: "WSGG30" },
+      {
+        slug: "ostrovit-vitamin-vit-min",
+        sizeId: "90tabs",
+        flavor: "Viên nén",
+        gift: "none",
+      },
+    );
+
+    const summary = computeCartSummary(cart);
+
+    expect(summary.couponApplied).toBe(false);
+    expect(summary.total).toBe(250_000);
+  });
+
+  it("removes line when quantity drops to zero and falls back cleanly on broken storage", () => {
+    const added = addItemToCart(EMPTY_CART, {
+      slug: "ostrovit-vitamin-vit-min",
+      sizeId: "90tabs",
+      flavor: "Viên nén",
+      gift: "none",
+    });
+    const removed = setCartItemQuantity(added, added.items[0].key, 0);
+    expect(removed.items).toHaveLength(0);
+
+    expect(readCartState(refusingStore())).toEqual(EMPTY_CART);
+    expect(readCartState(memoryStore("{bad json"))).toEqual(EMPTY_CART);
+  });
+});
+
+describe("checkout validation", () => {
+  it("rejects invalid Vietnamese mobile numbers and missing shipping address", () => {
+    const errors = validateCheckout({
+      phone: "12345",
+      customerName: "A",
+      deliveryMode: "shipping",
+      address: "HN",
+      pickupBranch: "hn",
+      paymentMethod: "qr",
+      note: "",
+    });
+
+    expect(errors).toEqual({
+      phone: "invalid_phone",
+      customerName: "invalid_name",
+      address: "invalid_address",
+    });
+  });
+
+  it("allows store pickup without requiring a street address", () => {
+    const errors = validateCheckout({
+      phone: "0912 345 678",
+      customerName: "Nguyen Van An",
+      deliveryMode: "pickup",
+      address: "",
+      pickupBranch: "hcm",
+      paymentMethod: "cod",
+      note: "",
+    });
+
+    expect(errors).toEqual({});
+  });
+});

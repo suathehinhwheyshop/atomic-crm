@@ -4,13 +4,20 @@ Customer-facing web shop opened from the WheyShop Zalo Official Account. It repl
 the third-party Zalo Mini App. The plan, with decisions and phases, is in
 [`docs/plans/zalo-storefront-plan.html`](../docs/plans/zalo-storefront-plan.html).
 
-## Status: phase 0
+## Status: phase 1 storefront UI (preview)
 
-The app currently serves one page, the **device check** (`device-check/`). It is opened
-inside Zalo on real phones to learn what the in-app browser allows before the shop is
-built: detection of Zalo, load speed, storage between opens, saving a QR image, copying
-text, jumping back to the OA chat, and the link preview. The tester copies a plain-text
-report from the bottom of the page and sends it back.
+The storefront now serves the Direction 1 mobile shopping flow (`storefront/`):
+home, deals (`/uu-dai`), category & search (`/danh-muc`), product detail
+(`/san-pham/:slug`), cart (`/gio-hang`), one-page checkout (`/dat-hang`), and
+order confirmation (`/don-hang`, `/don-hang/:code`). Until the Supabase backend
+and full product workbook are connected, it runs against a 7-product verified
+WheyShop seed catalog and persists cart/orders in browser storage.
+
+The Phase 0 **device check** (`device-check/`) remains available at
+`/device-check` for testing inside Zalo on real phones. Real-device findings on
+2026-12-07 confirmed `Zalo iOS/...` on iPhone and showed that Android opens
+links in a Chromium tab without a `Zalo` UA token (identified via Zalo's
+`zarsrc`/`gidzl`/`utm_source=zalo` query parameters).
 
 Three things about that report:
 

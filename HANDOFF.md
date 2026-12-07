@@ -36,11 +36,23 @@ repository. Edit the HTML files directly from now on.
 ## Done
 
 - Research, options, costs, deploy path, roadmap: all in the plan.
-- Phase 0 device check page (`shop/device-check/`), 78 tests passing, production
-  build passing.
-- UI redrawn after the owner rejected the first black-and-white direction. Three
-  new directions modelled on wheyshop.vn; direction 1 ("Quen mat", close to the
-  current site) is recommended and already applied to the device check page.
+- Cloudflare Pages connected at `https://wheyshop-shop.pages.dev` (production
+  branch `claude/kind-cannon-eklh55`, build watch paths set to `shop/*`,
+  `vite.shop.config.ts`, `package.json`, `package-lock.json`). Owner approved
+  automatic preview updates on this branch.
+- Zalo OA id set in `shop/config.ts` (`2976595427428579246`).
+- Phase 0 device check verified on real iPhone (`Zalo iOS/261102804`, rendered
+  1793 ms) and real Android (Chromium tab with reduced UA and
+  `?zarsrc=30&utm_source=zalo&gidzl=...`, rendered 1301 ms). Fixed Zalo
+  detection in `shop/device-check/environment.ts` to check Zalo URL parameters
+  as well as the user agent.
+- Owner selected UI direction 1.
+- Phase 1 storefront UI built in `shop/storefront/` and routed from
+  `shop/App.tsx`: home, deals, category & search, product detail (per-serving
+  pricing, size savings badge, shaker gift vs 30k discount), cart (one-tap
+  upsell, `WSGG30` coupon, free shipping), one-page checkout (home delivery or
+  4-branch pickup, QR or COD), and order confirmation (`/don-hang/:code`). Phase
+  0 device check remains reachable at `/device-check`.
 - Catalog read from wheyshop.vn `/products.json` (2026-12-06): 178 real products,
   575 variants, 36 combo listings, 2 discount placeholders. A workbook
   `wheyshop-san-pham.xlsx` with cells for the owner to fill in was sent to the
@@ -48,41 +60,25 @@ repository. Edit the HTML files directly from now on.
 
 ## In progress / waiting on the owner
 
-Nothing is half-coded. Work is blocked on the owner's answers (plan, section 13):
-
-1. Pick UI direction 1, 2 or 3.
-2. Create a Cloudflare account and connect this repository (plan, section 06):
-   production branch `claude/kind-cannon-eklh55`, build command
-   `npm run build:shop`, output directory `dist-shop`. Once connected, every push
-   of shop code updates the preview link, which the owner counts as a deploy:
-   pushes of `shop/` then need the owner's explicit go-ahead.
-3. Send the numeric Zalo OA id.
-4. Open the device check link inside Zalo on one iPhone and one Android phone and
-   send back the copied report.
-5. Fill in the product workbook (company goods or hand-carried, 33 variants
-   without SKU, stock per branch), or send a Sapo stock export.
-6. Confirm the shipping rule (the owner said free shipping for everything; the
-   policy page on wheyshop.vn says free above 1,500,000 VND and up to 50,000 VND
-   support above 700,000 VND) and whether store pickup is offered.
-7. Confirm which promotions carry over, the OA package, the AI assistant
-   questions (plan, end of section 09), the current mini app vendor, and whether
-   the repository stays public.
+1. Fill in the product workbook (company goods or hand-carried, 33 variants
+   without SKU, stock per branch), or send a Sapo stock export so the full
+   178-product catalog replaces the 7-product seed in `shop/storefront/catalog.ts`.
+2. Create the Supabase project for Phase 1 persistence and provide the
+   receiving bank account details for live VietQR generation + custom domain
+   CNAME (`shop.wheyshop.vn`).
+3. Confirm which promotions carry over for Phase 2, the OA package, the AI
+   assistant questions (`chat.wheyshop.vn` repo/CORS/monthly cost), the current
+   mini app vendor, and whether the repository stays public.
 
 ## Next steps
 
-1. When the OA id arrives: set `ZALO_OA_ID` in `shop/config.ts:6`. The check row
-   that uses it is at `shop/device-check/DeviceCheckPage.tsx:207`.
-2. When the device report arrives: confirm or fix the Zalo user-agent rule in
-   `shop/device-check/environment.ts` (it is an assumption until then) and record
-   the findings in the plan, section 12.
-3. If the owner picks direction 2 or 3: change the tokens in `shop/shop.css:6`
-   and the classes in `shop/device-check/CheckRow.tsx` to match the mockups.
-4. Phase 1 (plan, section 11): build the real screens from the mockups in
-   `docs/plans/zalo-storefront-giao-dien.html` (home, category, product, cart,
-   checkout, order done), routed from `shop/App.tsx`. Design the Supabase tables
-   listed in the plan, section 10, in `supabase/schemas/` and generate the
-   migration; do not touch a production database without the owner's approval.
-5. Phase 2 and later: AI assistant, Zalo OA messages. See the plan.
+1. Design the `shop_*` Supabase tables (plan, section 10) in `supabase/schemas/`,
+   generate migrations, and wire order creation + live catalog reads once the
+   owner creates the Supabase project and sends the completed product workbook.
+2. Replace the demo QR SVG on `OrdersPage` with real VietQR generation once the
+   receiving bank account details are provided.
+3. Phase 2 and later: full upsell rules engine, AI assistant integration, Zalo
+   OA webhook/ZBS messages. See the plan.
 
 ## Run, build, test
 
