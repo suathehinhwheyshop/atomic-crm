@@ -83,47 +83,45 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-2.5">
-        <span className="truncate text-[11px] font-medium text-muted">
+        <span className="truncate text-[11px] leading-4 font-medium text-muted">
           {product.brand}
         </span>
 
         <Link
           to={`/san-pham/${product.slug}`}
-          className="mt-0.5 line-clamp-2 min-h-[2.35rem] text-[13px] leading-snug font-semibold text-ink active:opacity-75"
+          className="mt-0.5 line-clamp-2 h-[2.35rem] text-[13px] leading-snug font-semibold text-ink active:opacity-75"
         >
           {product.name}
         </Link>
 
-        <div className="mt-auto pt-1.5">
-          <div className="flex flex-wrap items-baseline gap-x-1.5">
-            <strong className="text-[14.5px] font-extrabold tracking-tight text-brand">
-              {formatVnd(defaultSize.price)}
-            </strong>
+        <div className="mt-1.5 flex flex-col">
+          <strong className="text-[15px] leading-5 font-extrabold tracking-tight text-brand tabular-nums">
+            {formatVnd(defaultSize.price)}
+          </strong>
+          <span className="min-h-[15px] text-[11px] leading-[15px] text-muted/80 tabular-nums">
             {defaultSize.compareAtPrice !== undefined && (
-              <s className="text-[11px] text-muted/80">
-                {formatVnd(defaultSize.compareAtPrice)}
-              </s>
+              <s>{formatVnd(defaultSize.compareAtPrice)}</s>
+            )}
+          </span>
+        </div>
+
+        <div className="mt-auto pt-1">
+          <div className="flex min-h-[16px] flex-wrap items-center gap-x-1.5 text-[11px] leading-4 text-muted">
+            {product.ratingAvg !== undefined &&
+              (product.ratingCount ?? 0) > 0 && (
+                <span className="inline-flex items-center gap-0.5 font-semibold text-amber-600">
+                  <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                  {product.ratingAvg.toFixed(1)}
+                </span>
+              )}
+            {product.soldCount > 0 && (
+              <span>{shopMessages.card.sold(product.soldCount)}</span>
             )}
           </div>
 
-          {(product.soldCount > 0 || (product.ratingCount ?? 0) > 0) && (
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-muted">
-              {product.ratingAvg !== undefined &&
-                (product.ratingCount ?? 0) > 0 && (
-                  <span className="inline-flex items-center gap-0.5 font-semibold text-amber-600">
-                    <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
-                    {product.ratingAvg.toFixed(1)}
-                  </span>
-                )}
-              {product.soldCount > 0 && (
-                <span>{shopMessages.card.sold(product.soldCount)}</span>
-              )}
-            </div>
-          )}
-
           {(perServing !== null ||
             (product.perkBadge !== undefined && !isPreorder)) && (
-            <p className="mt-0.5 truncate text-[11px] text-muted">
+            <p className="mt-0.5 truncate text-[11px] leading-4 text-muted">
               {[
                 perServing !== null
                   ? shopMessages.card.perServing(formatVnd(perServing))
