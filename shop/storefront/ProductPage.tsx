@@ -161,7 +161,7 @@ export function ProductPage() {
       stickyBottom={stickyBar}
     >
       {/* Full-bleed swipeable gallery with floating back + cart controls */}
-      <div className="relative bg-[#f7f7f8]">
+      <div className="relative border-b border-line/60 bg-white">
         <div className="pointer-events-none absolute top-3 right-3 left-3 z-20 flex items-center justify-between">
           <button
             type="button"
@@ -198,13 +198,13 @@ export function ProductPage() {
                   key={imgSrc}
                   type="button"
                   onClick={() => setZoomedImage(imgSrc)}
-                  className="aspect-square max-h-88 w-full shrink-0 snap-center p-4"
+                  className="flex h-72 w-full shrink-0 snap-center items-center justify-center bg-white p-5"
                   aria-label={`Phóng to ảnh ${idx + 1}`}
                 >
                   <img
                     src={imgSrc}
                     alt={`${product.name} ${idx + 1}`}
-                    className="h-full w-full object-contain"
+                    className="max-h-full max-w-full object-contain"
                   />
                 </button>
               ))}
@@ -250,7 +250,7 @@ export function ProductPage() {
                 type="button"
                 onClick={() => scrollToImage(idx)}
                 aria-label={`${product.shortName} ${idx + 1}`}
-                className={`h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-[#f7f7f8] p-1 ${
+                className={`h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-white p-1 ${
                   idx === activeImageIdx
                     ? "ring-2 ring-ink"
                     : "ring-1 ring-line opacity-70"

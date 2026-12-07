@@ -143,7 +143,7 @@ export function CartPage() {
           <div key={line.item.key} className="flex items-start gap-3 p-3.5">
             <Link
               to={`/san-pham/${line.product.slug}`}
-              className="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#f7f7f8] p-1"
+              className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line/60 bg-white p-1.5"
             >
               {line.product.images.length > 0 ? (
                 <img

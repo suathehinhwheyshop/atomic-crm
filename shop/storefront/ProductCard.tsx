@@ -35,7 +35,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
         compact ? "w-[152px] min-w-[152px] flex-none snap-start" : ""
       }`}
     >
-      <div className="relative aspect-square bg-[#f7f7f8] p-2">
+      <div className="relative flex aspect-square items-center justify-center border-b border-line/60 bg-white p-3">
         <div className="absolute top-2 left-2 z-10 flex flex-col items-start gap-1">
           {offPct !== null && (
             <span className="rounded-md bg-ink px-1.5 py-0.5 text-[10.5px] leading-none font-bold text-white">
@@ -51,7 +51,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
 
         <Link
           to={`/san-pham/${product.slug}`}
-          className="block h-full w-full overflow-hidden"
+          className="flex h-full w-full items-center justify-center overflow-hidden"
         >
           {product.images.length > 0 ? (
             <img
@@ -59,7 +59,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
               alt={product.name}
               loading={compact ? "eager" : "lazy"}
               decoding="async"
-              className="h-full w-full object-contain"
+              className="max-h-[90%] max-w-[90%] object-contain"
             />
           ) : (
             <ProductArtwork
