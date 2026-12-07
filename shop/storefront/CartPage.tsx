@@ -164,9 +164,14 @@ export function CartPage() {
                 to={`/san-pham/${line.product.slug}`}
                 className="block truncate text-[13.5px] font-bold text-ink"
               >
-                {line.product.shortName} ({line.size.label})
+                {line.product.shortName}
+                {line.size.label !== "Tiêu chuẩn"
+                  ? ` (${line.size.label})`
+                  : ""}
               </Link>
-              <span className="text-muted">{line.item.flavor}</span>
+              {line.item.flavor.trim() !== "" && (
+                <span className="text-muted">{line.item.flavor}</span>
+              )}
               {line.noGiftDiscount > 0 && (
                 <span className="mt-0.5 block text-[11px] font-semibold text-good">
                   {shopMessages.cart.noGiftApplied}

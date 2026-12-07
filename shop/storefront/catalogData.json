@@ -15,7 +15,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -54,7 +54,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -492,7 +492,7 @@
     "freeShipping": true,
     "soldCount": 211,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -534,7 +534,7 @@
     "freeShipping": true,
     "soldCount": 366,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -664,7 +664,7 @@
     "freeShipping": true,
     "soldCount": 385,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -933,7 +933,7 @@
     "freeShipping": false,
     "soldCount": 394,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -970,7 +970,7 @@
     "freeShipping": true,
     "soldCount": 384,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1012,7 +1012,7 @@
     "freeShipping": true,
     "soldCount": 285,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1056,7 +1056,7 @@
     "freeShipping": true,
     "soldCount": 189,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1090,7 +1090,7 @@
     "freeShipping": true,
     "soldCount": 774,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1212,7 +1212,7 @@
     "freeShipping": false,
     "soldCount": 102,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1253,7 +1253,7 @@
     "freeShipping": true,
     "soldCount": 709,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1337,7 +1337,7 @@
     "freeShipping": true,
     "soldCount": 175,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1421,7 +1421,7 @@
     "freeShipping": false,
     "soldCount": 173,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1453,7 +1453,7 @@
     "freeShipping": true,
     "soldCount": 100,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1496,7 +1496,7 @@
     "freeShipping": true,
     "soldCount": 586,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1536,7 +1536,7 @@
     "freeShipping": true,
     "soldCount": 322,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1573,7 +1573,7 @@
     "freeShipping": true,
     "soldCount": 111,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1613,7 +1613,7 @@
     "freeShipping": true,
     "soldCount": 456,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1650,7 +1650,7 @@
     "freeShipping": true,
     "soldCount": 89,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1686,7 +1686,7 @@
     "freeShipping": true,
     "soldCount": 60,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1730,7 +1730,7 @@
     "freeShipping": true,
     "soldCount": 1250,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1778,7 +1778,7 @@
     "freeShipping": true,
     "soldCount": 1186,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1825,7 +1825,7 @@
     "freeShipping": true,
     "soldCount": 268,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1864,7 +1864,7 @@
     "freeShipping": true,
     "soldCount": 5743,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1913,7 +1913,7 @@
     "freeShipping": true,
     "soldCount": 112,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -1955,7 +1955,7 @@
     "freeShipping": true,
     "soldCount": 3450,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2052,7 +2052,7 @@
     "freeShipping": true,
     "soldCount": 133,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2098,7 +2098,7 @@
     "freeShipping": true,
     "soldCount": 4788,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2149,7 +2149,7 @@
     "freeShipping": true,
     "soldCount": 388,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2246,7 +2246,7 @@
     "freeShipping": true,
     "soldCount": 200,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2289,7 +2289,7 @@
     "freeShipping": true,
     "soldCount": 351,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2331,7 +2331,7 @@
     "freeShipping": true,
     "soldCount": 308,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2417,7 +2417,7 @@
     "freeShipping": true,
     "soldCount": 223,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2502,7 +2502,7 @@
     "freeShipping": true,
     "soldCount": 322,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2627,7 +2627,7 @@
     "freeShipping": true,
     "soldCount": 487,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2670,7 +2670,7 @@
     "freeShipping": true,
     "soldCount": 325,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2747,7 +2747,7 @@
     "freeShipping": true,
     "soldCount": 410,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2790,7 +2790,7 @@
     "freeShipping": true,
     "soldCount": 1062,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2830,7 +2830,7 @@
     "freeShipping": true,
     "soldCount": 423,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2871,7 +2871,7 @@
     "freeShipping": false,
     "soldCount": 192,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2902,7 +2902,7 @@
     "freeShipping": false,
     "soldCount": 396,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2948,7 +2948,7 @@
     "freeShipping": false,
     "soldCount": 270,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -2979,7 +2979,7 @@
     "freeShipping": false,
     "soldCount": 233,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3031,7 +3031,7 @@
     "freeShipping": false,
     "soldCount": 189,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3077,7 +3077,7 @@
     "freeShipping": false,
     "soldCount": 1250,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3107,7 +3107,7 @@
     "freeShipping": false,
     "soldCount": 280,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3154,7 +3154,7 @@
     "freeShipping": true,
     "soldCount": 2440,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3201,7 +3201,7 @@
     "freeShipping": false,
     "soldCount": 133,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3313,7 +3313,7 @@
     "freeShipping": true,
     "soldCount": 1166,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3359,7 +3359,7 @@
     "freeShipping": false,
     "soldCount": 209,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3390,7 +3390,7 @@
     "freeShipping": false,
     "soldCount": 641,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3478,7 +3478,7 @@
     "freeShipping": true,
     "soldCount": 513,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3514,7 +3514,7 @@
     "freeShipping": true,
     "soldCount": 484,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3549,7 +3549,7 @@
     "freeShipping": false,
     "soldCount": 175,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3576,7 +3576,7 @@
     "freeShipping": false,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3604,7 +3604,7 @@
     "freeShipping": true,
     "soldCount": 539,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3643,7 +3643,7 @@
     "freeShipping": false,
     "soldCount": 126,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3688,7 +3688,7 @@
     "freeShipping": false,
     "soldCount": 276,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3719,7 +3719,7 @@
     "freeShipping": true,
     "soldCount": 1464,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3811,7 +3811,7 @@
     "freeShipping": true,
     "soldCount": 1161,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3911,7 +3911,7 @@
     "freeShipping": true,
     "soldCount": 1161,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -3952,7 +3952,7 @@
     "freeShipping": true,
     "soldCount": 294,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -4006,7 +4006,7 @@
     "freeShipping": true,
     "soldCount": 1877,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -4046,7 +4046,7 @@
     "freeShipping": false,
     "soldCount": 140,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -4123,7 +4123,7 @@
     "freeShipping": false,
     "soldCount": 172,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -4197,7 +4197,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -4237,7 +4237,7 @@
     "freeShipping": true,
     "soldCount": 181,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -4301,7 +4301,7 @@
     "freeShipping": true,
     "soldCount": 88,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -4352,7 +4352,7 @@
     "freeShipping": true,
     "soldCount": 327,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -4451,7 +4451,7 @@
     "freeShipping": true,
     "soldCount": 967,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -4752,7 +4752,7 @@
     "freeShipping": false,
     "soldCount": 385,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -4794,7 +4794,7 @@
     "freeShipping": false,
     "soldCount": 4115,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -5061,7 +5061,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -5095,7 +5095,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -5134,7 +5134,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -5696,7 +5696,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -5725,7 +5725,7 @@
     "freeShipping": false,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -5825,7 +5825,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -5904,7 +5904,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -5937,7 +5937,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -5970,7 +5970,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -6003,7 +6003,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -6034,7 +6034,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",
@@ -6074,7 +6074,7 @@
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
-    "flavors": ["Nguyên bản"],
+    "flavors": [],
     "sizes": [
       {
         "id": "s1",

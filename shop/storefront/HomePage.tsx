@@ -239,7 +239,7 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
                   to={`/danh-muc?cat=${cat.id}`}
                   className="flex flex-col items-center text-center text-[11px] font-medium text-ink active:opacity-75"
                 >
-                  <div className="mb-1.5 aspect-square w-full overflow-hidden rounded-2xl bg-[#ECE4E2]">
+                  <div className="mb-1.5 aspect-square w-full overflow-hidden rounded-2xl border border-line/80 bg-white p-1 shadow-2xs">
                     <img
                       src={`/category-icons/${cat.id}-192.webp`}
                       alt={cat.label}

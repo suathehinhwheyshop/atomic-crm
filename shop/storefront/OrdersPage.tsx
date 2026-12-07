@@ -168,7 +168,9 @@ export function OrdersPage() {
                     <strong className="text-ink">
                       {line.quantity} × {line.title}
                     </strong>
-                    <span className="block text-muted">{line.subtitle}</span>
+                    {line.subtitle.trim() !== "" && (
+                      <span className="block text-muted">{line.subtitle}</span>
+                    )}
                   </div>
                   <strong className={line.isGift ? "text-good" : "text-ink"}>
                     {formatVnd(line.lineTotal)}

@@ -346,7 +346,7 @@ export function ProductPage() {
             <div className="text-xs font-bold text-ink">
               {shopMessages.product.sizeHeading}
             </div>
-            <div className="mt-2 grid grid-cols-2 gap-2">
+            <div className="mt-2 flex flex-wrap gap-2">
               {product.sizes.map((size) => {
                 const isSelected = size.id === activeSize.id;
                 const cheaperPct = servingSavingsPercent(
@@ -360,9 +360,9 @@ export function ProductPage() {
                     key={size.id}
                     type="button"
                     onClick={() => setSelectedSizeId(size.id)}
-                    className={`rounded-xl border p-2.5 text-left text-xs ${
+                    className={`min-w-[8.25rem] flex-1 rounded-xl border px-3 py-2 text-left text-xs ${
                       isSelected
-                        ? "border-ink bg-paper/60"
+                        ? "border-ink bg-paper/70"
                         : "border-line bg-card"
                     }`}
                   >
@@ -371,17 +371,19 @@ export function ProductPage() {
                         {shopMessages.product.cheaperBadge(cheaperPct)}
                       </span>
                     )}
-                    <strong className="block text-sm text-ink">
-                      {size.label}
-                    </strong>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <strong className="text-[13px] text-ink">
+                        {size.label}
+                      </strong>
+                      <span className="font-bold text-brand">
+                        {formatVnd(size.price)}
+                      </span>
+                    </div>
                     {size.servings !== undefined && (
-                      <span className="text-muted">
+                      <span className="mt-0.5 block text-[11px] text-muted">
                         {shopMessages.product.servingsCount(size.servings)}
                       </span>
                     )}
-                    <span className="mt-0.5 block font-bold text-brand">
-                      {formatVnd(size.price)}
-                    </span>
                   </button>
                 );
               })}
@@ -389,34 +391,37 @@ export function ProductPage() {
           </div>
         )}
 
-        <div className="mt-4 border-t border-line pt-3.5">
-          <strong className="block text-xs text-ink">
-            {shopMessages.product.flavorHeading}
-          </strong>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {product.flavors.map((flavor) => {
-              const isSelected = flavor === activeFlavor;
-              const flavorPreorder =
-                product.status === "mixed" &&
-                product.preorderFlavors.includes(flavor);
-              return (
-                <button
-                  key={flavor}
-                  type="button"
-                  onClick={() => setSelectedFlavor(flavor)}
-                  className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    isSelected
-                      ? "border-ink bg-ink text-white"
-                      : "border-line bg-card text-ink"
-                  }`}
-                >
-                  {flavor}
-                  {flavorPreorder && ` (${shopMessages.product.preorderBadge})`}
-                </button>
-              );
-            })}
+        {product.flavors.length > 0 && (
+          <div className="mt-4 border-t border-line pt-3.5">
+            <strong className="block text-xs text-ink">
+              {shopMessages.product.flavorHeading}
+            </strong>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {product.flavors.map((flavor) => {
+                const isSelected = flavor === activeFlavor;
+                const flavorPreorder =
+                  product.status === "mixed" &&
+                  product.preorderFlavors.includes(flavor);
+                return (
+                  <button
+                    key={flavor}
+                    type="button"
+                    onClick={() => setSelectedFlavor(flavor)}
+                    className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                      isSelected
+                        ? "border-ink bg-ink text-white"
+                        : "border-line bg-card text-ink"
+                    }`}
+                  >
+                    {flavor}
+                    {flavorPreorder &&
+                      ` (${shopMessages.product.preorderBadge})`}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
         {product.hasShakerGift && (
           <div className="mt-4 border-t border-line pt-3.5">

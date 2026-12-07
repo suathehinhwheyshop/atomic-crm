@@ -102,6 +102,26 @@ describe("Phase 1 storefront flow", () => {
       .toBeVisible();
   });
 
+  it("hides flavor section for flavorless products and adds to cart cleanly", async () => {
+    const screen = await renderStorefront(
+      "/san-pham/webber-naturals-magnesium-bisglycinate-200mg-120-vien",
+    );
+
+    await expect.element(screen.getByText("Quy cách")).toBeVisible();
+    await expect.element(screen.getByText("Hương vị")).not.toBeInTheDocument();
+    await expect
+      .element(screen.getByText("Nguyên bản"))
+      .not.toBeInTheDocument();
+
+    await screen.getByRole("button", { name: /Mua ngay/ }).click();
+    await expect
+      .element(screen.getByRole("heading", { name: "Giỏ hàng (1)" }))
+      .toBeVisible();
+    await expect
+      .element(screen.getByText("Nguyên bản"))
+      .not.toBeInTheDocument();
+  });
+
   it("keeps the phase 0 device check reachable at /device-check", async () => {
     const screen = await renderStorefront("/device-check");
 

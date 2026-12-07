@@ -62,7 +62,7 @@ export const shopMessages = {
         : `Khoảng ${perServingText} mỗi lần dùng`,
     priceAfterCoupon: (code: string, priceText: string): string =>
       `Giá sau mã ${code}: ${priceText}`,
-    sizeHeading: "Kích cỡ",
+    sizeHeading: "Quy cách",
     servingsCount: (count: number): string => `${count} lần dùng`,
     cheaperBadge: (pct: number): string => `Rẻ hơn ${pct}% mỗi lần`,
     flavorHeading: "Hương vị",
