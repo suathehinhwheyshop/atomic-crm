@@ -93,7 +93,10 @@ export function ProductPage() {
     : activeSize.compareAtPrice;
   const vipSaved = Math.max(0, activeSize.price - displayPrice);
   const estEarn = isClearance ? 0 : computeEarnedPoints(displayPrice);
-  const offPct = discountPercent(activeSize.price, activeSize.compareAtPrice);
+  const offPct = discountPercent(
+    displayPrice,
+    activeSize.compareAtPrice ?? (showVipPrice ? activeSize.price : undefined),
+  );
   const perServing = pricePerServing(displayPrice, activeSize.servings);
   const isCouponSaved = cart.savedCoupon === COUPON_WSGG30.code;
   const canUseWsgg30 = displayPrice >= COUPON_WSGG30.minSubtotal;
@@ -165,7 +168,7 @@ export function ProductPage() {
         {isPreorder
           ? shopMessages.product.preorderCta
           : shopMessages.product.buyNow}{" "}
-        · {formatVnd(activeSize.price)}
+        · {formatVnd(displayPrice)}
       </button>
     </div>
   );
@@ -289,16 +292,22 @@ export function ProductPage() {
               <button
                 type="button"
                 onClick={openVipSheet}
-                className="flex w-full items-center justify-between gap-2 rounded-xl border border-[#f3d98b] bg-[#fef7e0] px-3 py-2 text-left text-xs text-[#6b4700]"
+                className="vip-strip flex w-full items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-xs text-white active:opacity-90"
               >
-                <span className="inline-flex items-center gap-1.5">
-                  <Crown className="h-3.5 w-3.5 text-[#9a6700]" />
-                  <strong className="text-[#9a6700]">Giá VIP WheyShop</strong>
+                <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
+                  <Crown className="vip-gold-text h-3.5 w-3.5 shrink-0" />
+                  <strong className="vip-gold-text shrink-0">
+                    Thành viên VIP
+                  </strong>
                   {vipSaved > 0 && (
-                    <span>(tiết kiệm {formatVnd(vipSaved)})</span>
+                    <span className="truncate text-white/80">
+                      · Giảm thêm {formatVnd(vipSaved)}
+                    </span>
                   )}
                 </span>
-                <span className="font-semibold">{loyalty.vipPhone}</span>
+                <span className="shrink-0 rounded-full border border-[#f3d794]/35 bg-white/10 px-2 py-0.5 text-[10.5px] font-semibold text-[#f3d794]">
+                  {loyalty.vipPhone}
+                </span>
               </button>
             ) : (
               <VipStrip compact />
@@ -306,29 +315,42 @@ export function ProductPage() {
           </div>
         )}
 
-        <div className="flex flex-wrap items-baseline gap-2">
-          <strong
-            className={`text-2xl font-extrabold tracking-tight tabular-nums ${
-              showVipPrice ? "text-[#9a6700]" : "text-brand"
-            }`}
-          >
-            {formatVnd(displayPrice)}
-          </strong>
-          {strikePrice !== undefined && (
-            <s className="text-sm text-muted tabular-nums">
-              {formatVnd(strikePrice)}
-            </s>
-          )}
-          {showVipPrice ? (
-            <span className="rounded-full border border-[#f3d98b] bg-[#fef7e0] px-2 py-0.5 text-[10.5px] font-extrabold text-[#9a6700]">
-              GIÁ VIP
-            </span>
-          ) : (
-            offPct !== null && (
-              <span className="rounded-md bg-paper px-1.5 py-0.5 text-xs font-bold text-ink">
+        <div
+          className={
+            showVipPrice
+              ? "vip-price-panel rounded-xl px-3.5 py-2.5"
+              : undefined
+          }
+        >
+          <div className="flex flex-wrap items-baseline gap-2">
+            <strong
+              className={`text-2xl font-extrabold tracking-tight tabular-nums ${
+                showVipPrice ? "vip-price-text" : "text-brand"
+              }`}
+            >
+              {formatVnd(displayPrice)}
+            </strong>
+            {strikePrice !== undefined && (
+              <s className="text-sm text-muted tabular-nums">
+                {formatVnd(strikePrice)}
+              </s>
+            )}
+            {showVipPrice && (
+              <span className="vip-badge rounded-full px-2 py-0.5 text-[10px] font-extrabold">
+                GIÁ VIP
+              </span>
+            )}
+            {offPct !== null && (
+              <span className="rounded-md bg-ink/8 px-1.5 py-0.5 text-xs font-bold text-ink">
                 -{offPct}%
               </span>
-            )
+            )}
+          </div>
+          {showVipPrice && vipSaved > 0 && (
+            <p className="mt-1 text-[11.5px] font-semibold text-[#6e4c0e]">
+              Ưu đãi thành viên: tiết kiệm {formatVnd(vipSaved)} so với giá
+              thường
+            </p>
           )}
         </div>
 
@@ -379,11 +401,15 @@ export function ProductPage() {
         )}
 
         {canUseWsgg30 && (
-          <div className="mt-3 flex items-center justify-between rounded-xl bg-brand-weak px-3 py-2 text-xs">
+          <div
+            className={`mt-3 flex items-center justify-between rounded-xl px-3 py-2 text-xs ${
+              showVipPrice ? "vip-price-panel" : "bg-brand-weak"
+            }`}
+          >
             <span className="font-medium text-ink">
               {shopMessages.product.priceAfterCoupon(
                 COUPON_WSGG30.code,
-                formatVnd(activeSize.price - COUPON_WSGG30.discount),
+                formatVnd(displayPrice - COUPON_WSGG30.discount),
               )}
             </span>
             <button
@@ -407,6 +433,9 @@ export function ProductPage() {
             <div className="mt-2 flex flex-wrap gap-2">
               {product.sizes.map((size) => {
                 const isSelected = size.id === activeSize.id;
+                const sizeDisplayPrice = showVipPrice
+                  ? computeVipPrice(size.price, isClearance)
+                  : size.price;
                 const cheaperPct = servingSavingsPercent(
                   baseSize.price,
                   baseSize.servings,
@@ -433,8 +462,12 @@ export function ProductPage() {
                       <strong className="text-[13px] text-ink">
                         {size.label}
                       </strong>
-                      <span className="font-bold text-brand">
-                        {formatVnd(size.price)}
+                      <span
+                        className={`font-bold tabular-nums ${
+                          showVipPrice ? "vip-price-text" : "text-brand"
+                        }`}
+                      >
+                        {formatVnd(sizeDisplayPrice)}
                       </span>
                     </div>
                     {size.servings !== undefined && (

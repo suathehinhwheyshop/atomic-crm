@@ -26,7 +26,11 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
   const strikePrice = showVipPrice
     ? defaultSize.price
     : defaultSize.compareAtPrice;
-  const offPct = discountPercent(defaultSize.price, defaultSize.compareAtPrice);
+  const offPct = discountPercent(
+    displayPrice,
+    defaultSize.compareAtPrice ??
+      (showVipPrice ? defaultSize.price : undefined),
+  );
   const perServing = pricePerServing(displayPrice, defaultSize.servings);
   const isPreorder = product.status === "preorder";
 
@@ -109,13 +113,13 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
           <div className="flex items-center gap-1">
             <strong
               className={`text-[15px] leading-5 font-extrabold tracking-tight tabular-nums ${
-                showVipPrice ? "text-[#9a6700]" : "text-brand"
+                showVipPrice ? "vip-price-text" : "text-brand"
               }`}
             >
               {formatVnd(displayPrice)}
             </strong>
             {showVipPrice && (
-              <span className="rounded-full border border-[#f3d98b] bg-[#fef7e0] px-1.5 py-0.5 text-[9.5px] leading-none font-extrabold text-[#9a6700]">
+              <span className="vip-badge rounded-full px-1.5 py-0.5 text-[9px] leading-none font-extrabold">
                 VIP
               </span>
             )}

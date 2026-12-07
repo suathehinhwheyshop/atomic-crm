@@ -2,7 +2,7 @@ import { ArrowLeft, Coins, Crown, Lock, ShieldCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
 
-import { BRANCHES, type BranchId } from "./catalog";
+import { BRANCHES, COUPON_WSGG30, type BranchId } from "./catalog";
 import {
   validateCheckout,
   type CheckoutDraft,
@@ -11,11 +11,7 @@ import {
   type PaymentMethod,
 } from "./cart";
 import { formatVnd } from "./format";
-import {
-  computeEarnedPoints,
-  computeMaxRedeemablePoints,
-  computeVipPrice,
-} from "./loyalty";
+import { computeEarnedPoints, computeMaxRedeemablePoints } from "./loyalty";
 import { shopMessages } from "./messages";
 import { ShopShell } from "./ShopShell";
 import { useLoyalty } from "./useLoyalty";
@@ -70,30 +66,19 @@ export function CheckoutPage() {
   const hasClearanceItem = summary.lines.some(
     (line) => line.product.group === "clearance",
   );
-  const vipSavings = loyalty.isVip
-    ? summary.lines.reduce((sum, line) => {
-        if (line.product.group === "clearance") return sum;
-        const vipUnit = computeVipPrice(line.size.price, false);
-        return (
-          sum + Math.max(0, line.size.price - vipUnit) * line.item.quantity
-        );
-      }, 0)
-    : 0;
+  const vipSavings = summary.vipSavings;
   const clearanceSubtotal = summary.lines.reduce(
     (sum, line) =>
       line.product.group === "clearance" ? sum + line.lineTotal : sum,
     0,
   );
-  const eligibleAfterPromo = Math.max(
-    0,
-    summary.total - clearanceSubtotal - vipSavings,
-  );
+  const eligibleAfterPromo = Math.max(0, summary.total - clearanceSubtotal);
   const maxRedeemable = computeMaxRedeemablePoints(
     eligibleAfterPromo,
     totalBalance,
   );
   const pointsDiscount = loyalty.isZaloLinked && usePoints ? maxRedeemable : 0;
-  const finalTotal = Math.max(0, summary.total - vipSavings - pointsDiscount);
+  const finalTotal = Math.max(0, summary.total - pointsDiscount);
   const estEarn = computeEarnedPoints(
     Math.max(0, eligibleAfterPromo - pointsDiscount),
   );
@@ -125,7 +110,7 @@ export function CheckoutPage() {
       return;
     }
 
-    const created = placeOrder(draft);
+    const created = placeOrder(draft, { pointsDiscount });
     if (loyalty.isZaloLinked && (pointsDiscount > 0 || estEarn > 0)) {
       recordOrderPoints({
         orderCode: created.code,
@@ -220,9 +205,9 @@ export function CheckoutPage() {
                 >
                   <span>{shopMessages.checkout.phoneLabel}</span>
                   {loyalty.isVip && (
-                    <span className="inline-flex items-center gap-0.5 text-[#9a6700]">
-                      <Lock className="h-3 w-3" />
-                      (Khoá theo SĐT VIP)
+                    <span className="vip-badge inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9.5px] font-extrabold">
+                      <Lock className="h-2.5 w-2.5" />
+                      KHÓA VIP
                     </span>
                   )}
                 </label>
@@ -237,12 +222,12 @@ export function CheckoutPage() {
                   placeholder={shopMessages.checkout.phonePlaceholder}
                   className={`h-11 w-full rounded-xl px-3.5 text-base font-medium focus:outline-none ${
                     loyalty.isVip
-                      ? "border border-[#f3d98b] bg-[#fef7e0] font-bold text-[#5c3d00]"
+                      ? "vip-price-panel font-bold text-ink"
                       : "bg-paper text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-muted focus:ring-2 focus:ring-ink/15"
                   }`}
                 />
                 {loyalty.isVip && (
-                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-[#7c5300]">
+                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-[#6e4c0e]">
                     <span>Đơn Giá VIP bắt buộc giao đúng SĐT VIP.</span>
                     <button
                       type="button"
@@ -487,13 +472,39 @@ export function CheckoutPage() {
           )}
 
           <dl className="mt-3 space-y-1.5 border-t border-line pt-3 text-xs">
+            <div className="flex justify-between text-muted">
+              <dt>Tạm tính</dt>
+              <dd className="font-semibold text-ink tabular-nums">
+                {formatVnd(
+                  vipSavings > 0 ? summary.regularSubtotal : summary.subtotal,
+                )}
+              </dd>
+            </div>
             {vipSavings > 0 && (
-              <div className="flex justify-between font-semibold text-[#9a6700]">
+              <div className="vip-price-text flex justify-between font-semibold">
                 <dt className="inline-flex items-center gap-1">
                   <Crown className="h-3.5 w-3.5" />
                   Ưu đãi Giá VIP
                 </dt>
                 <dd className="tabular-nums">-{formatVnd(vipSavings)}</dd>
+              </div>
+            )}
+            {summary.noGiftSavings > 0 && (
+              <div className="flex justify-between font-semibold text-good">
+                <dt>{shopMessages.cart.noGiftDiscountRow}</dt>
+                <dd className="tabular-nums">
+                  -{formatVnd(summary.noGiftSavings)}
+                </dd>
+              </div>
+            )}
+            {summary.couponSavings > 0 && (
+              <div className="flex justify-between font-semibold text-good">
+                <dt>
+                  {shopMessages.cart.couponDiscountRow(COUPON_WSGG30.code)}
+                </dt>
+                <dd className="tabular-nums">
+                  -{formatVnd(summary.couponSavings)}
+                </dd>
               </div>
             )}
             {pointsDiscount > 0 && (
@@ -502,9 +513,9 @@ export function CheckoutPage() {
                 <dd className="tabular-nums">-{formatVnd(pointsDiscount)}</dd>
               </div>
             )}
-            <div className="flex justify-between font-bold text-ink">
+            <div className="flex justify-between border-t border-line pt-2 font-bold text-ink">
               <dt>Tổng thanh toán</dt>
-              <dd className="text-brand tabular-nums">
+              <dd className="text-sm text-brand tabular-nums">
                 {formatVnd(finalTotal)}
               </dd>
             </div>

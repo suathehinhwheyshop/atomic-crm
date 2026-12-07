@@ -47,7 +47,10 @@ export interface ShopContextValue {
   saveWsgg30: () => void;
   applyCouponCode: (code: string) => boolean;
   removeCoupon: () => void;
-  placeOrder: (draft: CheckoutDraft) => PlacedOrder;
+  placeOrder: (
+    draft: CheckoutDraft,
+    options?: { pointsDiscount?: number },
+  ) => PlacedOrder;
   markOrderTransferred: (code: string) => void;
 }
 

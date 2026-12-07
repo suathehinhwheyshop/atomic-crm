@@ -1,4 +1,10 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 import { COUPON_WSGG30, SHAKER_GIFT } from "./catalog";
 import {
@@ -11,6 +17,7 @@ import {
   type CartState,
   type PlacedOrder,
 } from "./cart";
+import { LoyaltyContext } from "./useLoyalty";
 import {
   DEFAULT_SHOP_STORAGE,
   ShopContext,
@@ -60,7 +67,13 @@ export function ShopProvider({
     return () => window.clearTimeout(timer);
   }, [lastAddedNotice]);
 
-  const summary = useMemo(() => computeCartSummary(cart), [cart]);
+  const loyaltyCtx = useContext(LoyaltyContext);
+  const isVip = loyaltyCtx?.loyalty.isVip ?? false;
+
+  const summary = useMemo(
+    () => computeCartSummary(cart, { isVip }),
+    [cart, isVip],
+  );
 
   const value = useMemo<ShopContextValue>(
     () => ({
@@ -104,8 +117,12 @@ export function ShopProvider({
       removeCoupon: () => {
         setCart((current) => ({ ...current, appliedCoupon: null }));
       },
-      placeOrder: (draft) => {
-        const currentSummary = computeCartSummary(cart);
+      placeOrder: (draft, options) => {
+        const currentSummary = computeCartSummary(cart, { isVip });
+        const pointsDiscount = Math.max(
+          0,
+          Math.min(currentSummary.total, options?.pointsDiscount ?? 0),
+        );
         const code = generateOrderCode(orders.length);
         const orderLines: PlacedOrder["lines"] = currentSummary.lines.map(
           (line) => ({
@@ -135,10 +152,13 @@ export function ShopProvider({
           pickupBranch: draft.pickupBranch,
           paymentMethod: draft.paymentMethod,
           note: draft.note.trim(),
-          subtotal: currentSummary.subtotal,
+          subtotal: currentSummary.regularSubtotal,
           discountTotal:
-            currentSummary.noGiftSavings + currentSummary.couponSavings,
-          total: currentSummary.total,
+            currentSummary.vipSavings +
+            currentSummary.noGiftSavings +
+            currentSummary.couponSavings +
+            pointsDiscount,
+          total: Math.max(0, currentSummary.total - pointsDiscount),
           transferConfirmedByCustomer: false,
           lines: orderLines,
         };
@@ -159,7 +179,7 @@ export function ShopProvider({
         );
       },
     }),
-    [cart, summary, orders, lastAddedNotice],
+    [cart, isVip, summary, orders, lastAddedNotice],
   );
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;

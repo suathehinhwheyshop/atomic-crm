@@ -1,6 +1,7 @@
 import {
   ArrowLeft,
   Check,
+  Crown,
   Gift,
   Minus,
   Plus,
@@ -17,15 +18,18 @@ import {
   findSize,
 } from "./catalog";
 import { formatVnd } from "./format";
+import { computeVipPrice } from "./loyalty";
 import { shopMessages } from "./messages";
 import { ProductArtwork } from "./ProductArtwork";
 import { ShopShell } from "./ShopShell";
+import { useLoyalty } from "./useLoyalty";
 import { useShop } from "./useShop";
 
 export function CartPage() {
   const navigate = useNavigate();
   const { cart, summary, addItem, updateQuantity, saveWsgg30, removeCoupon } =
     useShop();
+  const { loyalty, openVipSheet } = useLoyalty();
 
   const upsellProduct = findProduct(CART_UPSELL_SLUG);
   const hasUpsellInCart = summary.lines.some(
@@ -82,6 +86,7 @@ export function CartPage() {
   }, 0);
   const totalSaved =
     compareSavings +
+    summary.vipSavings +
     summary.noGiftSavings +
     summary.couponSavings +
     summary.shakerGiftCount * SHAKER_GIFT.worthPrice;
@@ -138,6 +143,25 @@ export function CartPage() {
         <span>{shopMessages.cart.freeshipBanner}</span>
       </div>
 
+      {loyalty.isVip && summary.vipSavings > 0 && (
+        <button
+          type="button"
+          onClick={openVipSheet}
+          className="vip-strip mx-3.5 mt-3 flex w-[calc(100%-1.75rem)] items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-xs text-white active:opacity-90"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            <Crown className="vip-gold-text h-3.5 w-3.5 shrink-0" />
+            <span>
+              <strong className="vip-gold-text">Giá VIP đang áp dụng</strong> ·
+              Tiết kiệm {formatVnd(summary.vipSavings)}
+            </span>
+          </span>
+          <span className="text-[11px] font-semibold text-[#f3d794]">
+            {loyalty.vipPhone}
+          </span>
+        </button>
+      )}
+
       <section className="mx-3.5 mt-3 divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card">
         {summary.lines.map((line) => (
           <div key={line.item.key} className="flex items-start gap-3 p-3.5">
@@ -179,9 +203,25 @@ export function CartPage() {
               )}
 
               <div className="mt-2.5 flex items-center justify-between gap-2">
-                <strong className="text-sm font-extrabold text-brand">
-                  {formatVnd(line.lineTotal - line.noGiftDiscount)}
-                </strong>
+                <div className="flex flex-wrap items-baseline gap-1.5">
+                  <strong
+                    className={`text-sm font-extrabold tabular-nums ${
+                      line.vipSavings > 0 ? "vip-price-text" : "text-brand"
+                    }`}
+                  >
+                    {formatVnd(line.lineTotal - line.noGiftDiscount)}
+                  </strong>
+                  {line.vipSavings > 0 && (
+                    <>
+                      <s className="text-[11px] text-muted tabular-nums">
+                        {formatVnd(line.regularLineTotal)}
+                      </s>
+                      <span className="vip-badge rounded-full px-1.5 py-0.5 text-[9px] leading-none font-extrabold">
+                        VIP
+                      </span>
+                    </>
+                  )}
+                </div>
 
                 <div className="inline-flex items-center rounded-full bg-paper px-1">
                   <button
@@ -274,10 +314,23 @@ export function CartPage() {
         <dl className="mt-3 space-y-1.5 border-t border-line pt-3 text-xs">
           <div className="flex justify-between">
             <dt className="text-muted">{shopMessages.cart.subtotal}</dt>
-            <dd className="font-semibold text-ink">
-              {formatVnd(summary.subtotal)}
+            <dd className="font-semibold text-ink tabular-nums">
+              {formatVnd(
+                summary.vipSavings > 0
+                  ? summary.regularSubtotal
+                  : summary.subtotal,
+              )}
             </dd>
           </div>
+          {summary.vipSavings > 0 && (
+            <div className="vip-price-text flex justify-between font-semibold">
+              <dt className="inline-flex items-center gap-1">
+                <Crown className="h-3.5 w-3.5" />
+                Ưu đãi Giá VIP
+              </dt>
+              <dd className="tabular-nums">-{formatVnd(summary.vipSavings)}</dd>
+            </div>
+          )}
           {summary.noGiftSavings > 0 && (
             <div className="flex justify-between text-good">
               <dt>{shopMessages.cart.noGiftDiscountRow}</dt>
@@ -327,13 +380,29 @@ export function CartPage() {
             <strong className="block truncate text-[13px] text-ink">
               {upsellProduct.name}
             </strong>
-            <span className="font-bold text-brand">
-              {formatVnd(findSize(upsellProduct).price)}
+            <span
+              className={`font-bold tabular-nums ${
+                loyalty.isVip && upsellProduct.group !== "clearance"
+                  ? "vip-price-text"
+                  : "text-brand"
+              }`}
+            >
+              {formatVnd(
+                loyalty.isVip && upsellProduct.group !== "clearance"
+                  ? computeVipPrice(findSize(upsellProduct).price, false)
+                  : findSize(upsellProduct).price,
+              )}
             </span>{" "}
-            {findSize(upsellProduct).compareAtPrice !== undefined && (
-              <s className="text-[11px] text-muted">
-                {formatVnd(findSize(upsellProduct).compareAtPrice!)}
+            {loyalty.isVip && upsellProduct.group !== "clearance" ? (
+              <s className="text-[11px] text-muted tabular-nums">
+                {formatVnd(findSize(upsellProduct).price)}
               </s>
+            ) : (
+              findSize(upsellProduct).compareAtPrice !== undefined && (
+                <s className="text-[11px] text-muted tabular-nums">
+                  {formatVnd(findSize(upsellProduct).compareAtPrice!)}
+                </s>
+              )
             )}
           </div>
           <button

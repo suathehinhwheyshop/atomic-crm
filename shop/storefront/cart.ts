@@ -11,6 +11,7 @@ import {
   type Product,
   type ProductSize,
 } from "./catalog";
+import { computeVipPrice } from "./loyalty";
 
 const GIFT_OPTIONS = ["shaker", "discount30k", "none"] as const;
 const BRANCH_IDS = ["hn", "vinh", "dn", "hcm"] as const;
@@ -56,6 +57,9 @@ export interface ResolvedCartLine {
   item: CartItem;
   product: Product;
   size: ProductSize;
+  unitPrice: number;
+  regularLineTotal: number;
+  vipSavings: number;
   lineTotal: number;
   noGiftDiscount: number;
 }
@@ -64,6 +68,8 @@ export interface CartSummary {
   lines: ResolvedCartLine[];
   totalItems: number;
   shakerGiftCount: number;
+  regularSubtotal: number;
+  vipSavings: number;
   subtotal: number;
   noGiftSavings: number;
   couponSavings: number;
@@ -73,7 +79,11 @@ export interface CartSummary {
   total: number;
 }
 
-export const computeCartSummary = (state: CartState): CartSummary => {
+export const computeCartSummary = (
+  state: CartState,
+  options?: { isVip?: boolean },
+): CartSummary => {
+  const isVip = options?.isVip === true;
   const lines: ResolvedCartLine[] = [];
 
   for (const item of state.items) {
@@ -84,13 +94,22 @@ export const computeCartSummary = (state: CartState): CartSummary => {
     const effectiveGift: GiftOption = product.hasShakerGift
       ? item.gift
       : "none";
+    const isClearance = product.group === "clearance";
+    const unitPrice =
+      isVip && !isClearance ? computeVipPrice(size.price, false) : size.price;
+    const regularLineTotal = size.price * item.quantity;
+    const lineTotal = unitPrice * item.quantity;
+    const vipSavings = Math.max(0, regularLineTotal - lineTotal);
     const noGiftDiscount =
       effectiveGift === "discount30k" ? NO_GIFT_DISCOUNT * item.quantity : 0;
     lines.push({
       item: { ...item, gift: effectiveGift },
       product,
       size,
-      lineTotal: size.price * item.quantity,
+      unitPrice,
+      regularLineTotal,
+      vipSavings,
+      lineTotal,
       noGiftDiscount,
     });
   }
@@ -101,6 +120,11 @@ export const computeCartSummary = (state: CartState): CartSummary => {
       line.item.gift === "shaker" ? sum + line.item.quantity : sum,
     0,
   );
+  const regularSubtotal = lines.reduce(
+    (sum, line) => sum + line.regularLineTotal,
+    0,
+  );
+  const vipSavings = lines.reduce((sum, line) => sum + line.vipSavings, 0);
   const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0);
   const noGiftSavings = lines.reduce(
     (sum, line) => sum + line.noGiftDiscount,
@@ -126,6 +150,8 @@ export const computeCartSummary = (state: CartState): CartSummary => {
     lines,
     totalItems,
     shakerGiftCount,
+    regularSubtotal,
+    vipSavings,
     subtotal,
     noGiftSavings,
     couponSavings,

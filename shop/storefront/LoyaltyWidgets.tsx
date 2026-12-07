@@ -37,12 +37,12 @@ export function CheckinWidget() {
   return (
     <section
       aria-label="Điểm danh hằng ngày"
-      className="mx-3.5 mt-3 rounded-2xl border border-[#ffd8cb] bg-gradient-to-br from-[#fff6f2] to-card p-3.5"
+      className="mx-3.5 mt-3 rounded-2xl border border-[#e7e2da] bg-card p-3.5 shadow-2xs"
     >
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <div className="flex items-center gap-1.5 text-[13.5px] font-extrabold text-ink">
-            <CalendarCheck2 className="h-4 w-4 shrink-0 text-brand" />
+            <CalendarCheck2 className="h-4 w-4 shrink-0 text-[#9c6e18]" />
             <span>
               {isCapped
                 ? "Bình điểm danh đã đầy 50.000đ"
@@ -60,7 +60,7 @@ export function CheckinWidget() {
           type="button"
           onClick={triggerCheckin}
           disabled={isCapped}
-          className="shrink-0 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-white active:opacity-85 disabled:bg-[#d4d2d9] disabled:text-[#75727b]"
+          className="shrink-0 rounded-xl bg-ink px-3.5 py-2 text-xs font-bold text-white active:opacity-85 disabled:bg-[#d4d2d9] disabled:text-[#75727b]"
         >
           {isCapped ? "Đã đầy" : "Điểm danh"}
         </button>
@@ -98,26 +98,42 @@ export function VipStrip({ compact = false }: { compact?: boolean }) {
     <button
       type="button"
       onClick={openVipSheet}
-      className={`flex w-full items-center justify-between gap-2 rounded-xl border border-[#f3d98b] bg-[#fef7e0] px-3.5 py-2.5 text-left text-xs text-[#6b4700] active:opacity-85 ${
+      className={`vip-strip flex w-full items-center justify-between gap-2.5 rounded-2xl px-3.5 py-3 text-left text-xs text-white active:opacity-90 ${
         compact ? "" : "mx-3.5 mt-2.5 w-[calc(100%-1.75rem)]"
       }`}
     >
-      <span className="inline-flex min-w-0 items-center gap-1.5 truncate">
-        <Crown className="h-4 w-4 shrink-0 text-[#9a6700]" />
+      <span className="inline-flex min-w-0 items-center gap-2.5">
+        <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl border border-[#f3d794]/40 bg-[#f3d794]/12">
+          <Crown className="vip-gold-text h-4 w-4" />
+        </span>
         {loyalty.isVip ? (
-          <span className="truncate">
-            <strong className="text-[#9a6700]">Khách hàng VIP</strong> ·{" "}
-            {loyalty.vipPhone} · Đang hiện Giá VIP
+          <span className="min-w-0">
+            <strong className="vip-gold-text block truncate text-[12.5px] tracking-wide">
+              WHEYSHOP VIP · {loyalty.vipPhone}
+            </strong>
+            <span className="block truncate text-[11px] text-white/75">
+              Đang mở đặc quyền Giá VIP toàn bộ sản phẩm chính
+            </span>
           </span>
         ) : (
-          <span className="truncate">
-            Khách VIP WheyShop?{" "}
-            <strong className="text-[#9a6700]">Nhập SĐT mở Giá VIP</strong>
+          <span className="min-w-0">
+            <strong className="vip-gold-text block truncate text-[12.5px]">
+              Đặc quyền Giá VIP WheyShop
+            </strong>
+            <span className="block truncate text-[11px] text-white/75">
+              Nhập SĐT thành viên để mở khóa giá ưu đãi riêng
+            </span>
           </span>
         )}
       </span>
-      <span className="inline-flex shrink-0 items-center gap-0.5 font-bold text-[#9a6700]">
-        {loyalty.isVip ? "Đổi" : "Mở"}
+      <span
+        className={`inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2.5 py-1.5 text-[11px] font-extrabold ${
+          loyalty.isVip
+            ? "border border-[#f3d794]/40 bg-white/10 text-[#f3d794]"
+            : "vip-btn-gold"
+        }`}
+      >
+        {loyalty.isVip ? "Đổi" : "Mở VIP"}
         <ChevronRight className="h-3.5 w-3.5" />
       </span>
     </button>
@@ -140,17 +156,17 @@ export function WalletCard() {
 
   return (
     <div className="space-y-3">
-      <section className="rounded-2xl bg-gradient-to-br from-[#1d1a1b] to-[#342c29] p-4 text-white">
+      <section className="vip-surface rounded-2xl p-4 text-white">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-xs text-white/85">
-            <Wallet className="h-4 w-4" />
-            Ví điểm WheyShop
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#f3d794]/90 uppercase">
+            <Wallet className="h-3.5 w-3.5" />
+            {loyalty.isVip ? "WheyShop VIP Wallet" : "Ví điểm WheyShop"}
           </span>
           {loyalty.isVip ? (
             <button
               type="button"
               onClick={openVipSheet}
-              className="inline-flex items-center gap-1 rounded-full border border-[#f3d98b] bg-[#fef7e0] px-2.5 py-0.5 text-[10.5px] font-extrabold text-[#9a6700]"
+              className="vip-btn-gold inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide"
             >
               <Crown className="h-3 w-3" />
               KHÁCH VIP
@@ -159,30 +175,31 @@ export function WalletCard() {
             <button
               type="button"
               onClick={openVipSheet}
-              className="text-xs font-semibold text-[#ffd8a8] underline"
+              className="inline-flex items-center gap-1 rounded-full border border-[#f3d794]/45 bg-[#f3d794]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#f3d794]"
             >
+              <Crown className="h-3 w-3" />
               Kích hoạt VIP ›
             </button>
           )}
         </div>
 
-        <div className="mt-1 text-2xl font-extrabold tracking-tight tabular-nums">
+        <div className="vip-gold-text mt-2 text-[28px] leading-tight font-extrabold tracking-tight tabular-nums">
           {loyalty.isZaloLinked ? formatVnd(totalBalance) : "0đ"}
         </div>
-        <p className="mt-0.5 text-[11px] text-white/75">
+        <p className="mt-0.5 text-[11px] text-white/70">
           1 điểm = 1đ · Trừ tối đa 10% (≤ 100k) cho đơn từ 300k
         </p>
 
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          <div className="rounded-xl bg-white/10 px-3 py-2 text-[11px]">
-            <span className="text-white/75">Từ đơn hàng (1%)</span>
-            <strong className="mt-0.5 block text-sm tabular-nums">
+        <div className="mt-3.5 grid grid-cols-2 gap-2">
+          <div className="rounded-xl border border-[#f3d794]/20 bg-white/6 px-3 py-2 text-[11px]">
+            <span className="text-white/70">Từ đơn hàng (1%)</span>
+            <strong className="mt-0.5 block text-sm text-white tabular-nums">
               {loyalty.isZaloLinked ? formatVnd(loyalty.orderPoints) : "0đ"}
             </strong>
           </div>
-          <div className="rounded-xl bg-white/10 px-3 py-2 text-[11px]">
-            <span className="text-white/75">Bình điểm danh ({pct}%)</span>
-            <strong className="mt-0.5 block text-sm tabular-nums">
+          <div className="rounded-xl border border-[#f3d794]/20 bg-white/6 px-3 py-2 text-[11px]">
+            <span className="text-white/70">Bình điểm danh ({pct}%)</span>
+            <strong className="mt-0.5 block text-sm text-white tabular-nums">
               {loyalty.isZaloLinked
                 ? `${formatVnd(loyalty.checkinBucket)} / 50k`
                 : "0đ / 50k"}

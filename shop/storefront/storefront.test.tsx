@@ -146,11 +146,42 @@ describe("Phase 1 storefront flow", () => {
       .toBeVisible();
 
     // Activate VIP pricing using a valid Vietnamese mobile number.
-    await screen.getByRole("button", { name: /Nhập SĐT mở Giá VIP/ }).click();
+    await screen.getByRole("button", { name: /Đặc quyền Giá VIP/ }).click();
     await screen.getByLabelText("Số điện thoại VIP").fill("0912345678");
     await screen.getByRole("button", { name: "Kiểm tra & mở Giá VIP" }).click();
 
-    await expect.element(screen.getByText(/Đang hiện Giá VIP/)).toBeVisible();
+    await expect
+      .element(screen.getByText(/WHEYSHOP VIP · 0912345678/))
+      .toBeVisible();
+  });
+
+  it("recalculates price after WSGG30 coupon and cart totals when VIP is active", async () => {
+    const screen = await renderStorefront(
+      "/san-pham/100-whey-gold-standard-5lbs-2-3kg-13-2x",
+    );
+
+    // Before VIP: price after WSGG30 is based on regular price (2,950,000 - 30,000 = 2,920,000đ).
+    await expect.element(screen.getByText(/2\.920\.000đ/)).toBeVisible();
+
+    // Activate VIP from product page strip.
+    await screen.getByRole("button", { name: /Đặc quyền Giá VIP/ }).click();
+    await screen.getByLabelText("Số điện thoại VIP").fill("0912345678");
+    await screen.getByRole("button", { name: "Kiểm tra & mở Giá VIP" }).click();
+
+    // After VIP: 2,950,000 * 0.95 rounded to 10k = 2,800,000đ; after WSGG30 = 2,770,000đ.
+    await expect.element(screen.getByText(/2\.770\.000đ/)).toBeVisible();
+    await expect
+      .element(screen.getByRole("button", { name: /Đặt trước · 2\.800\.000đ/ }))
+      .toBeVisible();
+
+    // Buy now -> cart reflects VIP subtotal (2,800,000đ) and 150,000đ VIP discount.
+    await screen
+      .getByRole("button", { name: /Đặt trước · 2\.800\.000đ/ })
+      .click();
+    await expect
+      .element(screen.getByText(/Giá VIP đang áp dụng/))
+      .toBeVisible();
+    await expect.element(screen.getByText(/-150\.000đ/)).toBeVisible();
   });
 
   it("keeps the phase 0 device check reachable at /device-check", async () => {
