@@ -143,3 +143,49 @@
 .vip-gold-text {
   color: #f3d794;
 }
+
+/* Featured 4 spotlight category tiles (CSP-safe gradients) */
+.cat-tile-flash {
+  background:
+    radial-gradient(
+      110% 90% at 100% 0%,
+      rgba(255, 214, 153, 0.28) 0%,
+      rgba(255, 214, 153, 0) 60%
+    ),
+    linear-gradient(135deg, #c92a14 0%, #fa4f26 62%, #ff7338 100%);
+  box-shadow: 0 8px 20px -10px rgba(250, 79, 38, 0.55);
+}
+
+.cat-tile-clearance {
+  background:
+    radial-gradient(
+      110% 90% at 100% 0%,
+      rgba(243, 215, 148, 0.22) 0%,
+      rgba(243, 215, 148, 0) 60%
+    ),
+    linear-gradient(135deg, #171619 0%, #2c251c 62%, #1d1a16 100%);
+  border: 1px solid rgba(218, 179, 98, 0.36);
+  box-shadow: 0 8px 20px -10px rgba(20, 17, 12, 0.45);
+}
+
+.cat-tile-new {
+  background:
+    radial-gradient(
+      110% 90% at 100% 0%,
+      rgba(134, 239, 172, 0.22) 0%,
+      rgba(134, 239, 172, 0) 60%
+    ),
+    linear-gradient(135deg, #0d2e23 0%, #145c43 65%, #197454 100%);
+  box-shadow: 0 8px 20px -10px rgba(20, 92, 67, 0.45);
+}
+
+.cat-tile-coming {
+  background:
+    radial-gradient(
+      110% 90% at 100% 0%,
+      rgba(147, 197, 253, 0.24) 0%,
+      rgba(147, 197, 253, 0) 60%
+    ),
+    linear-gradient(135deg, #131c31 0%, #223861 65%, #2b4a7d 100%);
+  box-shadow: 0 8px 20px -10px rgba(34, 56, 97, 0.45);
+}

@@ -184,6 +184,31 @@ describe("Phase 1 storefront flow", () => {
     await expect.element(screen.getByText(/-150\.000đ/)).toBeVisible();
   });
 
+  it("opens /danh-muc as a category selector with 4 featured spotlight groups", async () => {
+    const screen = await renderStorefront("/danh-muc");
+
+    await expect
+      .element(screen.getByRole("heading", { name: "Danh mục nổi bật" }))
+      .toBeVisible();
+    await expect
+      .element(screen.getByRole("button", { name: /Flash Sale/ }))
+      .toBeVisible();
+    await expect
+      .element(screen.getByRole("button", { name: /Hàng thanh lý/ }))
+      .toBeVisible();
+    await expect
+      .element(screen.getByRole("button", { name: /Hàng mới về/ }))
+      .toBeVisible();
+    await expect
+      .element(screen.getByRole("button", { name: /Hàng sắp về/ }))
+      .toBeVisible();
+
+    await screen.getByRole("button", { name: /Flash Sale/ }).click();
+    await expect
+      .element(screen.getByRole("button", { name: "Đổi danh mục" }))
+      .toBeVisible();
+  });
+
   it("keeps the phase 0 device check reachable at /device-check", async () => {
     const screen = await renderStorefront("/device-check");
 

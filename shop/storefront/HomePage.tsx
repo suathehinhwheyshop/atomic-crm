@@ -310,7 +310,7 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
       {!dealsOnly && (
         <div className="px-3.5 pt-5">
           <Link
-            to="/danh-muc"
+            to="/danh-muc?cat=all"
             className="block rounded-xl border border-line bg-card py-3 text-center text-xs font-bold text-ink active:opacity-80"
           >
             Xem tất cả {MAIN_PRODUCTS_COUNT} sản phẩm →
