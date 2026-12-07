@@ -42,6 +42,7 @@ export function ProductPage() {
   const [giftChoice, setGiftChoice] = useState<GiftOption>(() =>
     product?.hasShakerGift ? "shaker" : "none",
   );
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
 
   if (product === undefined) {
     return (
@@ -156,13 +157,54 @@ export function ProductPage() {
       </header>
 
       <div className="bg-card px-4 pt-3 pb-4">
-        <div className="mx-auto aspect-square max-h-60 overflow-hidden rounded-2xl">
-          <ProductArtwork
-            kind={product.artwork}
-            accentColor={product.accentColor}
-            label={product.name}
-          />
-        </div>
+        {product.images && product.images.length > 0 ? (
+          <div>
+            <div className="relative mx-auto aspect-square max-h-72 overflow-hidden rounded-2xl border border-line bg-card">
+              <img
+                src={product.images[activeImageIdx] ?? product.images[0]}
+                alt={product.name}
+                className="h-full w-full object-contain p-2"
+              />
+              {product.images.length > 1 && (
+                <span className="absolute right-2.5 bottom-2.5 rounded-full bg-ink/75 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                  {Math.min(activeImageIdx + 1, product.images.length)}/
+                  {product.images.length}
+                </span>
+              )}
+            </div>
+            {product.images.length > 1 && (
+              <div className="mt-2 flex justify-center gap-2">
+                {product.images.map((imgSrc, idx) => (
+                  <button
+                    key={imgSrc}
+                    type="button"
+                    onClick={() => setActiveImageIdx(idx)}
+                    aria-label={`${product.shortName} ${idx + 1}`}
+                    className={`h-13 w-13 overflow-hidden rounded-lg border-2 bg-card p-0.5 ${
+                      idx === activeImageIdx
+                        ? "border-brand"
+                        : "border-line opacity-75"
+                    }`}
+                  >
+                    <img
+                      src={imgSrc}
+                      alt=""
+                      className="h-full w-full object-contain"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="mx-auto aspect-square max-h-60 overflow-hidden rounded-2xl">
+            <ProductArtwork
+              kind={product.artwork}
+              accentColor={product.accentColor}
+              label={product.name}
+            />
+          </div>
+        )}
 
         <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
           <span className="inline-flex items-center gap-1 rounded-full bg-good-weak px-2.5 py-0.5 font-semibold text-good">

@@ -30,6 +30,7 @@ export interface Product {
   origin: string;
   category: Exclude<CategoryId, "all">;
   artwork: ArtworkKind;
+  images?: readonly string[];
   accentColor: string;
   soldCount: number;
   proteinPerServing?: string;
@@ -84,9 +85,9 @@ export const SHAKER_GIFT = {
   artwork: "shaker" as ArtworkKind,
 } as const;
 
-// Seed catalog taken from public wheyshop.vn figures verified on 2026-12-06
-// (matching the Direction 1 UI specification). Replaced by Supabase rows once
-// the owner's completed product workbook is imported.
+// 5 real Whey Protein products exported from wheyshop.vn on 2026-12-07 with
+// local product photos under shop/public/products/, plus companion items for
+// the Creatine/Vitamin/Cart-upsell flows until the full catalog is wired.
 export const PRODUCTS: readonly Product[] = [
   {
     slug: "nutrabio-whey-protein-isolate",
@@ -96,12 +97,17 @@ export const PRODUCTS: readonly Product[] = [
     origin: "Mỹ",
     category: "whey",
     artwork: "whey-tub",
+    images: [
+      "/products/nutrabio-whey-protein-isolate-5lbs-74-servings-1.jpg",
+      "/products/nutrabio-whey-protein-isolate-5lbs-74-servings-2.jpg",
+      "/products/nutrabio-whey-protein-isolate-5lbs-74-servings-3.jpg",
+    ],
     accentColor: "#c9360f",
     soldCount: 102,
     proteinPerServing: "25 g protein mỗi muỗng",
     hasShakerGift: true,
     perkBadge: "Tặng bình lắc",
-    flavors: ["Gourmet Chocolate", "Creamy Vanilla", "Strawberry Ice Cream"],
+    flavors: ["Gourmet Chocolate", "Creamy Vanilla"],
     sizes: [
       {
         id: "3.3lbs",
@@ -122,20 +128,64 @@ export const PRODUCTS: readonly Product[] = [
     ],
     availableBranches: ["hn", "vinh", "dn", "hcm"],
     summary:
-      "100% Whey Protein Isolate tinh khiết, công khai minh bạch hàm lượng trên nhãn, không pha trộn đạm rẻ, hấp thu nhanh sau tập.",
+      "Định lượng 5Lbs (2,27kg) — 74 lần dùng. Sản phẩm được nhập khẩu chính hãng bởi Công ty TNHH Sports Plus Quốc Tế và phân phối bán lẻ tại WheyShop.",
     usage:
-      "Pha 1 muỗng với 200–250 ml nước lọc lạnh, lắc đều 20 giây và dùng ngay sau buổi tập.",
+      "Pha 1 muỗng (30,41g) với 200–250 ml nước lọc lạnh, lắc đều 20 giây và dùng ngay sau buổi tập.",
     labelFacts: [
-      { label: "Số lần dùng", value: "Khoảng 74 (bản 5Lbs) / 50 (bản 3.3Lbs)" },
+      { label: "Khẩu phần", value: "1 muỗng (30,41g) · 74 lần dùng" },
+      { label: "Protein", value: "25 g Whey Protein Isolate" },
+      { label: "Calo", value: "120 kcal" },
+      { label: "Đường & Chất béo", value: "0 g đường · 0 g chất béo" },
+      { label: "Carbohydrate & Natri", value: "2 g Carb · 95 mg Natri" },
+    ],
+  },
+  {
+    slug: "100-whey-gold-standard-5lbs",
+    name: "100% Whey Gold Standard 5Lbs (2.3kg)",
+    shortName: "ON Whey Gold Standard 5Lbs",
+    brand: "Optimum Nutrition",
+    origin: "Mỹ",
+    category: "whey",
+    artwork: "whey-tub",
+    images: [
+      "/products/100-whey-gold-standard-5lbs-2-3kg-13-2x-1.webp",
+      "/products/100-whey-gold-standard-5lbs-2-3kg-13-2x-2.png",
+      "/products/100-whey-gold-standard-5lbs-2-3kg-13-2x-3.jpg",
+    ],
+    accentColor: "#b91c1c",
+    soldCount: 1280,
+    proteinPerServing: "24 g protein mỗi muỗng",
+    hasShakerGift: true,
+    perkBadge: "Tặng bình lắc",
+    flavors: [
+      "Double Rich Chocolate",
+      "Extreme Milk Chocolate",
+      "Cookies & Cream",
+      "Delicious Strawberry",
+      "French Vanilla Cream",
+      "Vanilla Cream",
+      "Mocha Capuchino",
+      "Milk tea",
+    ],
+    sizes: [
       {
-        label: "Nguồn đạm",
-        value: "100% Whey Protein Isolate, 25 g protein/muỗng",
+        id: "5lbs",
+        label: "5Lbs (2.3kg)",
+        servings: 73,
+        price: 2_950_000,
+        compareAtPrice: 3_500_000,
+        sku: "ON-WGS-5LB",
       },
-      { label: "Amino acid mỗi muỗng", value: "5,3 g BCAA · 11,7 g EAA" },
-      {
-        label: "Đường & Lactose",
-        value: "0 g đường bổ sung · lọc sạch lactose",
-      },
+    ],
+    availableBranches: ["hn", "vinh", "dn", "hcm"],
+    summary:
+      "Thương hiệu Optimum Nutrition (Mỹ), định lượng 5Lbs (~2,27kg). Dòng Whey Blend bán chạy hàng đầu thế giới, nhiều hương vị dễ uống.",
+    usage:
+      "Pha 1 muỗng với 200–250 ml nước mát hoặc sữa tươi không đường sau tập hoặc bữa phụ.",
+    labelFacts: [
+      { label: "Thương hiệu & Xuất xứ", value: "Optimum Nutrition · Mỹ" },
+      { label: "Định lượng", value: "5Lbs (~2,27 kg) · khoảng 73 lần dùng" },
+      { label: "Hàm lượng đạm", value: "24 g Whey Protein mỗi muỗng" },
     ],
   },
   {
@@ -146,70 +196,122 @@ export const PRODUCTS: readonly Product[] = [
     origin: "Canada",
     category: "whey",
     artwork: "whey-tub",
+    images: ["/products/pvl-iso-gold-4lbs-1-81kg-1.webp"],
     accentColor: "#b45309",
     soldCount: 380,
     proteinPerServing: "27 g protein mỗi muỗng",
     hasShakerGift: true,
     perkBadge: "Tặng bình lắc",
-    flavors: ["Triple Milk Chocolate", "Ice Cream Sandwich", "Banana Cream"],
+    flavors: [
+      "Iced Mocha Cappuccino",
+      "Vanilla Milkshake",
+      "Strawberry Milkshake",
+      "Ice Cream Cookie Sandwich",
+    ],
     sizes: [
       {
         id: "4lbs",
-        label: "4Lbs",
-        servings: 67,
+        label: "4Lbs (1.81kg)",
+        servings: 54,
         price: 3_100_000,
         compareAtPrice: 3_550_000,
         sku: "PVL-ISOGOLD-4",
       },
     ],
-    availableBranches: ["hn", "dn", "hcm"],
+    availableBranches: ["hn", "vinh", "dn", "hcm"],
     summary:
-      "Whey Isolate cao cấp bổ sung men tiêu hoá và lợi khuẩn, dễ uống, vị đậm, hỗ trợ phục hồi cơ bắp nhanh.",
+      "Thương hiệu PVL (Canada), định lượng 4Lbs (1,81kg). Whey Isolate bổ sung lợi khuẩn Bacillus subtilis DE111 hỗ trợ tiêu hoá êm bụng.",
     usage:
-      "Pha 1 muỗng với 200 ml nước mát hoặc sữa tươi không đường sau khi tập.",
+      "Pha 1 muỗng (33–34g) với 200 ml nước mát, lắc đều và uống ngay sau tập.",
     labelFacts: [
-      { label: "Số lần dùng", value: "67 lần dùng (1,81 kg)" },
-      { label: "Hàm lượng đạm", value: "27 g protein mỗi muỗng" },
-      { label: "BCAA tự nhiên", value: "6 g BCAA mỗi lần dùng" },
-      { label: "Tiêu hoá", value: "Bổ sung enzyme và probiotic DE111" },
+      { label: "Khẩu phần", value: "1 muỗng (33–34g) · 53–55 lần dùng" },
+      { label: "Protein & Calo", value: "27 g protein · 120 kcal" },
+      { label: "Carb · Đường · Béo", value: "1 g Carb · 1 g Đường · 1 g Béo" },
+      { label: "Lợi khuẩn DE111", value: "1 tỷ CFU Bacillus subtilis DE111" },
+      { label: "Khoáng chất", value: "150 mg Kali · 130 mg Canxi" },
     ],
   },
   {
-    slug: "biox-power-whey-complex",
-    name: "BioX Power Whey Complex 4Lbs (1.8kg)",
-    shortName: "BioX Power Whey 4Lbs",
-    brand: "BioX",
-    origin: "Canada",
+    slug: "dymatize-iso-100-5lbs",
+    name: "Dymatize ISO 100 5Lbs (71 Servings)",
+    shortName: "Dymatize ISO 100 5Lbs",
+    brand: "Dymatize",
+    origin: "Mỹ",
     category: "whey",
     artwork: "whey-tub",
-    accentColor: "#1d4ed8",
-    soldCount: 1062,
-    proteinPerServing: "27 g protein mỗi muỗng",
+    images: [
+      "/products/dymatize-iso-100-5lbs-71-servings-1.jpg",
+      "/products/dymatize-iso-100-5lbs-71-servings-2.jpg",
+      "/products/dymatize-iso-100-5lbs-71-servings-3.jpg",
+    ],
+    accentColor: "#0369a1",
+    soldCount: 490,
+    proteinPerServing: "25 g protein mỗi muỗng",
     hasShakerGift: true,
     perkBadge: "Tặng bình lắc",
-    flavors: ["Chocolate Peanut", "French Vanilla", "Chocolate Mint"],
+    flavors: ["Gourmet Chocolate", "Gourmet Vanilla"],
     sizes: [
       {
-        id: "4lbs",
-        label: "4Lbs",
-        servings: 51,
-        price: 2_190_000,
-        compareAtPrice: 2_550_000,
-        sku: "BIOX-PWC-4",
+        id: "5lbs",
+        label: "5Lbs (71 lần)",
+        servings: 71,
+        price: 4_690_000,
+        compareAtPrice: 4_990_000,
+        sku: "DYM-ISO100-5LB",
       },
     ],
     availableBranches: ["hn", "vinh", "dn", "hcm"],
     summary:
-      "Phối hợp 3 nguồn Whey (Isolate, Concentrate, Hydrolyzed), tối ưu chi phí cho người tập đều đặn hằng ngày.",
+      "Định lượng 5Lbs (2,27kg) — 71 lần dùng. Whey Protein Isolate thuỷ phân cao cấp, nhập khẩu bởi Công ty TNHH Sports Plus Quốc Tế và phân phối tại WheyShop.",
     usage:
-      "Pha 1 muỗng với 220 ml nước lạnh, dùng buổi sáng hoặc ngay sau buổi tập.",
+      "Pha 1 muỗng (32g) với 200 ml nước lạnh, dùng ngay sau buổi tập để phục hồi nhanh.",
     labelFacts: [
-      { label: "Số lần dùng", value: "51 lần dùng (1,8 kg)" },
-      { label: "Hàm lượng đạm", value: "27 g protein mỗi muỗng" },
+      { label: "Khẩu phần", value: "1 muỗng (32g) · 71 lần dùng" },
+      { label: "Protein", value: "25 g Hydrolyzed Whey Protein Isolate" },
+      { label: "Xuất xứ", value: "Dymatize · Mỹ" },
+    ],
+  },
+  {
+    slug: "labrada-hydro-whey-4lbs",
+    name: "Labrada Hydro Whey 100% Hydrolyzed Isolate 4lbs (45 serving)",
+    shortName: "Labrada Hydro Whey 4lbs",
+    brand: "Labrada",
+    origin: "Mỹ",
+    category: "whey",
+    artwork: "whey-tub",
+    images: [
+      "/products/labrada-hydro-whey-100-hydrolyzed-isolate-4lbs-45-serving-1.jpg",
+      "/products/labrada-hydro-whey-100-hydrolyzed-isolate-4lbs-45-serving-2.jpg",
+    ],
+    accentColor: "#334155",
+    soldCount: 215,
+    proteinPerServing: "30 g protein mỗi muỗng",
+    hasShakerGift: true,
+    perkBadge: "Tặng bình lắc",
+    flavors: ["Chocolate", "Chocolate Peanut Butter", "Vanilla"],
+    sizes: [
       {
-        label: "Nguồn đạm",
-        value: "3-Whey Matrix (Concentrate, Isolate, Hydrolyzed)",
+        id: "4lbs",
+        label: "4lbs (45 lần)",
+        servings: 45,
+        price: 3_650_000,
+        compareAtPrice: 4_000_000,
+        sku: "LAB-HYDRO-4LB",
       },
+    ],
+    availableBranches: ["hn", "dn", "hcm"],
+    summary:
+      "100% Hydrolyzed Whey Isolate giàu đạm (30g protein/muỗng), nhập khẩu chính hãng bởi Công ty TNHH Thương Mại BBT và phân phối bán lẻ tại WheyShop.",
+    usage: "Pha 1 muỗng (39g) với 250 ml nước lọc lạnh sau tập luyện.",
+    labelFacts: [
+      { label: "Khẩu phần", value: "1 muỗng (39g) · 45 lần dùng" },
+      { label: "Protein", value: "30 g Hydrolyzed Whey Isolate" },
+      { label: "BCAA & Glutamine", value: "6 g BCAA · 4,5 g Glutamine" },
+      {
+        label: "Calo & Carb",
+        value: "145 kcal · 4 g Carb · 1 g Đường (0 g bổ sung)",
+      },
+      { label: "Chất béo & Natri", value: "1 g chất béo · 160 mg Natri" },
     ],
   },
   {
@@ -243,45 +345,6 @@ export const PRODUCTS: readonly Product[] = [
       { label: "Số lần dùng", value: "30 lần dùng" },
       { label: "Creatine Monohydrate", value: "5 g mỗi muỗng" },
       { label: "Calcium HMB", value: "1,5 g myHMB mỗi muỗng" },
-    ],
-  },
-  {
-    slug: "now-magnesium-glycinate",
-    name: "NOW Magnesium Glycinate 200 mg (180 viên)",
-    shortName: "NOW Magnesium Glycinate",
-    brand: "NOW Foods",
-    origin: "Mỹ",
-    category: "vitamin",
-    artwork: "vitamin-jar",
-    accentColor: "#d97706",
-    soldCount: 628,
-    hasShakerGift: false,
-    perkBadge: "Ngủ sâu · thư giãn cơ",
-    flavors: ["Viên nén"],
-    sizes: [
-      {
-        id: "180tabs",
-        label: "180 viên",
-        servings: 90,
-        price: 750_000,
-        compareAtPrice: 820_000,
-        sku: "NOW-MAGGLY-180",
-      },
-    ],
-    availableBranches: ["hn", "vinh", "hcm"],
-    summary:
-      "Magie dạng chelate bisglycinate dễ hấp thu, êm bụng, hỗ trợ thư giãn thần kinh – cơ bắp và giấc ngủ ban đêm.",
-    usage: "Uống 2 viên mỗi ngày sau bữa tối khoảng 30 phút.",
-    labelFacts: [
-      { label: "Quy cách", value: "180 viên (90 lần dùng)" },
-      {
-        label: "Hàm lượng",
-        value: "200 mg Magnesium (từ 2.000 mg Magnesium Bisglycinate)",
-      },
-      {
-        label: "Lưu ý",
-        value: "Thực phẩm bổ sung, không phải là thuốc chữa bệnh",
-      },
     ],
   },
   {

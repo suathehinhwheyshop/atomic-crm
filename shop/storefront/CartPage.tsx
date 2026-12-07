@@ -127,12 +127,20 @@ export function CartPage() {
           <div key={line.item.key} className="flex items-start gap-3 p-3.5">
             <Link
               to={`/san-pham/${line.product.slug}`}
-              className="h-14 w-14 shrink-0 overflow-hidden rounded-xl"
+              className="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-line bg-card"
             >
-              <ProductArtwork
-                kind={line.product.artwork}
-                accentColor={line.product.accentColor}
-              />
+              {line.product.images && line.product.images.length > 0 ? (
+                <img
+                  src={line.product.images[0]}
+                  alt={line.product.name}
+                  className="h-full w-full object-contain p-0.5"
+                />
+              ) : (
+                <ProductArtwork
+                  kind={line.product.artwork}
+                  accentColor={line.product.accentColor}
+                />
+              )}
             </Link>
 
             <div className="min-w-0 flex-1 text-xs">

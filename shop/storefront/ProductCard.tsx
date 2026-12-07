@@ -38,13 +38,22 @@ export function ProductCard({ product }: ProductCardProps) {
       <div className="relative">
         <Link
           to={`/san-pham/${product.slug}`}
-          className="block aspect-square overflow-hidden rounded-lg"
+          className="block aspect-square overflow-hidden rounded-lg bg-card"
         >
-          <ProductArtwork
-            kind={product.artwork}
-            accentColor={product.accentColor}
-            label={product.name}
-          />
+          {product.images && product.images.length > 0 ? (
+            <img
+              src={product.images[0]}
+              alt={product.name}
+              loading="lazy"
+              className="h-full w-full object-contain p-1"
+            />
+          ) : (
+            <ProductArtwork
+              kind={product.artwork}
+              accentColor={product.accentColor}
+              label={product.name}
+            />
+          )}
         </Link>
         <button
           type="button"
