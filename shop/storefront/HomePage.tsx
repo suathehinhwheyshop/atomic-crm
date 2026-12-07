@@ -12,7 +12,6 @@ import {
   type HomeSectionKey,
 } from "./catalog";
 import { shopMessages } from "./messages";
-import { ProductArtwork } from "./ProductArtwork";
 import { ProductCard } from "./ProductCard";
 import { ShopShell } from "./ShopShell";
 import { useShop } from "./useShop";
@@ -157,8 +156,13 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
                 to={`/danh-muc?cat=${cat.id}`}
                 className="flex w-18 shrink-0 flex-col items-center text-center text-[11.5px] font-medium text-ink"
               >
-                <div className="mb-1.5 h-14 w-14 overflow-hidden rounded-2xl border border-line bg-card p-1 shadow-2xs">
-                  <ProductArtwork kind={cat.artwork} />
+                <div className="mb-1.5 h-14 w-14 overflow-hidden rounded-2xl bg-[#ECE4E2]">
+                  <img
+                    src={`/category-icons/${cat.id}-192.webp`}
+                    alt=""
+                    loading="lazy"
+                    className="h-full w-full object-contain"
+                  />
                 </div>
                 <span className="leading-tight">{cat.label}</span>
               </Link>
