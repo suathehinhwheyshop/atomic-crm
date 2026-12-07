@@ -78,7 +78,7 @@ export function ShopShell({
             >
               <Home
                 className="h-5 w-5"
-                strokeWidth={pathname === "/" ? 2.2 : 1.8}
+                strokeWidth={pathname === "/" ? 2.1 : 1.75}
               />
               <span>{shopMessages.dock.home}</span>
             </Link>
@@ -93,19 +93,17 @@ export function ShopShell({
             >
               <LayoutGrid
                 className="h-5 w-5"
-                strokeWidth={pathname.startsWith("/danh-muc") ? 2.2 : 1.8}
+                strokeWidth={pathname.startsWith("/danh-muc") ? 2.1 : 1.75}
               />
               <span>{shopMessages.dock.categories}</span>
             </Link>
 
             <a
               href={oaChatHref}
-              className="flex flex-col items-center gap-0.5 py-1 text-ink"
+              className="flex flex-col items-center gap-0.5 py-1 text-muted active:text-ink"
             >
-              <MessageCircle className="h-5 w-5 text-brand" strokeWidth={2.1} />
-              <span className="font-semibold text-brand-ink">
-                {shopMessages.dock.assistant}
-              </span>
+              <MessageCircle className="h-5 w-5" strokeWidth={1.75} />
+              <span>{shopMessages.dock.assistant}</span>
             </a>
 
             <Link
@@ -118,7 +116,7 @@ export function ShopShell({
             >
               <Bolt
                 className="h-5 w-5"
-                strokeWidth={pathname.startsWith("/uu-dai") ? 2.2 : 1.8}
+                strokeWidth={pathname.startsWith("/uu-dai") ? 2.1 : 1.75}
               />
               <span>{shopMessages.dock.deals}</span>
             </Link>
@@ -133,7 +131,7 @@ export function ShopShell({
             >
               <ReceiptText
                 className="h-5 w-5"
-                strokeWidth={pathname.startsWith("/don-hang") ? 2.2 : 1.8}
+                strokeWidth={pathname.startsWith("/don-hang") ? 2.1 : 1.75}
               />
               <span>{shopMessages.dock.orders}</span>
             </Link>
