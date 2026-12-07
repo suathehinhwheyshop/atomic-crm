@@ -1,0 +1,196 @@
+{
+  "banners": [
+    {
+      "order": 1,
+      "alt": "WHEY MỚI VỀ Chính hãng",
+      "image": "/banner/01-mb.webp",
+      "to": "/danh-muc?cat=whey"
+    },
+    {
+      "order": 2,
+      "alt": "ĐẶT TRƯỚC Vitamin chính hãng",
+      "image": "/banner/02-mb.webp",
+      "to": "/danh-muc?section=sap_ve"
+    },
+    {
+      "order": 3,
+      "alt": "WEBBER NATURALS Giảm Giá 25%",
+      "image": "/banner/03-mb.webp",
+      "to": "/danh-muc?q=Webber"
+    },
+    {
+      "order": 4,
+      "alt": "CẢNH BÁO Lừa Đảo",
+      "image": "/banner/04-mb.webp",
+      "to": null
+    }
+  ],
+  "sections": {
+    "flash_sale": {
+      "title": "Flash sale",
+      "ids": [
+        "biox-power-whey-complex-4lbs-1800g",
+        "biox-whey-isolate-4lbs-1800g",
+        "labrada-hydro-whey-100-hydrolyzed-isolate-1-67lbs",
+        "labrada-hydro-whey-100-hydrolyzed-isolate-4lbs-45-serving",
+        "webber-naturals-magnesium-bisglycinate-200mg-120-vien",
+        "webber-naturals-glucosamine-chondroitin-msm-120-vien",
+        "webber-naturals-triple-strength-omega-3-900mg-80-vien",
+        "webber-milk-thistle-150mg-240v",
+        "biotechusa-one-a-day-multivitamin-100-vien",
+        "biotech-calcium-zinc-magnesium-100-vien",
+        "biotech-tribulus-maximus-90-vien",
+        "biotech-ca-d3-k2-90-vien",
+        "liposomal-glutathione-60-vien"
+      ]
+    },
+    "ban_chay": {
+      "title": "Bán chạy tại WheyShop",
+      "ids": [
+        "webber-naturals-magnesium-bisglycinate-200mg-120-vien",
+        "webber-naturals-triple-strength-omega-3-900mg-80-vien",
+        "muscle-mass-gainer-12lbs-5-4kg-52-html",
+        "pre-workout-the-curse",
+        "sr-triple-strength-omega-3-fish-oil-150-vien",
+        "100-whey-gold-standard-5lbs-2-3kg-13-2x",
+        "now-zinc-50mg-250-vien",
+        "labrada-hydro-whey-100-hydrolyzed-isolate-4lbs-45-serving",
+        "nutrex-eaa-hydration-30-lan-dung",
+        "lean-body-mrp-1-goi-17",
+        "ostrovit-creatine-monohydrate-500g",
+        "mutant-multi-vitamin-60-vien"
+      ]
+    },
+    "dat_truoc": {
+      "title": "Đặt trước giảm 30.000đ",
+      "ids": [
+        "100-whey-gold-standard-5lbs-2-3kg-13-2x",
+        "now-zinc-50mg-250-vien",
+        "mutant-multi-vitamin-60-vien",
+        "doctor-s-best-high-absorption-magnesium-120-vien",
+        "mutant-eaa-geaar-30-lan-dung",
+        "lipo-6-black-ultra-concentrate-133",
+        "abe-pre-workout-30-servings",
+        "allmax-creatine-400g",
+        "nordic-naturals-ultimate-omega-3-120-vien",
+        "now-vitamin-d3-k2-1-000iu-45mcg-120-vien",
+        "now-zma-90-vien",
+        "nutrex-outlift-clinical-22-servings",
+        "nordic-naturals-omega-3-690mg-180-vien",
+        "now-ashwagandha-450mg-180-vien",
+        "mutant-madness-30-servings",
+        "now-omega-3-200-vien",
+        "pvl-eaa-bcaa-complete",
+        "thorne-zinc-picolinate-15mg-60-vien",
+        "nutrex-creatine-300g",
+        "nutrex-vitadapt-90-vien",
+        "hydroxycut-elite-100-vien",
+        "mr-hyde-signature-pre-workout-72-servings",
+        "nutricost-tribulus-1500mg",
+        "doctor-s-best-extra-strength-ginkgo-120mg-120-vien",
+        "jacked-factory-nitrosurge-pre-workout-supplement",
+        "nugo-nutrition-plant-protein-2lbs-907g",
+        "now-omega-3-90-vien",
+        "thorne-zinc-picolinate-30mg-180-vien",
+        "muscletech-nitro-tech-whey-protein-4lbs-1-81kg",
+        "premier-protein-100-whey-protein-powder-3lbs-35-servings",
+        "now-magnesium-citrate-120-vien",
+        "now-nac-600mg-100-vien",
+        "now-magtein-magnesium-l-threonate-90-vien",
+        "now-ksm-66-ashwagandha-600mg-90-vien",
+        "now-astaxanthin-4mg-90-vien",
+        "now-vitamin-d3-5000iu-120-vien"
+      ]
+    },
+    "moi_ve": {
+      "title": "Hàng mới về",
+      "ids": [
+        "nutrabio-whey-protein-isolate-5lbs-74-servings",
+        "nutrabio-whey-protein-isolate-3-3lbs-50-servings",
+        "animal-isolate-loaded-whey-protein-4-lbs",
+        "ronnie-coleman-iso-tropic-max-5lbs-2-27kg",
+        "dymatize-iso-100-5lbs-71-servings",
+        "labrada-hydro-whey-100-hydrolyzed-isolate-4lbs-45-serving"
+      ]
+    },
+    "sap_ve": {
+      "title": "Hàng sắp về",
+      "ids": [
+        "now-zinc-50mg-250-vien",
+        "now-vitamin-d3-k2-1-000iu-45mcg-120-vien",
+        "now-ashwagandha-450mg-180-vien",
+        "now-magtein-magnesium-l-threonate-90-vien",
+        "mutant-multi-vitamin-60-vien",
+        "doctor-s-best-high-absorption-magnesium-120-vien",
+        "lipo-6-black-ultra-concentrate-133",
+        "now-omega-3-200-vien",
+        "now-vitamin-d3-5000iu-120-vien",
+        "now-astaxanthin-4mg-90-vien",
+        "now-ksm-66-ashwagandha-600mg-90-vien"
+      ]
+    },
+    "combo": {
+      "title": "Combo",
+      "ids": [
+        "combo-nutrabio-whey-protein-isolate-3-3lbs-50-servings",
+        "combo-animal-isolate-loaded-whey-protein-4-lbs",
+        "combo-nutrex-research-creatine-hmb-30-servings",
+        "combo-100-whey-gold-standard-1-5lbs-682g",
+        "combo-dymatize-iso-100-1-34-lbs-20-servings",
+        "combo-ostrovit-instant-oat-flakes-5lbs",
+        "combo-ostrovit-vitamin-vitmin-forte-90-vien",
+        "combo-sr-triple-strength-omega-3-fish-oil-150-vien",
+        "combo-now-magnesium-glycinate-200-mg-180-vien",
+        "combo-ostrovit-creatine-monohydrate-500g",
+        "combo-pre-workout-the-curse",
+        "combo-nutrex-eaa-hydration-30-lan-dung",
+        "combo-biox-power-whey-complex-4lbs-1800g",
+        "combo-lean-body-4-6lbs-30-servings",
+        "combo-basic-supplements-whey-superior-whey-protein-blend",
+        "combo-biox-whey-isolate-4lbs-1800g",
+        "combo-evogen-isoject-whey-isolate-4lbs-57-servings",
+        "combo-muscle-mass-gainer-12lbs-5-4kg-52-html",
+        "combo-redcon1-mass-gainer-5-89lbs",
+        "combo-platinum-hydro-whey-3-5lbs-1-59kg",
+        "combo-ronnie-coleman-iso-tropic-max-5lbs-2-27kg",
+        "combo-labrada-hydro-whey-100-hydrolyzed-isolate-4lbs-45-serving",
+        "combo-nutrabio-whey-protein-isolate-5lbs-74-servings",
+        "combo-dymatize-iso-100-5lbs-71-servings",
+        "combo-biotech-calcium-zinc-magnesium-100-vien",
+        "combo-biotech-mega-omega-3-180-vien",
+        "combo-mutant-mass-15lbs",
+        "combo-mutant-mass-5lbs",
+        "combo-hyper-mass-8-8lbs-4kg",
+        "combo-biotech-hyper-mass-5lbs-2-27kg",
+        "combo-biotechusa-one-a-day-multivitamin-100-vien",
+        "combo-code-age-liposomal-glutathione-1000mg-60-vien",
+        "combo-code-age-liposomal-glutathione-500mg-60-vien",
+        "combo-webber-naturals-glucosamine-chondroitin-msm-120-vien",
+        "combo-webber-naturals-magnesium-bisglycinate-200mg-120-vien",
+        "combo-webber-naturals-triple-strength-omega-3-900mg-80-vien"
+      ]
+    },
+    "thanh_ly": {
+      "title": "Hàng thanh lý",
+      "ids": [
+        "thanh-ly-muscle-mass-gainer-12lbs-5-4kg",
+        "biotech-mega-omega-3-180-vien",
+        "day-nhay-the-duc-monster",
+        "day-khang-luc-power-band-monster",
+        "dai-chay-bo-the-thao-aonijie-w8108",
+        "dai-chay-bo-the-thao-aonijie-w8110",
+        "dai-chay-bo-the-thao-aonijie-w8111",
+        "dai-chay-bo-the-thao-aonijie-w8109",
+        "binh-nuoc-chay-bo-aonijie-sd06-250ml",
+        "binh-nuoc-chay-bo-aonijie-sd35-450ml",
+        "gang-tay-harbinger-womens-power-nu",
+        "gang-tay-tap-gym-harbinger-women-s-pro-nu",
+        "day-keo-lung-lifting-straps-harbinger",
+        "binh-nuoc-chay-bo-aonijie-sd05-170-170ml",
+        "binh-nuoc-chay-bo-aonijie-sd09-250ml",
+        "binh-nuoc-the-thao-aonijie-sh600-600ml",
+        "nutricost-l-arginine-500mg-l-citrulline-250mg-120-vien"
+      ]
+    }
+  }
+}

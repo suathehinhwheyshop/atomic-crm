@@ -125,9 +125,19 @@ export function CartPage() {
         </h1>
       </header>
 
-      <div className="mx-3.5 mt-3 flex items-center gap-2 rounded-xl bg-good-weak px-3.5 py-2.5 text-xs font-semibold text-good">
+      <div
+        className={`mx-3.5 mt-3 flex items-center gap-2 rounded-xl px-3.5 py-2.5 text-xs font-semibold ${
+          summary.hasFreeShipping
+            ? "bg-good-weak text-good"
+            : "bg-amber-50 text-amber-900"
+        }`}
+      >
         <Truck className="h-4 w-4 shrink-0" />
-        <span>{shopMessages.cart.freeshipBanner}</span>
+        <span>
+          {summary.hasFreeShipping
+            ? shopMessages.cart.freeshipBanner
+            : shopMessages.cart.nonFreeshipBanner}
+        </span>
       </div>
 
       <section className="mx-3.5 mt-3 divide-y divide-line overflow-hidden rounded-2xl bg-card shadow-[0_1px_2px_rgba(29,26,27,0.05)]">
@@ -349,8 +359,14 @@ export function CartPage() {
           )}
           <div className="flex justify-between">
             <dt className="text-muted">{shopMessages.cart.shippingFee}</dt>
-            <dd className="font-semibold text-good">
-              {shopMessages.cart.shippingFree}
+            <dd
+              className={`font-semibold ${
+                summary.hasFreeShipping ? "text-good" : "text-amber-800"
+              }`}
+            >
+              {summary.hasFreeShipping
+                ? shopMessages.cart.shippingFree
+                : shopMessages.cart.shippingConfirm}
             </dd>
           </div>
         </dl>

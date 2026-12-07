@@ -92,6 +92,16 @@ describe("Phase 1 storefront flow", () => {
     await expect.element(screen.getByText("WS1024")).toBeVisible();
   });
 
+  it("shows preorder badge and CTA on a preorder product", async () => {
+    const screen = await renderStorefront(
+      "/san-pham/muscletech-nitro-tech-whey-protein-4lbs-1-81kg",
+    );
+
+    await expect
+      .element(screen.getByRole("button", { name: /Đặt trước/ }))
+      .toBeVisible();
+  });
+
   it("keeps the phase 0 device check reachable at /device-check", async () => {
     const screen = await renderStorefront("/device-check");
 

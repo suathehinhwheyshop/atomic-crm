@@ -1,19 +1,21 @@
 import {
   ArrowLeft,
+  Clock,
   Gift,
   MessageCircle,
   ShieldCheck,
   ShoppingBag,
+  Star,
 } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 
 import { ZALO_OA_ID, zaloOaChatUrl } from "../config";
 import {
-  BRANCHES,
   COUPON_WSGG30,
   SHAKER_GIFT,
   findProduct,
+  isFlavorPreorder,
   type GiftOption,
 } from "./catalog";
 import {
@@ -45,14 +47,6 @@ export function ProductPage() {
   );
   const [activeImageIdx, setActiveImageIdx] = useState(0);
 
-  const handleBack = () => {
-    if (window.history.length > 1) {
-      navigate(-1);
-    } else {
-      navigate("/", { replace: true });
-    }
-  };
-
   if (product === undefined) {
     return (
       <ShopShell>
@@ -60,7 +54,7 @@ export function ProductPage() {
           <p className="text-sm text-muted">{shopMessages.product.notFound}</p>
           <Link
             to="/"
-            className="mt-4 inline-block rounded-xl bg-brand px-4 py-2.5 text-xs font-bold text-white"
+            className="mt-4 inline-block rounded-lg bg-brand px-4 py-2 text-xs font-bold text-white"
           >
             {shopMessages.product.backToShop}
           </Link>
@@ -77,19 +71,15 @@ export function ProductPage() {
   const perServing = pricePerServing(activeSize.price, activeSize.servings);
   const isCouponSaved = cart.savedCoupon === COUPON_WSGG30.code;
   const canUseWsgg30 = activeSize.price >= COUPON_WSGG30.minSubtotal;
-  const branchCities = BRANCHES.filter((branch) =>
-    product.availableBranches.includes(branch.id),
-  )
-    .map((branch) => branch.city)
-    .join(" · ");
-
+  const activeFlavor = selectedFlavor || product.flavors[0] || "";
+  const isPreorder = isFlavorPreorder(product, activeFlavor);
   const effectiveGift: GiftOption = product.hasShakerGift ? giftChoice : "none";
 
   const handleAddToCart = () => {
     addItem({
       slug: product.slug,
       sizeId: activeSize.id,
-      flavor: selectedFlavor || product.flavors[0] || "",
+      flavor: activeFlavor,
       gift: effectiveGift,
       productLabel: product.shortName,
     });
@@ -103,10 +93,10 @@ export function ProductPage() {
   const oaChatHref = ZALO_OA_ID ? zaloOaChatUrl(ZALO_OA_ID) : "/don-hang";
 
   const stickyBar = (
-    <div className="flex items-center gap-2 border-t border-line bg-card/98 px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-xs">
+    <div className="flex items-center gap-2 border-t border-line bg-card px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
       <a
         href={oaChatHref}
-        className="flex flex-col items-center justify-center px-2.5 text-[11px] font-semibold text-muted active:opacity-75"
+        className="flex flex-col items-center justify-center px-2 text-[11px] font-semibold text-muted"
       >
         <MessageCircle className="h-5 w-5 text-ink" />
         <span>{shopMessages.product.chatConsult}</span>
@@ -114,16 +104,20 @@ export function ProductPage() {
       <button
         type="button"
         onClick={handleAddToCart}
-        className="flex-1 rounded-xl border border-brand bg-brand-weak py-3 text-xs font-bold text-brand-ink active:opacity-80"
+        className="flex-1 rounded-xl border border-brand bg-brand-weak py-2.5 text-xs font-bold text-brand-ink"
       >
         {shopMessages.product.addToCart}
       </button>
       <button
         type="button"
         onClick={handleBuyNow}
-        className="flex-1 rounded-xl bg-brand py-2 text-center text-xs font-extrabold text-white active:opacity-85"
+        className="flex-1 rounded-xl bg-brand py-2 text-center text-xs font-extrabold text-white"
       >
-        <span className="block">{shopMessages.product.buyNow}</span>
+        <span className="block">
+          {isPreorder
+            ? shopMessages.product.preorderCta
+            : shopMessages.product.buyNow}
+        </span>
         <small className="block text-[11px] font-semibold opacity-95">
           {formatVnd(activeSize.price)}
         </small>
@@ -137,12 +131,12 @@ export function ProductPage() {
       showMiniCart={false}
       stickyBottom={stickyBar}
     >
-      <header className="sticky top-0 z-20 flex items-center justify-between bg-card/96 px-2 py-2 shadow-[0_1px_0_var(--color-line)] backdrop-blur-xs">
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-card px-2 py-2">
         <button
           type="button"
-          onClick={handleBack}
+          onClick={() => navigate(-1)}
           aria-label={shopMessages.backButtonLabel}
-          className="grid h-10 w-10 place-items-center rounded-full text-ink active:bg-paper"
+          className="grid h-9 w-9 place-items-center rounded-full text-ink"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -154,11 +148,11 @@ export function ProductPage() {
         <Link
           to="/gio-hang"
           aria-label={shopMessages.cartButtonLabel}
-          className="relative grid h-10 w-10 place-items-center rounded-full text-ink active:bg-paper"
+          className="relative grid h-9 w-9 place-items-center rounded-full text-ink"
         >
           <ShoppingBag className="h-5 w-5" />
           {summary.totalItems > 0 && (
-            <span className="absolute top-1 right-0.5 min-w-4.5 rounded-full bg-brand px-1 text-center text-[10.5px] leading-4.5 font-bold text-white ring-2 ring-card">
+            <span className="absolute top-0.5 right-0 min-w-4.5 rounded-full bg-brand px-1 text-center text-[10.5px] leading-4.5 font-bold text-white">
               {summary.totalItems}
             </span>
           )}
@@ -166,39 +160,38 @@ export function ProductPage() {
       </header>
 
       <div className="bg-card px-4 pt-3 pb-4">
-        {product.images.length > 0 ? (
+        {product.images && product.images.length > 0 ? (
           <div>
-            <div className="relative mx-auto aspect-square max-h-72 overflow-hidden rounded-2xl bg-white">
+            <div className="relative mx-auto aspect-square max-h-72 overflow-hidden rounded-2xl border border-line bg-card">
               <img
                 src={product.images[activeImageIdx] ?? product.images[0]}
                 alt={product.name}
                 className="h-full w-full object-contain p-2"
               />
               {product.images.length > 1 && (
-                <span className="absolute right-2 bottom-2 rounded-full bg-ink/70 px-2.5 py-0.5 text-[11px] font-bold text-white">
+                <span className="absolute right-2.5 bottom-2.5 rounded-full bg-ink/75 px-2.5 py-0.5 text-[11px] font-bold text-white">
                   {Math.min(activeImageIdx + 1, product.images.length)}/
                   {product.images.length}
                 </span>
               )}
             </div>
             {product.images.length > 1 && (
-              <div className="no-scrollbar mt-2.5 flex justify-center gap-2 overflow-x-auto">
+              <div className="mt-2 flex justify-center gap-2 overflow-x-auto pb-0.5">
                 {product.images.map((imgSrc, idx) => (
                   <button
                     key={imgSrc}
                     type="button"
                     onClick={() => setActiveImageIdx(idx)}
                     aria-label={`${product.shortName} ${idx + 1}`}
-                    className={`h-13 w-13 shrink-0 overflow-hidden rounded-lg border-2 bg-white p-0.5 ${
+                    className={`h-13 w-13 shrink-0 overflow-hidden rounded-lg border-2 bg-card p-0.5 ${
                       idx === activeImageIdx
                         ? "border-brand"
-                        : "border-line opacity-70"
+                        : "border-line opacity-75"
                     }`}
                   >
                     <img
                       src={imgSrc}
                       alt=""
-                      loading="lazy"
                       className="h-full w-full object-contain"
                     />
                   </button>
@@ -216,22 +209,46 @@ export function ProductPage() {
           </div>
         )}
 
-        <div className="mt-3.5 flex flex-wrap gap-1.5 text-xs">
+        <div className="mt-3 flex flex-wrap gap-1.5 text-xs">
           <span className="inline-flex items-center gap-1 rounded-full bg-good-weak px-2.5 py-0.5 font-semibold text-good">
             <ShieldCheck className="h-3.5 w-3.5" />
             {shopMessages.product.authenticBadge}
           </span>
-          <span className="rounded-full bg-paper px-2.5 py-0.5 font-medium text-muted">
+          <span className="rounded-full bg-paper px-2.5 py-0.5 text-muted">
             {product.brand}
           </span>
+          {isPreorder && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 font-bold text-amber-900">
+              <Clock className="h-3.5 w-3.5" />
+              {shopMessages.product.preorderBadge}
+            </span>
+          )}
         </div>
 
-        <h1 className="mt-2 text-[17px] leading-snug font-extrabold text-ink">
+        <h1 className="mt-2.5 text-lg leading-snug font-extrabold text-ink">
           {product.name}
         </h1>
 
+        {(product.soldCount > 0 || (product.ratingCount ?? 0) > 0) && (
+          <div className="mt-1.5 flex flex-wrap items-center gap-3 text-xs text-muted">
+            {product.ratingAvg !== undefined &&
+              (product.ratingCount ?? 0) > 0 && (
+                <span className="inline-flex items-center gap-1 font-semibold text-ink">
+                  <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                  {shopMessages.product.reviewsSummary(
+                    product.ratingAvg,
+                    product.ratingCount ?? 0,
+                  )}
+                </span>
+              )}
+            {product.soldCount > 0 && (
+              <span>{shopMessages.card.sold(product.soldCount)}</span>
+            )}
+          </div>
+        )}
+
         <div className="mt-2 flex flex-wrap items-baseline gap-2">
-          <strong className="text-2xl font-extrabold tracking-tight text-brand-ink">
+          <strong className="text-2xl font-extrabold text-brand-ink">
             {formatVnd(activeSize.price)}
           </strong>
           {activeSize.compareAtPrice !== undefined && (
@@ -240,11 +257,17 @@ export function ProductPage() {
             </s>
           )}
           {offPct !== null && (
-            <span className="rounded-md bg-red-600 px-1.5 py-0.5 text-xs font-bold text-white">
+            <span className="rounded-full bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
               -{offPct}%
             </span>
           )}
         </div>
+
+        {isPreorder && (
+          <p className="mt-1.5 rounded-xl bg-amber-50 px-3 py-1.5 text-xs font-semibold text-amber-900">
+            {shopMessages.product.preorderNote}
+          </p>
+        )}
 
         {perServing !== null && (
           <p className="mt-1 text-xs text-muted">
@@ -267,7 +290,7 @@ export function ProductPage() {
               type="button"
               onClick={saveWsgg30}
               disabled={isCouponSaved}
-              className="rounded-full bg-brand px-3 py-1 text-[11px] font-bold text-white disabled:bg-good"
+              className="rounded-full bg-brand px-2.5 py-1 text-[11px] font-bold text-white disabled:bg-good"
             >
               {isCouponSaved
                 ? shopMessages.coupon.savedButton
@@ -295,7 +318,7 @@ export function ProductPage() {
                     key={size.id}
                     type="button"
                     onClick={() => setSelectedSizeId(size.id)}
-                    className={`rounded-xl border p-2.5 text-left text-xs ${
+                    className={`relative rounded-xl border p-2.5 text-left text-xs ${
                       isSelected
                         ? "border-brand bg-brand-weak/50"
                         : "border-line bg-card"
@@ -325,17 +348,15 @@ export function ProductPage() {
         )}
 
         <div className="mt-4">
-          <div className="flex items-baseline justify-between gap-2 text-xs">
-            <strong className="text-ink">
-              {shopMessages.product.flavorHeading}
-            </strong>
-            <span className="truncate font-medium text-good">
-              {shopMessages.product.stockAvailable(branchCities)}
-            </span>
+          <div className="text-xs font-bold text-ink">
+            {shopMessages.product.flavorHeading}
           </div>
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
             {product.flavors.map((flavor) => {
-              const isSelected = flavor === selectedFlavor;
+              const isSelected = flavor === activeFlavor;
+              const flavorPreorder =
+                product.status === "mixed" &&
+                product.preorderFlavors.includes(flavor);
               return (
                 <button
                   key={flavor}
@@ -348,6 +369,7 @@ export function ProductPage() {
                   }`}
                 >
                   {flavor}
+                  {flavorPreorder && ` (${shopMessages.product.preorderBadge})`}
                 </button>
               );
             })}
@@ -356,7 +378,7 @@ export function ProductPage() {
       </div>
 
       {product.hasShakerGift && (
-        <section className="mx-3.5 mt-3 rounded-2xl bg-card p-3.5 shadow-[0_1px_2px_rgba(29,26,27,0.05)]">
+        <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5">
           <h2 className="flex items-center gap-1.5 text-sm font-extrabold text-ink">
             <Gift className="h-4 w-4 text-brand-ink" />
             {shopMessages.product.giftHeading}
@@ -368,20 +390,11 @@ export function ProductPage() {
               onClick={() => setGiftChoice("shaker")}
               className={`flex w-full items-center gap-3 rounded-xl border p-2.5 text-left text-xs ${
                 giftChoice === "shaker"
-                  ? "border-brand bg-brand-weak/45"
+                  ? "border-brand bg-brand-weak/50"
                   : "border-line"
               }`}
             >
-              <span
-                className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 ${
-                  giftChoice === "shaker" ? "border-brand" : "border-muted/40"
-                }`}
-              >
-                {giftChoice === "shaker" && (
-                  <span className="h-2 w-2 rounded-full bg-brand" />
-                )}
-              </span>
-              <div className="h-10 w-10 shrink-0 overflow-hidden rounded-lg">
+              <div className="h-11 w-11 shrink-0 overflow-hidden rounded-lg">
                 <ProductArtwork kind={SHAKER_GIFT.artwork} />
               </div>
               <div className="flex-1">
@@ -399,21 +412,10 @@ export function ProductPage() {
               onClick={() => setGiftChoice("discount30k")}
               className={`flex w-full items-center gap-3 rounded-xl border p-2.5 text-left text-xs ${
                 giftChoice === "discount30k"
-                  ? "border-brand bg-brand-weak/45"
+                  ? "border-brand bg-brand-weak/50"
                   : "border-line"
               }`}
             >
-              <span
-                className={`grid h-4 w-4 shrink-0 place-items-center rounded-full border-2 ${
-                  giftChoice === "discount30k"
-                    ? "border-brand"
-                    : "border-muted/40"
-                }`}
-              >
-                {giftChoice === "discount30k" && (
-                  <span className="h-2 w-2 rounded-full bg-brand" />
-                )}
-              </span>
               <div className="flex-1">
                 <strong className="block text-[13px] text-ink">
                   {shopMessages.product.giftDiscountTitle}

@@ -68,6 +68,7 @@ export interface CartSummary {
   noGiftSavings: number;
   couponSavings: number;
   couponApplied: boolean;
+  hasFreeShipping: boolean;
   shippingFee: number;
   total: number;
 }
@@ -112,7 +113,12 @@ export const computeCartSummary = (state: CartState): CartSummary => {
   const couponApplied = wantsWsgg30 && afterNoGift >= COUPON_WSGG30.minSubtotal;
   const couponSavings = couponApplied ? COUPON_WSGG30.discount : 0;
 
-  // Owner decision in plan section 13: free shipping on all orders (0 VND).
+  // Each product carries mien_phi_giao_hang (1 = free shipping, 0 = accessories
+  // and clearance). Orders with at least one eligible product ship free; orders
+  // containing only non-freeship items have shipping confirmed with the customer
+  // (no invented flat fee).
+  const hasFreeShipping =
+    lines.length > 0 && lines.some((line) => line.product.freeShipping);
   const shippingFee = 0;
   const total = Math.max(0, afterNoGift - couponSavings + shippingFee);
 
@@ -124,6 +130,7 @@ export const computeCartSummary = (state: CartState): CartSummary => {
     noGiftSavings,
     couponSavings,
     couponApplied,
+    hasFreeShipping,
     shippingFee,
     total,
   };

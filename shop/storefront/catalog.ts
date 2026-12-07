@@ -1,4 +1,5 @@
 import rawCatalog from "./catalogData.json";
+import rawHomepage from "./homepageData.json";
 
 export type CategoryId =
   | "all"
@@ -11,10 +12,12 @@ export type CategoryId =
   | "vitamin"
   | "running"
   | "fatburner"
-  | "accessories";
+  | "accessories"
+  | "combo";
 
+export type ProductGroup = "main" | "clearance" | "combo";
+export type ProductStatus = "in-stock" | "preorder" | "mixed";
 export type BranchId = "hn" | "vinh" | "dn" | "hcm";
-
 export type GiftOption = "shaker" | "discount30k" | "none";
 
 export type ArtworkKind =
@@ -36,6 +39,7 @@ export interface LabelFact {
 
 export interface Product {
   slug: string;
+  group: ProductGroup;
   name: string;
   shortName: string;
   brand: string;
@@ -43,12 +47,17 @@ export interface Product {
   artwork: ArtworkKind;
   images: readonly string[];
   accentColor: string;
+  status: ProductStatus;
+  preorderFlavors: readonly string[];
+  freeShipping: boolean;
+  soldCount: number;
+  ratingAvg?: number;
+  ratingCount?: number;
   proteinPerServing?: string;
   hasShakerGift: boolean;
   perkBadge?: string;
   flavors: readonly string[];
   sizes: readonly ProductSize[];
-  availableBranches: readonly BranchId[];
   summary: string;
   labelFacts: readonly LabelFact[];
 }
@@ -64,6 +73,28 @@ export const BRANCHES: readonly Branch[] = [
   { id: "vinh", city: "Vinh", label: "Chi nhánh TP. Vinh" },
   { id: "dn", city: "Đà Nẵng", label: "Chi nhánh Đà Nẵng" },
   { id: "hcm", city: "TP.HCM", label: "Chi nhánh TP.HCM" },
+];
+
+export interface CategoryTab {
+  id: CategoryId;
+  label: string;
+  artwork: ArtworkKind;
+}
+
+// Keep the existing 10 main categories untouched (plus "all" and "combo" for
+// navigating to combo bundles).
+export const CATEGORIES: readonly CategoryTab[] = [
+  { id: "all", label: "Tất cả", artwork: "whey-tub" },
+  { id: "whey", label: "Whey Protein", artwork: "whey-tub" },
+  { id: "mass", label: "Sữa tăng cân", artwork: "whey-tub" },
+  { id: "creatine", label: "Creatine", artwork: "creatine-tub" },
+  { id: "preworkout", label: "Tăng sức mạnh", artwork: "creatine-tub" },
+  { id: "bcaa", label: "BCAA & EAA", artwork: "creatine-tub" },
+  { id: "omega", label: "Dầu cá Omega-3", artwork: "vitamin-jar" },
+  { id: "vitamin", label: "Vitamin khoáng chất", artwork: "vitamin-jar" },
+  { id: "running", label: "Chạy bộ", artwork: "shaker" },
+  { id: "fatburner", label: "Giảm cân", artwork: "vitamin-jar" },
+  { id: "accessories", label: "Phụ kiện Gym", artwork: "pill-box" },
 ];
 
 export const COUPON_WSGG30 = {
@@ -82,11 +113,18 @@ export const SHAKER_GIFT = {
 
 interface RawCatalogItem {
   slug: string;
+  group: ProductGroup;
   name: string;
   shortName: string;
   brand: string;
   category: Exclude<CategoryId, "all">;
   images: string[];
+  status: ProductStatus;
+  preorderFlavors: string[];
+  freeShipping: boolean;
+  soldCount: number;
+  ratingAvg?: number;
+  ratingCount?: number;
   proteinPerServing?: string;
   hasShakerGift: boolean;
   perkBadge?: string;
@@ -104,78 +142,101 @@ const ARTWORK_BY_CATEGORY: Record<Exclude<CategoryId, "all">, ArtworkKind> = {
   bcaa: "creatine-tub",
   omega: "vitamin-jar",
   vitamin: "vitamin-jar",
-  running: "pill-box",
+  running: "shaker",
   fatburner: "vitamin-jar",
-  accessories: "shaker",
+  accessories: "pill-box",
+  combo: "whey-tub",
 };
 
-const ALL_BRANCH_IDS: readonly BranchId[] = ["hn", "vinh", "dn", "hcm"];
-
-// Full 109-product catalog exported from wheyshop.vn on 2026-12-07.
-// Owner decision: every item defaults to in-stock (no pre-order badge).
 export const PRODUCTS: readonly Product[] = (
   rawCatalog as RawCatalogItem[]
 ).map((item) => ({
   ...item,
-  artwork: ARTWORK_BY_CATEGORY[item.category] ?? "whey-tub",
+  artwork: ARTWORK_BY_CATEGORY[item.category],
   accentColor: "#fa4f26",
-  availableBranches: ALL_BRANCH_IDS,
 }));
 
-export interface CategoryTab {
-  id: CategoryId;
-  label: string;
-  shortLabel: string;
-  thumbImage?: string;
-}
-
-const CATEGORY_DEFS: readonly {
-  id: CategoryId;
-  label: string;
-  shortLabel: string;
-}[] = [
-  { id: "all", label: "Tất cả", shortLabel: "Tất cả" },
-  { id: "whey", label: "Whey Protein", shortLabel: "Whey" },
-  { id: "mass", label: "Sữa tăng cân", shortLabel: "Tăng cân" },
-  { id: "creatine", label: "Creatine", shortLabel: "Creatine" },
-  { id: "preworkout", label: "Tăng sức mạnh", shortLabel: "Pre-Workout" },
-  { id: "bcaa", label: "BCAA & EAA", shortLabel: "BCAA · EAA" },
-  { id: "omega", label: "Dầu cá Omega-3", shortLabel: "Omega-3" },
-  { id: "vitamin", label: "Vitamin khoáng chất", shortLabel: "Vitamin" },
-  { id: "running", label: "Dinh dưỡng chạy bộ", shortLabel: "Chạy bộ" },
-  { id: "fatburner", label: "Giảm cân", shortLabel: "Giảm cân" },
-  { id: "accessories", label: "Phụ kiện tập gym", shortLabel: "Phụ kiện" },
-];
-
-export const CATEGORIES: readonly CategoryTab[] = CATEGORY_DEFS.map((def) => {
-  const sample =
-    def.id === "all"
-      ? PRODUCTS[0]
-      : PRODUCTS.find((p) => p.category === def.id && p.images.length > 0);
-  return {
-    ...def,
-    thumbImage: sample?.images[0],
-  };
-});
-
-// Prefer an affordable daily companion item for the single cart upsell slot.
-export const CART_UPSELL_SLUG =
-  PRODUCTS.find((p) => p.slug === "now-omega-3-90-vien")?.slug ??
-  PRODUCTS.find((p) => p.category === "vitamin")?.slug ??
-  PRODUCTS[0].slug;
+const PRODUCT_BY_SLUG = new Map<string, Product>(
+  PRODUCTS.map((product) => [product.slug, product]),
+);
 
 export const findProduct = (slug: string): Product | undefined =>
-  PRODUCTS.find((product) => product.slug === slug);
+  PRODUCT_BY_SLUG.get(slug);
+
+export const productsByIds = (ids: readonly string[]): Product[] => {
+  const result: Product[] = [];
+  for (const id of ids) {
+    const product = PRODUCT_BY_SLUG.get(id);
+    if (product !== undefined) {
+      result.push(product);
+    }
+  }
+  return result;
+};
 
 export const findSize = (product: Product, sizeId?: string): ProductSize =>
   product.sizes.find((size) => size.id === sizeId) ??
   product.sizes[product.sizes.length - 1];
 
-// Strip Vietnamese diacritics so queries like "tang can" or "dau ca" match.
+export const isFlavorPreorder = (product: Product, flavor: string): boolean => {
+  if (product.status === "preorder") return true;
+  if (product.status === "mixed") {
+    return product.preorderFlavors.includes(flavor);
+  }
+  return false;
+};
+
+export type HomeSectionKey =
+  | "flash_sale"
+  | "ban_chay"
+  | "dat_truoc"
+  | "moi_ve"
+  | "sap_ve"
+  | "combo"
+  | "thanh_ly";
+
+export interface HomeBanner {
+  order: number;
+  alt: string;
+  image: string;
+  to: string | null;
+}
+
+export interface HomeSectionData {
+  title: string;
+  ids: readonly string[];
+}
+
+export interface HomepageConfig {
+  banners: readonly HomeBanner[];
+  sections: Record<HomeSectionKey, HomeSectionData>;
+}
+
+export const HOMEPAGE_DATA = rawHomepage as HomepageConfig;
+
+export const HOME_SECTION_ORDER: readonly HomeSectionKey[] = [
+  "flash_sale",
+  "ban_chay",
+  "dat_truoc",
+  "moi_ve",
+  "sap_ve",
+  "combo",
+  "thanh_ly",
+];
+
+export const DEALS_SECTION_ORDER: readonly HomeSectionKey[] = [
+  "flash_sale",
+  "dat_truoc",
+  "thanh_ly",
+  "combo",
+];
+
+export const CART_UPSELL_SLUG = "now-omega-3-90-vien";
+
 export const normalizeSearchText = (value: string): string =>
   value
-    .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/g, "d")
+    .replace(/[đĐ]/g, "d")
+    .toLowerCase()
     .trim();

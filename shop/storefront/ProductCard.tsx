@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Plus, Star } from "lucide-react";
 import { Link } from "react-router";
 
 import { findSize, type Product } from "./catalog";
@@ -9,13 +9,15 @@ import { useShop } from "./useShop";
 
 interface ProductCardProps {
   product: Product;
+  compact?: boolean;
 }
 
-export function ProductCard({ product }: ProductCardProps) {
+export function ProductCard({ product, compact = false }: ProductCardProps) {
   const { addItem } = useShop();
   const defaultSize = findSize(product);
   const offPct = discountPercent(defaultSize.price, defaultSize.compareAtPrice);
   const perServing = pricePerServing(defaultSize.price, defaultSize.servings);
+  const isPreorder = product.status === "preorder";
 
   const handleQuickAdd = () => {
     addItem({
@@ -28,25 +30,35 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <article className="relative flex flex-col overflow-hidden rounded-xl bg-card p-2.5 shadow-[0_1px_2px_rgba(29,26,27,0.05),0_4px_12px_rgba(29,26,27,0.04)]">
-      {offPct !== null && (
-        <span className="absolute top-2 left-2 z-10 rounded-md bg-red-600 px-1.5 py-0.5 text-[11px] leading-none font-bold text-white">
-          -{offPct}%
-        </span>
-      )}
+    <article
+      className={`relative flex flex-col rounded-xl border border-line bg-card p-2.5 shadow-2xs ${
+        compact ? "w-41 shrink-0" : ""
+      }`}
+    >
+      <div className="absolute top-2 left-2 z-10 flex flex-col items-start gap-1">
+        {offPct !== null && (
+          <span className="rounded-full bg-red-600 px-2 py-0.5 text-[10.5px] font-bold text-white">
+            -{offPct}%
+          </span>
+        )}
+        {isPreorder && (
+          <span className="rounded-full bg-amber-500 px-2 py-0.5 text-[10px] font-bold text-ink">
+            {shopMessages.card.preorderBadge}
+          </span>
+        )}
+      </div>
 
       <div className="relative">
         <Link
           to={`/san-pham/${product.slug}`}
-          className="block aspect-square overflow-hidden rounded-lg bg-white"
+          className="block aspect-square overflow-hidden rounded-lg bg-card"
         >
-          {product.images.length > 0 ? (
+          {product.images && product.images.length > 0 ? (
             <img
               src={product.images[0]}
               alt={product.name}
               loading="lazy"
-              decoding="async"
-              className="h-full w-full object-contain p-1.5"
+              className="h-full w-full object-contain p-1"
             />
           ) : (
             <ProductArtwork
@@ -60,25 +72,21 @@ export function ProductCard({ product }: ProductCardProps) {
           type="button"
           onClick={handleQuickAdd}
           aria-label={`${shopMessages.card.quickAdd}: ${product.shortName}`}
-          className="absolute right-1 bottom-1 grid h-7.5 w-7.5 place-items-center rounded-full bg-brand text-white shadow-sm transition-transform active:scale-90"
+          className="absolute right-1.5 bottom-1.5 grid h-8 w-8 place-items-center rounded-full bg-brand text-white shadow-sm active:scale-95"
         >
           <Plus className="h-4 w-4" strokeWidth={2.5} />
         </button>
       </div>
 
-      <span className="mt-2 text-[11px] font-medium text-muted">
-        {product.brand}
-      </span>
-
       <Link
         to={`/san-pham/${product.slug}`}
-        className="mt-0.5 line-clamp-2 min-h-[2.35rem] text-[13px] leading-snug font-semibold text-ink active:opacity-75"
+        className="mt-2 line-clamp-2 min-h-[2.3rem] text-[13px] leading-snug font-semibold text-ink"
       >
         {product.name}
       </Link>
 
       <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
-        <strong className="text-[15px] font-extrabold tracking-tight text-brand-ink">
+        <strong className="text-[14.5px] font-extrabold text-brand-ink">
           {formatVnd(defaultSize.price)}
         </strong>
         {defaultSize.compareAtPrice !== undefined && (
@@ -88,18 +96,35 @@ export function ProductCard({ product }: ProductCardProps) {
         )}
       </div>
 
-      <div className="mt-1 flex flex-wrap items-center gap-1.5">
-        {perServing !== null && (
-          <span className="text-[11px] text-muted">
-            {shopMessages.card.perServing(formatVnd(perServing))}
+      {(product.soldCount > 0 ||
+        (product.ratingCount ?? 0) > 0 ||
+        perServing !== null) && (
+        <div className="mt-0.5 flex flex-wrap items-center justify-between gap-x-1.5 text-[11px] text-muted">
+          <span className="inline-flex items-center gap-1">
+            {product.ratingAvg !== undefined &&
+              (product.ratingCount ?? 0) > 0 && (
+                <span className="inline-flex items-center gap-0.5 font-semibold text-amber-600">
+                  <Star className="h-3 w-3 fill-amber-500 text-amber-500" />
+                  {product.ratingAvg.toFixed(1)}
+                </span>
+              )}
+            {product.soldCount > 0 && (
+              <span>{shopMessages.card.sold(product.soldCount)}</span>
+            )}
           </span>
-        )}
-        {product.perkBadge !== undefined && (
-          <span className="rounded bg-brand-weak px-1.5 py-0.5 text-[10.5px] leading-none font-semibold text-brand-ink">
+          {perServing !== null && (
+            <span>{shopMessages.card.perServing(formatVnd(perServing))}</span>
+          )}
+        </div>
+      )}
+
+      {product.perkBadge !== undefined && !isPreorder && (
+        <div className="mt-1.5">
+          <span className="inline-block rounded-md bg-brand-weak px-1.5 py-0.5 text-[10.5px] font-semibold text-brand-ink">
             {product.perkBadge}
           </span>
-        )}
-      </div>
+        </div>
+      )}
     </article>
   );
 }

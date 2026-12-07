@@ -94,7 +94,22 @@ describe("cart calculations and storage resilience", () => {
     const summary = computeCartSummary(cart);
 
     expect(summary.couponApplied).toBe(false);
+    expect(summary.hasFreeShipping).toBe(true);
     expect(summary.total).toBe(350_000);
+  });
+
+  it("marks shipping as not free when cart only contains clearance or accessory items", () => {
+    const cart = addItemToCart(EMPTY_CART, {
+      slug: "thanh-ly-nordic-naturals-omega-3-690mg",
+      sizeId: "s1",
+      flavor: "Nguyên bản",
+      gift: "none",
+    });
+
+    const summary = computeCartSummary(cart);
+
+    expect(summary.hasFreeShipping).toBe(false);
+    expect(summary.total).toBe(400_000);
   });
 
   it("removes line when quantity drops to zero and falls back cleanly on broken storage", () => {

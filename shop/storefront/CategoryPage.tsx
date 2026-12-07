@@ -1,13 +1,17 @@
-import { ArrowLeft, Search, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Search, ShoppingBag, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 
 import {
   CATEGORIES,
+  HOMEPAGE_DATA,
+  HOME_SECTION_ORDER,
   PRODUCTS,
   findSize,
   normalizeSearchText,
+  productsByIds,
   type CategoryId,
+  type HomeSectionKey,
   type Product,
 } from "./catalog";
 import { pricePerServing } from "./format";
@@ -16,12 +20,13 @@ import { ProductCard } from "./ProductCard";
 import { ShopShell } from "./ShopShell";
 import { useShop } from "./useShop";
 
-type SortMode = "popular" | "price" | "serving";
-
-const PAGE_SIZE = 24;
+type SortMode = "best" | "price" | "serving";
 
 const isCategoryId = (raw: string | null): raw is CategoryId =>
   CATEGORIES.some((cat) => cat.id === raw);
+
+const isSectionKey = (raw: string | null): raw is HomeSectionKey =>
+  raw !== null && (HOME_SECTION_ORDER as readonly string[]).includes(raw);
 
 const sortProducts = (list: readonly Product[], mode: SortMode): Product[] => {
   const copy = [...list];
@@ -39,24 +44,27 @@ const sortProducts = (list: readonly Product[], mode: SortMode): Product[] => {
       return pa - pb;
     });
   }
-  return copy;
+  return copy.sort((a, b) => b.soldCount - a.soldCount);
 };
 
 export function CategoryPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { summary } = useShop();
 
+  const rawSection = searchParams.get("section");
+  const activeSection: HomeSectionKey | null = isSectionKey(rawSection)
+    ? rawSection
+    : null;
   const initialCat = searchParams.get("cat");
   const selectedCategory: CategoryId = isCategoryId(initialCat)
     ? initialCat
     : "all";
   const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
-  const [sort, setSort] = useState<SortMode>("popular");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [sort, setSort] = useState<SortMode>("best");
 
   const handleSelectCategory = (cat: CategoryId) => {
-    setVisibleCount(PAGE_SIZE);
     const next = new URLSearchParams(searchParams);
+    next.delete("section");
     if (cat === "all") {
       next.delete("cat");
     } else {
@@ -65,77 +73,93 @@ export function CategoryPage() {
     setSearchParams(next, { replace: true });
   };
 
+  const clearSection = () => {
+    const next = new URLSearchParams(searchParams);
+    next.delete("section");
+    setSearchParams(next, { replace: true });
+  };
+
   const filtered = useMemo(() => {
     const normalizedQuery = normalizeSearchText(query);
-    const matching = PRODUCTS.filter((product) => {
-      if (selectedCategory !== "all" && product.category !== selectedCategory) {
+    const baseList: readonly Product[] =
+      activeSection !== null
+        ? productsByIds(HOMEPAGE_DATA.sections[activeSection].ids)
+        : PRODUCTS.filter((product) => product.group === "main");
+
+    const matching = baseList.filter((product) => {
+      if (
+        activeSection === null &&
+        selectedCategory !== "all" &&
+        product.category !== selectedCategory
+      ) {
         return false;
       }
       if (normalizedQuery === "") return true;
-      const haystack = normalizeSearchText(
-        `${product.name} ${product.brand} ${product.summary}`,
+      return (
+        normalizeSearchText(product.name).includes(normalizedQuery) ||
+        normalizeSearchText(product.brand).includes(normalizedQuery) ||
+        normalizeSearchText(product.summary).includes(normalizedQuery)
       );
-      return haystack.includes(normalizedQuery);
     });
-    return sortProducts(matching, sort);
-  }, [selectedCategory, query, sort]);
 
-  const visibleProducts = filtered.slice(0, visibleCount);
-  const remainingCount = filtered.length - visibleProducts.length;
+    // Preserve section order when browsing a curated homepage section with default sort.
+    if (activeSection !== null && sort === "best") {
+      return matching;
+    }
+    return sortProducts(matching, sort);
+  }, [activeSection, selectedCategory, query, sort]);
 
   return (
     <ShopShell>
-      <header className="sticky top-0 z-20 bg-card shadow-[0_1px_0_var(--color-line)]">
+      <header className="sticky top-0 z-20 border-b border-line bg-card">
         <div className="flex items-center gap-1.5 px-2 py-2">
           <Link
             to="/"
             aria-label={shopMessages.backButtonLabel}
-            className="grid h-10 w-10 place-items-center rounded-full text-ink active:bg-paper"
+            className="grid h-9 w-9 place-items-center rounded-full text-ink"
           >
             <ArrowLeft className="h-5 w-5" />
           </Link>
 
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-muted" />
+            <Search className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-muted" />
             <input
               type="search"
               value={query}
-              onChange={(event) => {
-                setQuery(event.target.value);
-                setVisibleCount(PAGE_SIZE);
-              }}
+              onChange={(event) => setQuery(event.target.value)}
               placeholder={shopMessages.searchPlaceholder}
               aria-label={shopMessages.searchPlaceholder}
-              className="h-10 w-full rounded-full bg-paper pr-3.5 pl-9.5 text-base text-ink placeholder:text-[14px] placeholder:text-muted focus:ring-2 focus:ring-brand/30 focus:outline-none"
+              className="h-9 w-full rounded-full bg-paper pr-3 pl-9 text-[13.5px] text-ink placeholder:text-muted focus:outline-2 focus:outline-brand"
             />
           </div>
 
           <Link
             to="/gio-hang"
             aria-label={shopMessages.cartButtonLabel}
-            className="relative grid h-10 w-10 shrink-0 place-items-center rounded-full text-ink active:bg-paper"
+            className="relative grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink"
           >
             <ShoppingBag className="h-5 w-5" />
             {summary.totalItems > 0 && (
-              <span className="absolute top-1 right-0.5 min-w-4.5 rounded-full bg-brand px-1 text-center text-[10.5px] leading-4.5 font-bold text-white ring-2 ring-card">
+              <span className="absolute top-0.5 right-0 min-w-4.5 rounded-full bg-brand px-1 text-center text-[10.5px] leading-4.5 font-bold text-white">
                 {summary.totalItems}
               </span>
             )}
           </Link>
         </div>
 
-        <div className="no-scrollbar flex gap-1.5 overflow-x-auto px-3 pb-2.5">
+        <div className="flex gap-1.5 overflow-x-auto px-3 pb-2.5">
           {CATEGORIES.map((cat) => {
-            const isActive = cat.id === selectedCategory;
+            const isActive =
+              activeSection === null && cat.id === selectedCategory;
             return (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => handleSelectCategory(cat.id)}
-                className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${
                   isActive
                     ? "bg-ink text-white"
-                    : "bg-paper text-ink active:opacity-75"
+                    : "border border-line bg-paper text-ink"
                 }`}
               >
                 {cat.label}
@@ -145,37 +169,48 @@ export function CategoryPage() {
         </div>
       </header>
 
-      <div className="flex items-center justify-between gap-2 px-3.5 pt-3 text-xs">
-        <div className="flex items-center gap-1.5">
-          {(
-            [
-              ["popular", shopMessages.category.sortBestSelling],
-              ["price", shopMessages.category.sortPriceAsc],
-              ["serving", shopMessages.category.sortPerServing],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setSort(id)}
-              className={`rounded-lg px-2.5 py-1 font-semibold ${
-                sort === id
-                  ? "bg-brand-weak text-brand-ink"
-                  : "bg-card text-muted shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+      {activeSection !== null && (
+        <div className="mx-3.5 mt-3 flex items-center justify-between rounded-xl bg-brand-weak px-3.5 py-2 text-xs">
+          <strong className="text-brand-ink">
+            {HOMEPAGE_DATA.sections[activeSection].title} ({filtered.length})
+          </strong>
+          <button
+            type="button"
+            onClick={clearSection}
+            className="inline-flex items-center gap-1 font-semibold text-ink"
+          >
+            <X className="h-3.5 w-3.5" />
+            {shopMessages.category.clearSearch}
+          </button>
         </div>
-        <span className="shrink-0 text-[11.5px] text-muted">
-          {filtered.length} SP
-        </span>
+      )}
+
+      <div className="flex items-center gap-1.5 px-3.5 pt-3 text-xs">
+        {(
+          [
+            ["best", shopMessages.category.sortBestSelling],
+            ["price", shopMessages.category.sortPriceAsc],
+            ["serving", shopMessages.category.sortPerServing],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setSort(id)}
+            className={`rounded-lg px-2.5 py-1 font-semibold ${
+              sort === id
+                ? "bg-brand-weak text-brand-ink"
+                : "bg-card text-muted"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       <section className="px-3.5 pt-3">
         {filtered.length === 0 ? (
-          <div className="rounded-2xl bg-card p-6 text-center text-sm text-muted shadow-[0_1px_3px_rgba(0,0,0,0.05)]">
+          <div className="rounded-2xl border border-line bg-card p-6 text-center text-sm text-muted">
             <p>{shopMessages.category.empty}</p>
             <button
               type="button"
@@ -183,29 +218,17 @@ export function CategoryPage() {
                 setQuery("");
                 handleSelectCategory("all");
               }}
-              className="mt-3 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white"
+              className="mt-3 rounded-lg bg-brand px-3.5 py-1.5 text-xs font-bold text-white"
             >
               {shopMessages.category.clearSearch}
             </button>
           </div>
         ) : (
-          <>
-            <div className="grid grid-cols-2 gap-2.5">
-              {visibleProducts.map((product) => (
-                <ProductCard key={product.slug} product={product} />
-              ))}
-            </div>
-            {remainingCount > 0 && (
-              <button
-                type="button"
-                onClick={() => setVisibleCount((n) => n + PAGE_SIZE)}
-                className="mt-4 w-full rounded-xl bg-card py-3 text-center text-xs font-bold text-ink shadow-[0_1px_2px_rgba(29,26,27,0.06)] active:opacity-80"
-              >
-                Xem thêm {Math.min(PAGE_SIZE, remainingCount)} sản phẩm (còn{" "}
-                {remainingCount})
-              </button>
-            )}
-          </>
+          <div className="grid grid-cols-2 gap-2.5">
+            {filtered.map((product) => (
+              <ProductCard key={product.slug} product={product} />
+            ))}
+          </div>
         )}
       </section>
     </ShopShell>

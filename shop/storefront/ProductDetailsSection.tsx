@@ -1,9 +1,11 @@
-import { Check, ChevronDown, FileCheck2 } from "lucide-react";
+import { Check, ChevronDown, FileCheck2, Star } from "lucide-react";
 import { useEffect, useState } from "react";
+import { Link } from "react-router";
 import * as z from "zod/mini";
 
-import type { Product } from "./catalog";
+import { productsByIds, type Product } from "./catalog";
 import { shopMessages } from "./messages";
+import { ProductCard } from "./ProductCard";
 
 const ALLOWED_IMAGE_PREFIX = "https://bizweb.dktcdn.net/";
 
@@ -22,12 +24,33 @@ const faqItemSchema = z.object({
   a: z.string(),
 });
 
+const textSegmentSchema = z.object({
+  text: z.string(),
+  to: z.optional(z.string()),
+});
+
 const contentBlockSchema = z.union([
   z.object({ type: z.literal("heading"), text: z.string() }),
-  z.object({ type: z.literal("paragraph"), text: z.string() }),
-  z.object({ type: z.literal("list"), items: z.array(z.string()) }),
+  z.object({
+    type: z.literal("paragraph"),
+    segments: z.array(textSegmentSchema),
+  }),
+  z.object({
+    type: z.literal("list"),
+    items: z.array(z.array(textSegmentSchema)),
+  }),
   z.object({ type: z.literal("image"), src: z.string(), alt: z.string() }),
 ]);
+
+const reviewItemSchema = z.object({
+  date: z.string(),
+  author: z.string(),
+  stars: z.number(),
+  text: z.string(),
+  reply: z.string(),
+  badge: z.string(),
+  images: z.array(z.string()),
+});
 
 const productDetailSchema = z.object({
   slug: z.string(),
@@ -38,18 +61,50 @@ const productDetailSchema = z.object({
   specs: z.array(factItemSchema),
   blocks: z.array(contentBlockSchema),
   faqs: z.array(faqItemSchema),
+  reviews: z.object({
+    avg: z.number(),
+    count: z.number(),
+    items: z.array(reviewItemSchema),
+  }),
+  relatedSlugs: z.array(z.string()),
 });
 
 type ProductDetail = z.infer<typeof productDetailSchema>;
+type TextSegment = z.infer<typeof textSegmentSchema>;
 
 const isSafeImageUrl = (src: string): boolean =>
   src.startsWith(ALLOWED_IMAGE_PREFIX);
 
-const COLLAPSED_BLOCK_LIMIT = 4;
+const isSafeInternalPath = (to?: string): to is string =>
+  to !== undefined && to.startsWith("/san-pham/");
+
+const COLLAPSED_BLOCK_LIMIT = 5;
+const INITIAL_REVIEWS_LIMIT = 5;
+
+function RichSegments({ segments }: { segments: readonly TextSegment[] }) {
+  return (
+    <>
+      {segments.map((seg, idx) =>
+        isSafeInternalPath(seg.to) ? (
+          <Link
+            key={idx}
+            to={seg.to}
+            className="font-semibold text-brand-ink underline underline-offset-2"
+          >
+            {seg.text}
+          </Link>
+        ) : (
+          <span key={idx}>{seg.text}</span>
+        ),
+      )}
+    </>
+  );
+}
 
 export function ProductDetailsSection({ product }: { product: Product }) {
   const [detail, setDetail] = useState<ProductDetail | null>(null);
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isContentExpanded, setIsContentExpanded] = useState(false);
+  const [showAllReviews, setShowAllReviews] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -65,43 +120,122 @@ export function ProductDetailsSection({ product }: { product: Product }) {
         }
       })
       .catch(() => {
-        // Fallback to inline catalog summary & facts if offline or aborted.
+        // Fallback to inline catalog summary & facts when offline.
       });
     return () => controller.abort();
   }, [product.slug]);
 
+  const infographics = (detail?.infographics ?? []).filter((img) =>
+    isSafeImageUrl(img.src),
+  );
+  const blocks = detail?.blocks ?? [];
+  const visibleBlocks = isContentExpanded
+    ? blocks
+    : blocks.slice(0, COLLAPSED_BLOCK_LIMIT);
   const facts =
     detail !== null && detail.facts.length > 0
       ? detail.facts
       : product.labelFacts;
   const specs = detail?.specs ?? [];
-  const services = detail?.services ?? [];
   const labTests = (detail?.labTests ?? []).filter((img) =>
     isSafeImageUrl(img.src),
   );
-  const blocks = detail?.blocks ?? [];
-  const visibleBlocks = isExpanded
-    ? blocks
-    : blocks.slice(0, COLLAPSED_BLOCK_LIMIT);
+  const services = detail?.services ?? [];
   const faqs = detail?.faqs ?? [];
+  const reviewList = detail?.reviews.items ?? [];
+  const visibleReviews = showAllReviews
+    ? reviewList
+    : reviewList.slice(0, INITIAL_REVIEWS_LIMIT);
+  const relatedProducts = productsByIds(detail?.relatedSlugs ?? []).slice(0, 6);
 
   return (
     <>
-      {services.length > 0 && (
-        <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5 text-xs">
+      {infographics.length > 0 && (
+        <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5">
           <h2 className="text-sm font-extrabold text-ink">
-            {shopMessages.product.servicesHeading}
+            {shopMessages.product.infoImagesHeading}
           </h2>
-          <ul className="mt-2 space-y-1.5">
-            {services.map((service) => (
-              <li key={service} className="flex items-start gap-2 text-ink">
-                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-good" />
-                <span>{service}</span>
-              </li>
+          <div className="mt-2.5 space-y-2.5">
+            {infographics.map((img) => (
+              <img
+                key={img.src}
+                src={img.src}
+                alt={img.alt || product.name}
+                loading="lazy"
+                className="w-full rounded-xl border border-line object-contain"
+              />
             ))}
-          </ul>
+          </div>
         </section>
       )}
+
+      <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5 text-xs leading-relaxed">
+        <h2 className="text-sm font-extrabold text-ink">
+          {shopMessages.product.descriptionHeading}
+        </h2>
+
+        {blocks.length === 0 ? (
+          <p className="mt-1.5 text-ink">{product.summary}</p>
+        ) : (
+          <div className="mt-2 space-y-2.5">
+            {visibleBlocks.map((block, index) => {
+              if (block.type === "heading") {
+                return (
+                  <h3
+                    key={`h-${index}`}
+                    className="pt-1 text-[13.5px] font-extrabold text-ink"
+                  >
+                    {block.text}
+                  </h3>
+                );
+              }
+              if (block.type === "paragraph") {
+                return (
+                  <p key={`p-${index}`} className="text-ink">
+                    <RichSegments segments={block.segments} />
+                  </p>
+                );
+              }
+              if (block.type === "list") {
+                return (
+                  <ul
+                    key={`l-${index}`}
+                    className="list-disc space-y-1 pl-4 text-ink"
+                  >
+                    {block.items.map((segs, itemIdx) => (
+                      <li key={`li-${index}-${itemIdx}`}>
+                        <RichSegments segments={segs} />
+                      </li>
+                    ))}
+                  </ul>
+                );
+              }
+              if (!isSafeImageUrl(block.src)) return null;
+              return (
+                <img
+                  key={`img-${index}`}
+                  src={block.src}
+                  alt={block.alt || product.name}
+                  loading="lazy"
+                  className="w-full rounded-xl border border-line object-contain"
+                />
+              );
+            })}
+
+            {blocks.length > COLLAPSED_BLOCK_LIMIT && (
+              <button
+                type="button"
+                onClick={() => setIsContentExpanded((prev) => !prev)}
+                className="mt-1 w-full rounded-xl border border-line bg-paper py-2 text-xs font-bold text-brand-ink"
+              >
+                {isContentExpanded
+                  ? shopMessages.product.collapseDetails
+                  : shopMessages.product.expandDetails}
+              </button>
+            )}
+          </div>
+        )}
+      </section>
 
       {facts.length > 0 && (
         <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5">
@@ -161,71 +295,21 @@ export function ProductDetailsSection({ product }: { product: Product }) {
         </section>
       )}
 
-      <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5 text-xs leading-relaxed">
-        <h2 className="text-sm font-extrabold text-ink">
-          {shopMessages.product.descriptionHeading}
-        </h2>
-
-        {blocks.length === 0 ? (
-          <p className="mt-1.5 text-ink">{product.summary}</p>
-        ) : (
-          <div className="mt-2 space-y-2.5">
-            {visibleBlocks.map((block, index) => {
-              if (block.type === "heading") {
-                return (
-                  <h3
-                    key={`h-${index}`}
-                    className="pt-1 text-[13.5px] font-extrabold text-ink"
-                  >
-                    {block.text}
-                  </h3>
-                );
-              }
-              if (block.type === "paragraph") {
-                return (
-                  <p key={`p-${index}`} className="text-ink">
-                    {block.text}
-                  </p>
-                );
-              }
-              if (block.type === "list") {
-                return (
-                  <ul
-                    key={`l-${index}`}
-                    className="list-disc space-y-1 pl-4 text-ink"
-                  >
-                    {block.items.map((item, itemIdx) => (
-                      <li key={`li-${index}-${itemIdx}`}>{item}</li>
-                    ))}
-                  </ul>
-                );
-              }
-              if (!isSafeImageUrl(block.src)) return null;
-              return (
-                <img
-                  key={`img-${index}`}
-                  src={block.src}
-                  alt={block.alt || product.name}
-                  loading="lazy"
-                  className="w-full rounded-xl border border-line object-contain"
-                />
-              );
-            })}
-
-            {blocks.length > COLLAPSED_BLOCK_LIMIT && (
-              <button
-                type="button"
-                onClick={() => setIsExpanded((prev) => !prev)}
-                className="mt-1 w-full rounded-xl border border-line bg-paper py-2 text-xs font-bold text-brand-ink"
-              >
-                {isExpanded
-                  ? shopMessages.product.collapseDetails
-                  : shopMessages.product.expandDetails}
-              </button>
-            )}
-          </div>
-        )}
-      </section>
+      {services.length > 0 && (
+        <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5 text-xs">
+          <h2 className="text-sm font-extrabold text-ink">
+            {shopMessages.product.servicesHeading}
+          </h2>
+          <ul className="mt-2 space-y-1.5">
+            {services.map((service) => (
+              <li key={service} className="flex items-start gap-2 text-ink">
+                <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-good" />
+                <span>{service}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {faqs.length > 0 && (
         <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5 text-xs">
@@ -241,6 +325,105 @@ export function ProductDetailsSection({ product }: { product: Product }) {
                 </summary>
                 <p className="mt-1.5 leading-relaxed text-muted">{item.a}</p>
               </details>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {reviewList.length > 0 && (
+        <section className="mx-3.5 mt-3 rounded-2xl border border-line bg-card p-3.5 text-xs">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-extrabold text-ink">
+              {shopMessages.product.reviewsHeading(
+                detail?.reviews.count ?? reviewList.length,
+              )}
+            </h2>
+            {detail !== null && detail.reviews.avg > 0 && (
+              <span className="inline-flex items-center gap-1 font-bold text-amber-600">
+                <Star className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                {detail.reviews.avg.toFixed(1)}
+              </span>
+            )}
+          </div>
+
+          <div className="mt-2.5 divide-y divide-line">
+            {visibleReviews.map((review, idx) => (
+              <article
+                key={`${review.author}-${review.date}-${idx}`}
+                className="py-2.5 first:pt-0"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <strong className="text-[13px] text-ink">
+                    {review.author}
+                  </strong>
+                  <span className="text-[11px] text-muted">{review.date}</span>
+                </div>
+                <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                  <span
+                    className="inline-flex text-amber-500"
+                    aria-label={`${review.stars}/5`}
+                  >
+                    {Array.from({ length: review.stars }).map((_, sIdx) => (
+                      <Star
+                        key={sIdx}
+                        className="h-3 w-3 fill-amber-500 text-amber-500"
+                      />
+                    ))}
+                  </span>
+                  {review.badge !== "" && (
+                    <span className="rounded-full bg-good-weak px-2 py-0.5 text-[10.5px] font-semibold text-good">
+                      {review.badge}
+                    </span>
+                  )}
+                </div>
+                <p className="mt-1.5 leading-relaxed text-ink">{review.text}</p>
+                {review.images.length > 0 && (
+                  <div className="mt-2 flex gap-2 overflow-x-auto">
+                    {review.images.filter(isSafeImageUrl).map((imgSrc) => (
+                      <img
+                        key={imgSrc}
+                        src={imgSrc}
+                        alt=""
+                        loading="lazy"
+                        className="h-16 w-16 shrink-0 rounded-lg border border-line object-cover"
+                      />
+                    ))}
+                  </div>
+                )}
+                {review.reply !== "" && (
+                  <div className="mt-2 rounded-xl bg-paper px-3 py-2 text-[11.5px]">
+                    <strong className="block text-brand-ink">
+                      {shopMessages.product.shopReplyLabel}
+                    </strong>
+                    <p className="mt-0.5 text-muted">{review.reply}</p>
+                  </div>
+                )}
+              </article>
+            ))}
+          </div>
+
+          {reviewList.length > INITIAL_REVIEWS_LIMIT && (
+            <button
+              type="button"
+              onClick={() => setShowAllReviews((prev) => !prev)}
+              className="mt-2 w-full rounded-xl border border-line bg-paper py-2 text-xs font-bold text-brand-ink"
+            >
+              {showAllReviews
+                ? shopMessages.product.collapseReviews
+                : shopMessages.product.showAllReviews(reviewList.length)}
+            </button>
+          )}
+        </section>
+      )}
+
+      {relatedProducts.length > 0 && (
+        <section className="mt-4 px-3.5">
+          <h2 className="mb-2.5 text-sm font-extrabold text-ink">
+            {shopMessages.product.relatedHeading}
+          </h2>
+          <div className="flex gap-2.5 overflow-x-auto pb-2">
+            {relatedProducts.map((item) => (
+              <ProductCard key={item.slug} product={item} compact />
             ))}
           </div>
         </section>
