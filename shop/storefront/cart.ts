@@ -2,19 +2,20 @@ import * as z from "zod/mini";
 
 import type { KeyValueStore } from "../device-check/stores";
 import {
-  COUPON_WSGG30,
-  NO_GIFT_DISCOUNT,
   findProduct,
   findSize,
+  findWebVoucher,
   isClearanceProduct,
+  isProductInVoucherScope,
+  resolveProductGift,
   type BranchId,
   type GiftOption,
   type Product,
+  type ProductGift,
   type ProductSize,
 } from "./catalog";
-import { computeVipPrice } from "./loyalty";
+import { computeVipPrice, VIP_MONTHLY_VOUCHER } from "./loyalty";
 
-const GIFT_OPTIONS = ["shaker", "discount30k", "none"] as const;
 const BRANCH_IDS = ["hn", "vinh", "dn", "hcm"] as const;
 const DELIVERY_MODES = ["shipping", "pickup"] as const;
 const PAYMENT_METHODS = ["qr", "cod"] as const;
@@ -27,7 +28,7 @@ const cartItemSchema = z.object({
   slug: z.string(),
   sizeId: z.string(),
   flavor: z.string(),
-  gift: z.enum(GIFT_OPTIONS),
+  gift: z.string(),
   quantity: z.number(),
 });
 
@@ -58,6 +59,7 @@ export interface ResolvedCartLine {
   item: CartItem;
   product: Product;
   size: ProductSize;
+  resolvedGift: ProductGift | null;
   unitPrice: number;
   regularLineTotal: number;
   vipSavings: number;
@@ -75,16 +77,36 @@ export interface CartSummary {
   noGiftSavings: number;
   couponSavings: number;
   couponApplied: boolean;
+  appliedCouponCode: string | null;
+  couponMessage: string | null;
   hasFreeShipping: boolean;
   shippingFee: number;
   total: number;
 }
 
+export interface CartSummaryOptions {
+  isVip?: boolean;
+  vipVoucherUsedThisMonth?: boolean;
+  usedOneTimeVouchers?: readonly string[];
+  now?: Date;
+}
+
+const isVoucherExpired = (expiresAt: string | null, now: Date): boolean => {
+  if (!expiresAt) return false;
+  const iso = expiresAt.replace(" ", "T") + "+07:00";
+  const ts = Date.parse(iso);
+  if (Number.isNaN(ts)) return false;
+  return now.getTime() > ts;
+};
+
 export const computeCartSummary = (
   state: CartState,
-  options?: { isVip?: boolean },
+  options?: CartSummaryOptions,
 ): CartSummary => {
   const isVip = options?.isVip === true;
+  const vipVoucherUsedThisMonth = options?.vipVoucherUsedThisMonth === true;
+  const usedOneTimeVouchers = options?.usedOneTimeVouchers ?? [];
+  const now = options?.now ?? new Date();
   const lines: ResolvedCartLine[] = [];
 
   for (const item of state.items) {
@@ -92,21 +114,25 @@ export const computeCartSummary = (
     const product = findProduct(item.slug);
     if (product === undefined) continue;
     const size = findSize(product, item.sizeId);
-    const effectiveGift: GiftOption = product.hasShakerGift
-      ? item.gift
-      : "none";
+    const resolvedGift = resolveProductGift(product, item.gift);
+    const effectiveGift: GiftOption = resolvedGift?.id ?? "none";
     const isClearance = isClearanceProduct(product);
     const unitPrice =
-      isVip && !isClearance ? computeVipPrice(size.price, false) : size.price;
+      isVip && !isClearance
+        ? computeVipPrice(size.price, false, size.vipPrice)
+        : size.price;
     const regularLineTotal = size.price * item.quantity;
     const lineTotal = unitPrice * item.quantity;
     const vipSavings = Math.max(0, regularLineTotal - lineTotal);
     const noGiftDiscount =
-      effectiveGift === "discount30k" ? NO_GIFT_DISCOUNT * item.quantity : 0;
+      resolvedGift?.type === "giam_tien"
+        ? resolvedGift.value * item.quantity
+        : 0;
     lines.push({
       item: { ...item, gift: effectiveGift },
       product,
       size,
+      resolvedGift,
       unitPrice,
       regularLineTotal,
       vipSavings,
@@ -118,7 +144,7 @@ export const computeCartSummary = (
   const totalItems = lines.reduce((sum, line) => sum + line.item.quantity, 0);
   const shakerGiftCount = lines.reduce(
     (sum, line) =>
-      line.item.gift === "shaker" ? sum + line.item.quantity : sum,
+      line.resolvedGift?.type === "tang_qua" ? sum + line.item.quantity : sum,
     0,
   );
   const regularSubtotal = lines.reduce(
@@ -133,10 +159,76 @@ export const computeCartSummary = (
   );
 
   const afterNoGift = Math.max(0, subtotal - noGiftSavings);
-  const wantsWsgg30 =
-    state.appliedCoupon?.trim().toUpperCase() === COUPON_WSGG30.code;
-  const couponApplied = wantsWsgg30 && afterNoGift >= COUPON_WSGG30.minSubtotal;
-  const couponSavings = couponApplied ? COUPON_WSGG30.discount : 0;
+  const rawCode = state.appliedCoupon?.trim().toUpperCase() ?? null;
+
+  let couponApplied = false;
+  let couponSavings = 0;
+  let appliedCouponCode: string | null = null;
+  let couponMessage: string | null = null;
+
+  if (rawCode === VIP_MONTHLY_VOUCHER.code) {
+    const eligibleVipSubtotal = lines.reduce(
+      (sum, line) =>
+        isClearanceProduct(line.product)
+          ? sum
+          : sum + Math.max(0, line.lineTotal - line.noGiftDiscount),
+      0,
+    );
+    if (!isVip) {
+      couponMessage = "Voucher VIP 100.000đ chỉ dành cho khách hàng VIP.";
+    } else if (vipVoucherUsedThisMonth) {
+      couponMessage = "Đã dùng tháng này";
+    } else if (eligibleVipSubtotal < VIP_MONTHLY_VOUCHER.minSubtotal) {
+      couponMessage = "Voucher VIP áp dụng cho đơn từ 1.000.000đ.";
+    } else {
+      couponApplied = true;
+      appliedCouponCode = VIP_MONTHLY_VOUCHER.code;
+      couponSavings = Math.min(
+        eligibleVipSubtotal,
+        VIP_MONTHLY_VOUCHER.discount,
+      );
+    }
+  } else if (rawCode) {
+    const webVoucher = findWebVoucher(rawCode);
+    if (webVoucher !== undefined) {
+      const eligibleSubtotal = lines.reduce(
+        (sum, line) =>
+          isProductInVoucherScope(line.product.slug, webVoucher)
+            ? sum + Math.max(0, line.lineTotal - line.noGiftDiscount)
+            : sum,
+        0,
+      );
+      if (isVoucherExpired(webVoucher.expiresAt, now)) {
+        couponMessage = `Mã ${webVoucher.code} đã hết hạn.`;
+      } else if (
+        webVoucher.onePerCustomer &&
+        usedOneTimeVouchers.includes(webVoucher.code)
+      ) {
+        couponMessage = `Mã ${webVoucher.code} chỉ dùng 1 lần mỗi khách.`;
+      } else if (eligibleSubtotal <= 0) {
+        couponMessage = `Giỏ hàng chưa có sản phẩm áp dụng mã ${webVoucher.code}.`;
+      } else if (eligibleSubtotal < webVoucher.minSubtotal) {
+        couponMessage = `Cần đơn sản phẩm áp dụng từ ${webVoucher.minSubtotal.toLocaleString("vi-VN")}đ để dùng ${webVoucher.code}.`;
+      } else {
+        couponApplied = true;
+        appliedCouponCode = webVoucher.code;
+        if (webVoucher.type === "percent") {
+          const pctDiscount = Math.floor(
+            (eligibleSubtotal * webVoucher.value) / 100,
+          );
+          couponSavings = Math.min(
+            eligibleSubtotal,
+            webVoucher.maxDiscount > 0
+              ? webVoucher.maxDiscount
+              : eligibleSubtotal,
+            pctDiscount,
+          );
+        } else {
+          couponSavings = Math.min(eligibleSubtotal, webVoucher.value);
+        }
+      }
+    }
+  }
 
   // Each product carries mien_phi_giao_hang (1 = free shipping, 0 = accessories
   // and clearance). Orders with at least one eligible product ship free; orders
@@ -157,6 +249,8 @@ export const computeCartSummary = (
     noGiftSavings,
     couponSavings,
     couponApplied,
+    appliedCouponCode,
+    couponMessage,
     hasFreeShipping,
     shippingFee,
     total,

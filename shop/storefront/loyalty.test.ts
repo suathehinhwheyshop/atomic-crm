@@ -56,18 +56,23 @@ describe("loyalty check-in rules", () => {
 });
 
 describe("points redemption, earning, and VIP pricing", () => {
-  it("enforces 1,000,000 VND minimum order, 10% cap, and 100,000 VND ceiling", () => {
+  it("enforces 1,000,000 VND minimum order and 10% cap on post-voucher total", () => {
     expect(computeMaxRedeemablePoints(999_000, 50_000)).toBe(0);
     expect(computeMaxRedeemablePoints(1_000_000, 80_000)).toBe(80_000);
-    expect(computeMaxRedeemablePoints(2_000_000, 150_000)).toBe(100_000);
+    // 2,000,000 - WSGG30 (30,000) = 1,970,000 -> 10% = 197,000 -> pay 1,773,000
+    expect(computeMaxRedeemablePoints(1_970_000, 250_000)).toBe(197_000);
+    expect(1_970_000 - computeMaxRedeemablePoints(1_970_000, 250_000)).toBe(
+      1_773_000,
+    );
     expect(computeMaxRedeemablePoints(2_000_000, 42_000)).toBe(42_000);
     expect(computeEarnedPoints(2_150_000)).toBe(21_500);
   });
 
-  it("applies VIP discount only on regular items and never exceeds regular price", () => {
-    expect(computeVipPrice(2_000_000, false)).toBe(1_900_000);
-    expect(computeVipPrice(99_000, false)).toBe(94_000);
-    expect(computeVipPrice(680_000, true)).toBe(680_000);
+  it("uses explicit VIP price only on non-clearance items when lower than retail", () => {
+    expect(computeVipPrice(1_500_000, false, 1_430_000)).toBe(1_430_000);
+    expect(computeVipPrice(1_500_000, false, 1_500_000)).toBe(1_500_000);
+    expect(computeVipPrice(1_500_000, false, undefined)).toBe(1_500_000);
+    expect(computeVipPrice(680_000, true, 600_000)).toBe(680_000);
   });
 
   it("falls back cleanly when browser storage is unreadable or broken", () => {

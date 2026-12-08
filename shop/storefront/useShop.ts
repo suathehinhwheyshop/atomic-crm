@@ -45,8 +45,9 @@ export interface ShopContextValue {
   }) => void;
   updateQuantity: (key: string, quantity: number) => void;
   saveWsgg30: () => void;
-  applyCouponCode: (code: string) => boolean;
+  applyCouponCode: (code: string) => { ok: boolean; replaced: boolean };
   removeCoupon: () => void;
+  couponSwitchNotice: string | null;
   placeOrder: (
     draft: CheckoutDraft,
     options?: { pointsDiscount?: number },

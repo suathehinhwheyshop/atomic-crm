@@ -2,7 +2,7 @@ import { Check, Copy, MessageCircle } from "lucide-react";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
 
-import { ZALO_OA_ID, zaloOaChatUrl } from "../config";
+import { ENABLE_BANK_TRANSFER_QR, ZALO_OA_ID, zaloOaChatUrl } from "../config";
 import { copyText } from "../device-check/clipboard";
 import { BRANCHES } from "./catalog";
 import { formatVnd } from "./format";
@@ -87,7 +87,7 @@ export function OrdersPage() {
             </div>
           </section>
 
-          {activeOrder.paymentMethod === "qr" ? (
+          {ENABLE_BANK_TRANSFER_QR && activeOrder.paymentMethod === "qr" ? (
             <section className="rounded-2xl border border-line bg-card p-3.5">
               <span className="inline-block rounded-full bg-brand-weak px-2.5 py-0.5 text-[11px] font-bold text-brand-ink">
                 {shopMessages.orders.qrDemoBadge}

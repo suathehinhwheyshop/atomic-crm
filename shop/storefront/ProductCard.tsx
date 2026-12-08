@@ -22,7 +22,11 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
   const [quickAddOpen, setQuickAddOpen] = useState(false);
   const defaultSize = findSize(product);
   const isClearance = isClearanceProduct(product);
-  const vipUnitPrice = computeVipPrice(defaultSize.price, isClearance);
+  const vipUnitPrice = computeVipPrice(
+    defaultSize.price,
+    isClearance,
+    defaultSize.vipPrice,
+  );
   const showVipPrice =
     loyalty.isVip && !isClearance && vipUnitPrice < defaultSize.price;
   const displayPrice = showVipPrice ? vipUnitPrice : defaultSize.price;
@@ -46,7 +50,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
   const needsOptionSheet =
     product.sizes.length > 1 ||
     product.flavors.length > 0 ||
-    product.hasShakerGift;
+    product.gifts.length > 1;
 
   const handleQuickAdd = () => {
     if (needsOptionSheet) {
@@ -57,7 +61,7 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
       slug: product.slug,
       sizeId: defaultSize.id,
       flavor: "",
-      gift: "none",
+      gift: product.gifts[0]?.id ?? "none",
       productLabel: product.shortName,
     });
   };

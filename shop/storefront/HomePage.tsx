@@ -556,7 +556,11 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
                   {instantMatches.map((product) => {
                     const size = findSize(product);
                     const isClearance = isClearanceProduct(product);
-                    const vipPrice = computeVipPrice(size.price, isClearance);
+                    const vipPrice = computeVipPrice(
+                      size.price,
+                      isClearance,
+                      size.vipPrice,
+                    );
                     const showVip =
                       loyalty.isVip && !isClearance && vipPrice < size.price;
                     const price = showVip ? vipPrice : size.price;

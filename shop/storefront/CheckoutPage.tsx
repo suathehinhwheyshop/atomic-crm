@@ -3,12 +3,7 @@ import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
 
 import { ENABLE_BANK_TRANSFER_QR } from "../config";
-import {
-  BRANCHES,
-  COUPON_WSGG30,
-  isClearanceProduct,
-  type BranchId,
-} from "./catalog";
+import { BRANCHES, isClearanceProduct, type BranchId } from "./catalog";
 import {
   validateCheckout,
   type CheckoutDraft,
@@ -132,13 +127,17 @@ export function CheckoutPage() {
       });
       if (
         loyalty.isZaloLinked &&
-        (pointsDiscount > 0 || estEarn > 0 || finalTotal > 0)
+        (pointsDiscount > 0 ||
+          estEarn > 0 ||
+          finalTotal > 0 ||
+          summary.appliedCouponCode !== null)
       ) {
         recordOrderPoints({
           orderCode: created.code,
           redeemedPoints: pointsDiscount,
           earnedPoints: estEarn,
           orderTotal: finalTotal,
+          usedVoucherCode: summary.appliedCouponCode,
         });
       }
       setPlacedOrderCode(created.code);
@@ -547,10 +546,12 @@ export function CheckoutPage() {
                 </dd>
               </div>
             )}
-            {summary.couponSavings > 0 && (
+            {summary.couponSavings > 0 && summary.appliedCouponCode && (
               <div className="flex justify-between font-semibold text-good">
                 <dt>
-                  {shopMessages.cart.couponDiscountRow(COUPON_WSGG30.code)}
+                  {shopMessages.cart.couponDiscountRow(
+                    summary.appliedCouponCode,
+                  )}
                 </dt>
                 <dd className="tabular-nums">
                   -{formatVnd(summary.couponSavings)}

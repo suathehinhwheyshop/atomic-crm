@@ -1,5 +1,6 @@
 import rawCatalog from "./catalogData.json";
 import rawHomepage from "./homepageData.json";
+import rawVouchers from "./voucherData.json";
 
 export type CategoryId =
   | "all"
@@ -18,7 +19,14 @@ export type CategoryId =
 export type ProductGroup = "main" | "clearance" | "combo";
 export type ProductStatus = "in-stock" | "preorder" | "mixed";
 export type BranchId = "hn" | "vinh" | "dn" | "hcm";
-export type GiftOption = "shaker" | "discount30k" | "none";
+export type GiftOption = string;
+
+export interface ProductGift {
+  id: string;
+  name: string;
+  type: "tang_qua" | "giam_tien";
+  value: number;
+}
 
 export type ArtworkKind =
   "whey-tub" | "creatine-tub" | "vitamin-jar" | "shaker" | "pill-box";
@@ -28,6 +36,7 @@ export interface ProductSize {
   label: string;
   servings?: number;
   price: number;
+  vipPrice?: number;
   compareAtPrice?: number;
   sku: string;
 }
@@ -49,12 +58,14 @@ export interface Product {
   accentColor: string;
   status: ProductStatus;
   preorderFlavors: readonly string[];
+  outOfStockFlavors: readonly string[];
   freeShipping: boolean;
   soldCount: number;
   ratingAvg?: number;
   ratingCount?: number;
   proteinPerServing?: string;
   hasShakerGift: boolean;
+  gifts: readonly ProductGift[];
   perkBadge?: string;
   flavors: readonly string[];
   sizes: readonly ProductSize[];
@@ -121,12 +132,14 @@ interface RawCatalogItem {
   images: string[];
   status: ProductStatus;
   preorderFlavors: string[];
+  outOfStockFlavors?: string[];
   freeShipping: boolean;
   soldCount: number;
   ratingAvg?: number;
   ratingCount?: number;
   proteinPerServing?: string;
   hasShakerGift: boolean;
+  gifts?: ProductGift[];
   perkBadge?: string;
   flavors: string[];
   sizes: ProductSize[];
@@ -159,9 +172,74 @@ export const PRODUCTS: readonly Product[] = (rawCatalog as RawCatalogItem[])
   .filter((item) => !isComboListing(item))
   .map((item) => ({
     ...item,
+    outOfStockFlavors: item.outOfStockFlavors ?? [],
+    gifts: item.gifts ?? [],
     artwork: ARTWORK_BY_CATEGORY[item.category],
     accentColor: "#fa4f26",
   }));
+
+export interface WebVoucher {
+  code: string;
+  type: "fixed" | "percent";
+  value: number;
+  maxDiscount: number;
+  minSubtotal: number;
+  scope: "category" | "products";
+  productSlugs: readonly string[];
+  onePerCustomer: boolean;
+  expiresAt: string | null;
+}
+
+interface RawVoucherData {
+  categorySlugs: string[];
+  vouchers: WebVoucher[];
+}
+
+const VOUCHER_DATA = rawVouchers as RawVoucherData;
+export const VOUCHER_CATEGORY_SLUGS: ReadonlySet<string> = new Set(
+  VOUCHER_DATA.categorySlugs,
+);
+export const WEB_VOUCHERS: readonly WebVoucher[] = VOUCHER_DATA.vouchers;
+
+export const findWebVoucher = (rawCode: string): WebVoucher | undefined => {
+  const code = rawCode.trim().toUpperCase();
+  return WEB_VOUCHERS.find((v) => v.code === code);
+};
+
+export const isProductInVoucherScope = (
+  slug: string,
+  voucher: WebVoucher,
+): boolean => {
+  if (voucher.scope === "products") {
+    return voucher.productSlugs.includes(slug);
+  }
+  return VOUCHER_CATEGORY_SLUGS.has(slug);
+};
+
+export const isFlavorOutOfStock = (product: Product, flavor: string): boolean =>
+  product.outOfStockFlavors.some(
+    (oos) => oos.trim().toLowerCase() === flavor.trim().toLowerCase(),
+  );
+
+export const resolveProductGift = (
+  product: Product,
+  rawGiftId: string | null | undefined,
+): ProductGift | null => {
+  if (product.gifts.length === 0) return null;
+  if (rawGiftId) {
+    const exact = product.gifts.find((g) => g.id === rawGiftId);
+    if (exact) return exact;
+    if (rawGiftId === "discount30k") {
+      const discountGift = product.gifts.find((g) => g.type === "giam_tien");
+      if (discountGift) return discountGift;
+    }
+    if (rawGiftId === "shaker") {
+      const physicalGift = product.gifts.find((g) => g.type === "tang_qua");
+      if (physicalGift) return physicalGift;
+    }
+  }
+  return product.gifts[0];
+};
 
 const PRODUCT_BY_SLUG = new Map<string, Product>(
   PRODUCTS.map((product) => [product.slug, product]),

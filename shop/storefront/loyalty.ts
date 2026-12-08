@@ -16,28 +16,29 @@ export const VIP_MONTHLY_VOUCHER = {
   minSubtotal: 1_000_000,
 } as const;
 
-// Preview VIP discount rate until per-SKU VIP pricing arrives from Supabase.
-const PREVIEW_VIP_DISCOUNT_RATE = 0.05;
-
 export const computeVipPrice = (
   regularPrice: number,
   isClearance: boolean,
+  explicitVipPrice?: number,
 ): number => {
   if (isClearance || regularPrice <= 0) return regularPrice;
-  const step = regularPrice >= 200_000 ? 10_000 : 1_000;
-  const discounted =
-    Math.floor((regularPrice * (1 - PREVIEW_VIP_DISCOUNT_RATE)) / step) * step;
-  if (discounted <= 0 || discounted >= regularPrice) return regularPrice;
-  return discounted;
+  if (
+    explicitVipPrice !== undefined &&
+    explicitVipPrice > 0 &&
+    explicitVipPrice < regularPrice
+  ) {
+    return explicitVipPrice;
+  }
+  return regularPrice;
 };
 
 export const computeMaxRedeemablePoints = (
-  eligibleAfterPromo: number,
+  eligibleAfterVoucher: number,
   totalBalance: number,
 ): number => {
-  if (eligibleAfterPromo < REDEEM_MIN_ORDER || totalBalance <= 0) return 0;
-  const pctCap = Math.floor(eligibleAfterPromo * REDEEM_MAX_RATE);
-  return Math.max(0, Math.min(totalBalance, pctCap, REDEEM_MAX_AMOUNT));
+  if (eligibleAfterVoucher < REDEEM_MIN_ORDER || totalBalance <= 0) return 0;
+  const pctCap = Math.floor(eligibleAfterVoucher * REDEEM_MAX_RATE);
+  return Math.max(0, Math.min(totalBalance, pctCap, eligibleAfterVoucher));
 };
 
 export const computeEarnedPoints = (finalEligiblePay: number): number => {
@@ -66,6 +67,8 @@ const loyaltyStateSchema = z.object({
   lastCheckinDate: z.nullable(z.string()),
   lifetimeSpend: z.optional(z.number()),
   vipVoucherClaimedMonth: z.optional(z.nullable(z.string())),
+  vipVoucherUsedMonth: z.optional(z.nullable(z.string())),
+  usedOneTimeVouchers: z.optional(z.array(z.string())),
   ledger: z.array(ledgerEntrySchema),
 });
 
@@ -80,6 +83,8 @@ export interface LoyaltyState {
   lastCheckinDate: string | null;
   lifetimeSpend: number;
   vipVoucherClaimedMonth: string | null;
+  vipVoucherUsedMonth: string | null;
+  usedOneTimeVouchers: string[];
   ledger: LedgerEntry[];
 }
 
@@ -110,6 +115,8 @@ export const createInitialLoyaltyState = (now = new Date()): LoyaltyState => ({
   lastCheckinDate: null,
   lifetimeSpend: 0,
   vipVoucherClaimedMonth: null,
+  vipVoucherUsedMonth: null,
+  usedOneTimeVouchers: [],
   ledger: [],
 });
 
@@ -128,10 +135,14 @@ export const readLoyaltyState = (
       parsed.data.lifetimeSpend ??
       (parsed.data.isVip ? VIP_SPEND_THRESHOLD : 0);
     const vipVoucherClaimedMonth = parsed.data.vipVoucherClaimedMonth ?? null;
+    const vipVoucherUsedMonth = parsed.data.vipVoucherUsedMonth ?? null;
+    const usedOneTimeVouchers = parsed.data.usedOneTimeVouchers ?? [];
     const normalized: LoyaltyState = {
       ...parsed.data,
       lifetimeSpend,
       vipVoucherClaimedMonth,
+      vipVoucherUsedMonth,
+      usedOneTimeVouchers,
     };
     if (normalized.checkinMonthKey !== currentMonth) {
       return {
@@ -214,6 +225,7 @@ export const applyRedeemAndEarn = (
     redeemedPoints: number;
     earnedPoints: number;
     orderTotal?: number;
+    usedVoucherCode?: string | null;
   },
   now = new Date(),
 ): LoyaltyState => {
@@ -222,8 +234,21 @@ export const applyRedeemAndEarn = (
   const fromOrders = Math.min(state.orderPoints, redeem - fromCheckin);
   const actualRedeemed = fromCheckin + fromOrders;
   const dateLabel = formatShortDate(now);
+  const currentMonth = monthKeyOf(todayDateKey(now));
   const addedSpend = Math.max(0, Math.round(input.orderTotal ?? 0));
   const nextSpend = state.lifetimeSpend + addedSpend;
+  const normalizedVoucher = input.usedVoucherCode?.trim().toUpperCase() ?? null;
+  const nextVipVoucherUsedMonth =
+    normalizedVoucher === VIP_MONTHLY_VOUCHER.code
+      ? currentMonth
+      : state.vipVoucherUsedMonth;
+  const nextUsedOneTimeVouchers =
+    normalizedVoucher &&
+    (normalizedVoucher === "CHAOBAN30" ||
+      normalizedVoucher === "KHACHQUEN12") &&
+    !state.usedOneTimeVouchers.includes(normalizedVoucher)
+      ? [...state.usedOneTimeVouchers, normalizedVoucher]
+      : state.usedOneTimeVouchers;
 
   const newEntries: LedgerEntry[] = [];
   if (actualRedeemed > 0) {
@@ -249,6 +274,8 @@ export const applyRedeemAndEarn = (
     ...state,
     isVip: state.isVip || nextSpend >= VIP_SPEND_THRESHOLD,
     lifetimeSpend: nextSpend,
+    vipVoucherUsedMonth: nextVipVoucherUsedMonth,
+    usedOneTimeVouchers: nextUsedOneTimeVouchers,
     checkinBucket: state.checkinBucket - fromCheckin,
     orderPoints: state.orderPoints - fromOrders + input.earnedPoints,
     ledger: [...newEntries, ...state.ledger].slice(0, 30),

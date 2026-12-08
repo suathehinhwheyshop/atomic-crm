@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 
-import { COUPON_WSGG30, SHAKER_GIFT } from "./catalog";
+import { COUPON_WSGG30, findWebVoucher } from "./catalog";
 import {
   addItemToCart,
   computeCartSummary,
@@ -16,7 +16,9 @@ import {
   setCartItemQuantity,
   type CartState,
   type PlacedOrder,
+  type ResolvedCartLine,
 } from "./cart";
+import { monthKeyOf, todayDateKey, VIP_MONTHLY_VOUCHER } from "./loyalty";
 import { LoyaltyContext } from "./useLoyalty";
 import { createIdempotencyKey, submitOrderToBackend } from "./orderApi";
 import {
@@ -45,6 +47,9 @@ export function ShopProvider({
     readOrders(storage.orders),
   );
   const [lastAddedNotice, setLastAddedNotice] = useState<string | null>(null);
+  const [couponSwitchNotice, setCouponSwitchNotice] = useState<string | null>(
+    null,
+  );
 
   useEffect(() => {
     try {
@@ -70,11 +75,38 @@ export function ShopProvider({
 
   const loyaltyCtx = useContext(LoyaltyContext);
   const isVip = loyaltyCtx?.loyalty.isVip ?? false;
+  const currentMonth = monthKeyOf(todayDateKey());
+  const vipVoucherUsedThisMonth =
+    loyaltyCtx?.loyalty.vipVoucherUsedMonth === currentMonth;
+  const rawUsedVouchers = loyaltyCtx?.loyalty.usedOneTimeVouchers;
+  const summaryOptions = useMemo(
+    () => ({
+      isVip,
+      vipVoucherUsedThisMonth,
+      usedOneTimeVouchers: rawUsedVouchers ?? [],
+    }),
+    [isVip, vipVoucherUsedThisMonth, rawUsedVouchers],
+  );
 
   const summary = useMemo(
-    () => computeCartSummary(cart, { isVip }),
-    [cart, isVip],
+    () => computeCartSummary(cart, summaryOptions),
+    [cart, summaryOptions],
   );
+
+  const buildOrderLines = (
+    resolvedLines: readonly ResolvedCartLine[],
+  ): PlacedOrder["lines"] =>
+    resolvedLines.map((line) => {
+      const giftTag = line.resolvedGift ? `Quà: ${line.resolvedGift.name}` : "";
+      const subtitle = [line.item.flavor, giftTag].filter(Boolean).join(" · ");
+      return {
+        title: `${line.product.shortName} (${line.size.label})`,
+        subtitle,
+        quantity: line.item.quantity,
+        lineTotal: Math.max(0, line.lineTotal - line.noGiftDiscount),
+        isGift: false,
+      };
+    });
 
   const value = useMemo<ShopContextValue>(
     () => ({
@@ -82,6 +114,7 @@ export function ShopProvider({
       summary,
       orders,
       lastAddedNotice,
+      couponSwitchNotice,
       addItem: ({ productLabel, ...input }) => {
         setCart((current) => {
           const next = addItemToCart(current, input);
@@ -107,42 +140,32 @@ export function ShopProvider({
       },
       applyCouponCode: (rawCode) => {
         const normalized = rawCode.trim().toUpperCase();
-        if (normalized !== COUPON_WSGG30.code) return false;
+        const isValid =
+          normalized === VIP_MONTHLY_VOUCHER.code ||
+          findWebVoucher(normalized) !== undefined;
+        if (!isValid) return { ok: false, replaced: false };
+        const prev = cart.appliedCoupon?.trim().toUpperCase() ?? null;
+        const replaced = prev !== null && prev !== normalized;
         setCart((current) => ({
           ...current,
-          savedCoupon: COUPON_WSGG30.code,
-          appliedCoupon: COUPON_WSGG30.code,
+          savedCoupon: normalized,
+          appliedCoupon: normalized,
         }));
-        return true;
+        setCouponSwitchNotice(replaced ? "Mỗi đơn chỉ dùng 1 mã" : null);
+        return { ok: true, replaced };
       },
       removeCoupon: () => {
+        setCouponSwitchNotice(null);
         setCart((current) => ({ ...current, appliedCoupon: null }));
       },
       placeOrder: (draft, options) => {
-        const currentSummary = computeCartSummary(cart, { isVip });
+        const currentSummary = computeCartSummary(cart, summaryOptions);
         const pointsDiscount = Math.max(
           0,
           Math.min(currentSummary.total, options?.pointsDiscount ?? 0),
         );
         const code = generateOrderCode(orders.length);
-        const orderLines: PlacedOrder["lines"] = currentSummary.lines.map(
-          (line) => ({
-            title: `${line.product.shortName} (${line.size.label})`,
-            subtitle: line.item.flavor,
-            quantity: line.item.quantity,
-            lineTotal: line.lineTotal - line.noGiftDiscount,
-            isGift: false,
-          }),
-        );
-        if (currentSummary.shakerGiftCount > 0) {
-          orderLines.push({
-            title: SHAKER_GIFT.name,
-            subtitle: "Quà tặng kèm",
-            quantity: currentSummary.shakerGiftCount,
-            lineTotal: 0,
-            isGift: true,
-          });
-        }
+        const orderLines = buildOrderLines(currentSummary.lines);
         const created: PlacedOrder = {
           code,
           createdAt: new Date().toISOString(),
@@ -167,34 +190,18 @@ export function ShopProvider({
         setCart((current) => ({
           ...current,
           items: [],
+          appliedCoupon: null,
         }));
         return created;
       },
       submitOrder: async (draft, options) => {
-        const currentSummary = computeCartSummary(cart, { isVip });
+        const currentSummary = computeCartSummary(cart, summaryOptions);
         const pointsDiscount = Math.max(
           0,
           Math.min(currentSummary.total, options?.pointsDiscount ?? 0),
         );
         const fallbackCode = generateOrderCode(orders.length);
-        const orderLines: PlacedOrder["lines"] = currentSummary.lines.map(
-          (line) => ({
-            title: `${line.product.shortName} (${line.size.label})`,
-            subtitle: line.item.flavor,
-            quantity: line.item.quantity,
-            lineTotal: line.lineTotal - line.noGiftDiscount,
-            isGift: false,
-          }),
-        );
-        if (currentSummary.shakerGiftCount > 0) {
-          orderLines.push({
-            title: SHAKER_GIFT.name,
-            subtitle: "Quà tặng kèm",
-            quantity: currentSummary.shakerGiftCount,
-            lineTotal: 0,
-            isGift: true,
-          });
-        }
+        const orderLines = buildOrderLines(currentSummary.lines);
         const candidate: PlacedOrder = {
           code: fallbackCode,
           createdAt: new Date().toISOString(),
@@ -219,7 +226,7 @@ export function ShopProvider({
         const result = await submitOrderToBackend({
           idempotencyKey: options?.idempotencyKey ?? createIdempotencyKey(),
           order: candidate,
-          couponCode: currentSummary.couponApplied ? cart.appliedCoupon : null,
+          couponCode: currentSummary.appliedCouponCode,
           isVip,
           pointsUsed: pointsDiscount,
         });
@@ -232,6 +239,7 @@ export function ShopProvider({
         setCart((current) => ({
           ...current,
           items: [],
+          appliedCoupon: null,
         }));
         return created;
       },
@@ -245,7 +253,15 @@ export function ShopProvider({
         );
       },
     }),
-    [cart, isVip, summary, orders, lastAddedNotice],
+    [
+      cart,
+      isVip,
+      summaryOptions,
+      summary,
+      orders,
+      lastAddedNotice,
+      couponSwitchNotice,
+    ],
   );
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;

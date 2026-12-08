@@ -60,7 +60,7 @@ describe("Phase 1 storefront flow", () => {
       .element(screen.getByText(/Khoảng 49\.300đ mỗi lần dùng/))
       .toBeVisible();
 
-    // Clicking buy now before selecting flavor/gift prompts the user to choose.
+    // Clicking buy now before selecting flavor prompts the user to choose.
     await screen.getByRole("button", { name: /Mua ngay/ }).click();
     await expect
       .element(
@@ -68,21 +68,10 @@ describe("Phase 1 storefront flow", () => {
       )
       .toBeVisible();
 
-    // Select a flavor, then verify gift selection is still required.
+    // Select a flavor; single available gift ("Không quà giảm 30.000đ") is auto-selected.
     await screen
       .getByRole("button", { name: /Gourmet Chocolate/i })
       .first()
-      .click();
-    await screen.getByRole("button", { name: /Mua ngay/ }).click();
-    await expect
-      .element(
-        screen.getByText("Vui lòng chọn quà tặng kèm hoặc giảm 30.000đ."),
-      )
-      .toBeVisible();
-
-    // Select the shaker gift, then buy now navigates directly to the cart.
-    await screen
-      .getByRole("button", { name: /Bình lắc WheyShop 700ml/ })
       .click();
     await screen.getByRole("button", { name: /Mua ngay/ }).click();
 
@@ -90,9 +79,10 @@ describe("Phase 1 storefront flow", () => {
       .element(screen.getByRole("heading", { name: "Giỏ hàng (1)" }))
       .toBeVisible();
     await expect
-      .element(screen.getByText("Bình lắc WheyShop 700ml"))
+      .element(screen.getByText(/Không quà giảm 30\.000đ/))
       .toBeVisible();
-    await expect.element(screen.getByText("3.620.000đ")).toBeVisible();
+    // 3,650,000 - 30,000 (no gift) - 30,000 (WSGG30) = 3,590,000đ
+    await expect.element(screen.getByText("3.590.000đ")).toBeVisible();
 
     // Proceed to one-page checkout and verify inputs are >= 16px (prevents iOS auto-zoom).
     await screen.getByRole("link", { name: "Đặt hàng" }).click();
@@ -214,23 +204,31 @@ describe("Phase 1 storefront flow", () => {
     await screen.getByLabelText("Số điện thoại VIP").fill("0912345678");
     await screen.getByRole("button", { name: "Kiểm tra & mở Giá VIP" }).click();
 
-    await expect.element(screen.getByText(/2\.770\.000đ/)).toBeVisible();
+    // Real VIP price from gia-vip.csv: 2,850,000đ (saves 100,000đ); after WSGG30 = 2,820,000đ.
+    await expect.element(screen.getByText(/2\.820\.000đ/)).toBeVisible();
     await expect
-      .element(screen.getByRole("button", { name: /Đặt trước · 2\.800\.000đ/ }))
+      .element(screen.getByRole("button", { name: /Đặt trước · 2\.850\.000đ/ }))
       .toBeVisible();
 
     await screen.getByRole("button", { name: "Cookies & Cream" }).click();
     await screen
-      .getByRole("button", { name: /Bình lắc WheyShop 700ml/ })
+      .getByRole("radio", { name: /Hộp đựng Vitamin Wheyshop/ })
       .click();
 
     await screen
-      .getByRole("button", { name: /Đặt trước · 2\.800\.000đ/ })
+      .getByRole("button", { name: /Đặt trước · 2\.850\.000đ/ })
       .click();
     await expect
       .element(screen.getByText(/Giá VIP đang áp dụng/))
       .toBeVisible();
-    await expect.element(screen.getByText(/-150\.000đ/)).toBeVisible();
+    await expect.element(screen.getByText(/-100\.000đ/)).toBeVisible();
+
+    // Switching from WSGG30 to VIP100 enforces single voucher and displays notice.
+    await screen.getByRole("button", { name: /WSGG30/ }).click();
+    await screen.getByRole("button", { name: "Dùng VIP100" }).click();
+    await expect
+      .element(screen.getByText("Mỗi đơn chỉ dùng 1 mã"))
+      .toBeVisible();
   });
 
   it("opens /danh-muc as a category selector with 4 featured spotlight groups", async () => {

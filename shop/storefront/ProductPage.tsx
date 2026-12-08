@@ -15,11 +15,10 @@ import { Link, useNavigate, useParams } from "react-router";
 import { ZALO_OA_ID, zaloOaChatUrl } from "../config";
 import {
   COUPON_WSGG30,
-  SHAKER_GIFT,
   findProduct,
   isClearanceProduct,
+  isFlavorOutOfStock,
   isFlavorPreorder,
-  type GiftOption,
 } from "./catalog";
 import {
   discountPercent,
@@ -44,16 +43,19 @@ export function ProductPage() {
   const product = findProduct(slug ?? "");
   const galleryRef = useRef<HTMLDivElement>(null);
   const flavorSectionRef = useRef<HTMLDivElement>(null);
-  const giftSectionRef = useRef<HTMLDivElement>(null);
+
+  const inStockFlavors = (product?.flavors ?? []).filter(
+    (flavor) => product !== undefined && !isFlavorOutOfStock(product, flavor),
+  );
 
   const [selectedSizeId, setSelectedSizeId] = useState<string>(
     () => product?.sizes[product.sizes.length - 1]?.id ?? "",
   );
   const [selectedFlavor, setSelectedFlavor] = useState<string>(() =>
-    product && product.flavors.length === 1 ? product.flavors[0] : "",
+    inStockFlavors.length === 1 ? inStockFlavors[0] : "",
   );
-  const [giftChoice, setGiftChoice] = useState<GiftOption | null>(() =>
-    product?.hasShakerGift ? null : "none",
+  const [giftChoice, setGiftChoice] = useState<string>(
+    () => product?.gifts[0]?.id ?? "none",
   );
   const [selectionError, setSelectionError] = useState<string | null>(null);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
@@ -88,7 +90,11 @@ export function ProductPage() {
     product.sizes[product.sizes.length - 1];
   const baseSize = product.sizes[0];
   const isClearance = isClearanceProduct(product);
-  const vipUnitPrice = computeVipPrice(activeSize.price, isClearance);
+  const vipUnitPrice = computeVipPrice(
+    activeSize.price,
+    isClearance,
+    activeSize.vipPrice,
+  );
   const showVipPrice =
     loyalty.isVip && !isClearance && vipUnitPrice < activeSize.price;
   const displayPrice = showVipPrice ? vipUnitPrice : activeSize.price;
@@ -112,16 +118,20 @@ export function ProductPage() {
   const isCouponSaved = cart.savedCoupon === COUPON_WSGG30.code;
   const canUseWsgg30 = displayPrice >= COUPON_WSGG30.minSubtotal;
   const activeFlavor =
-    product.flavors.length === 1 ? product.flavors[0] : selectedFlavor;
-  const needsFlavorChoice = product.flavors.length > 1;
-  const needsGiftChoice = product.hasShakerGift;
+    inStockFlavors.length === 1 ? inStockFlavors[0] : selectedFlavor;
+  const needsFlavorChoice =
+    product.flavors.length > 0 && inStockFlavors.length > 1;
+  const allFlavorsOutOfStock =
+    product.flavors.length > 0 && inStockFlavors.length === 0;
   const isPreorder = isFlavorPreorder(
     product,
     activeFlavor || product.flavors[0] || "",
   );
-  const effectiveGift: GiftOption = product.hasShakerGift
-    ? (giftChoice ?? "none")
-    : "none";
+  const effectiveGift =
+    product.gifts.length > 0
+      ? (product.gifts.find((g) => g.id === giftChoice)?.id ??
+        product.gifts[0].id)
+      : "none";
 
   const hasRating =
     product.ratingAvg !== undefined && (product.ratingCount ?? 0) > 0;
@@ -147,17 +157,13 @@ export function ProductPage() {
   };
 
   const validateOptions = (): boolean => {
+    if (allFlavorsOutOfStock) {
+      setSelectionError("Sản phẩm hiện đã hết tất cả hương vị.");
+      return false;
+    }
     if (needsFlavorChoice && !selectedFlavor) {
       setSelectionError("Vui lòng chọn hương vị trước khi thêm vào giỏ.");
       flavorSectionRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "center",
-      });
-      return false;
-    }
-    if (needsGiftChoice && giftChoice === null) {
-      setSelectionError("Vui lòng chọn quà tặng kèm hoặc giảm 30.000đ.");
-      giftSectionRef.current?.scrollIntoView({
         behavior: "smooth",
         block: "center",
       });
@@ -492,8 +498,15 @@ export function ProductPage() {
             <div className="mt-2 flex flex-wrap gap-2">
               {product.sizes.map((size) => {
                 const isSelected = size.id === activeSize.id;
-                const sizeDisplayPrice = showVipPrice
-                  ? computeVipPrice(size.price, isClearance)
+                const sizeVipPrice = computeVipPrice(
+                  size.price,
+                  isClearance,
+                  size.vipPrice,
+                );
+                const sizeShowVip =
+                  loyalty.isVip && !isClearance && sizeVipPrice < size.price;
+                const sizeDisplayPrice = sizeShowVip
+                  ? sizeVipPrice
                   : size.price;
                 const cheaperPct = servingSavingsPercent(
                   baseSize.price,
@@ -560,25 +573,31 @@ export function ProductPage() {
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {product.flavors.map((flavor) => {
-                const isSelected = flavor === activeFlavor;
+                const isOos = isFlavorOutOfStock(product, flavor);
+                const isSelected = !isOos && flavor === activeFlavor;
                 const flavorPreorder =
+                  !isOos &&
                   product.status === "mixed" &&
                   product.preorderFlavors.includes(flavor);
                 return (
                   <button
                     key={flavor}
                     type="button"
+                    disabled={isOos}
                     onClick={() => {
                       setSelectedFlavor(flavor);
                       setSelectionError(null);
                     }}
                     className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
-                      isSelected
-                        ? "border-ink bg-ink text-white"
-                        : "border-line bg-card text-ink"
+                      isOos
+                        ? "cursor-not-allowed border-line/60 bg-paper text-muted/60 line-through"
+                        : isSelected
+                          ? "border-ink bg-ink text-white"
+                          : "border-line bg-card text-ink"
                     }`}
                   >
                     {flavor}
+                    {isOos && " (Hết hàng)"}
                     {flavorPreorder &&
                       ` (${shopMessages.product.preorderBadge})`}
                   </button>
@@ -588,60 +607,62 @@ export function ProductPage() {
           </div>
         )}
 
-        {product.hasShakerGift && (
-          <div
-            ref={giftSectionRef}
-            className="mt-4 border-t border-line pt-3.5"
-          >
+        {product.gifts.length > 0 && (
+          <div className="mt-4 border-t border-line pt-3.5">
             <div className="flex items-center justify-between">
               <h2 className="flex items-center gap-1.5 text-xs font-bold text-ink">
                 <Gift className="h-4 w-4 text-brand" />
-                {shopMessages.product.giftHeading}
+                {product.gifts.length > 1
+                  ? `${shopMessages.product.giftHeading} (chọn 1)`
+                  : "Ưu đãi kèm theo"}
               </h2>
-              {giftChoice === null && (
-                <span className="text-[11px] font-semibold text-brand-ink">
-                  Vui lòng chọn quà
-                </span>
-              )}
             </div>
-            <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
-              <button
-                type="button"
-                onClick={() => {
-                  setGiftChoice("shaker");
-                  setSelectionError(null);
-                }}
-                className={`rounded-xl border p-2.5 text-left ${
-                  giftChoice === "shaker"
-                    ? "border-brand bg-brand-weak/55"
-                    : "border-line"
-                }`}
-              >
-                <strong className="block text-[12.5px] text-brand-ink">
-                  {SHAKER_GIFT.name}
-                </strong>
-                <span className="text-[11px] text-muted">
-                  0đ (trị giá 99.000đ)
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setGiftChoice("discount30k");
-                  setSelectionError(null);
-                }}
-                className={`rounded-xl border p-2.5 text-left ${
-                  giftChoice === "discount30k"
-                    ? "border-brand bg-brand-weak/55"
-                    : "border-line"
-                }`}
-              >
-                <strong className="block text-[12.5px] text-ink">
-                  {shopMessages.product.giftDiscountTitle}
-                </strong>
-                <span className="text-[11px] text-good">Giảm 30.000đ</span>
-              </button>
+            <div
+              role="radiogroup"
+              aria-label={shopMessages.product.giftHeading}
+              className={`mt-2 grid gap-2 text-xs ${
+                product.gifts.length > 1 ? "grid-cols-2" : "grid-cols-1"
+              }`}
+            >
+              {product.gifts.map((gift) => {
+                const isSelected = effectiveGift === gift.id;
+                return (
+                  <button
+                    key={gift.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={isSelected}
+                    onClick={() => {
+                      setGiftChoice(gift.id);
+                      setSelectionError(null);
+                    }}
+                    className={`rounded-xl border p-2.5 text-left ${
+                      isSelected
+                        ? "border-brand bg-brand-weak/55"
+                        : "border-line bg-card"
+                    }`}
+                  >
+                    <strong
+                      className={`block text-[12.5px] ${
+                        isSelected ? "text-brand-ink" : "text-ink"
+                      }`}
+                    >
+                      {gift.name}
+                    </strong>
+                    <span
+                      className={
+                        gift.type === "giam_tien"
+                          ? "text-[11px] font-semibold text-good"
+                          : "text-[11px] text-muted"
+                      }
+                    >
+                      {gift.type === "tang_qua"
+                        ? `Trị giá ${formatVnd(gift.value)}`
+                        : `Giảm ${formatVnd(gift.value)}`}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         )}

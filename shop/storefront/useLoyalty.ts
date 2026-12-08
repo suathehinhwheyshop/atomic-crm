@@ -38,6 +38,7 @@ export interface LoyaltyContextValue {
     redeemedPoints: number;
     earnedPoints: number;
     orderTotal?: number;
+    usedVoucherCode?: string | null;
   }) => void;
 }
 

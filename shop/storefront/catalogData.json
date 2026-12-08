@@ -12,9 +12,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -22,6 +31,7 @@
         "label": "90 viên",
         "price": 690000,
         "sku": "NOW-KSM-66-A-1",
+        "vipPrice": 670000,
         "compareAtPrice": 850000,
         "servings": 90
       }
@@ -51,9 +61,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -61,6 +80,7 @@
         "label": "90 Viên",
         "price": 630000,
         "sku": "NOW-ASTAXANT-1",
+        "vipPrice": 600000,
         "compareAtPrice": 790000,
         "servings": 90
       }
@@ -88,9 +108,18 @@
     "images": ["https://bizweb.dktcdn.net/100/517/390/products/featured.jpg"],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Gourmet Chocolate", "Strawberry Ice Cream", "Creamy Vanilla"],
     "sizes": [
       {
@@ -98,6 +127,7 @@
         "label": "50 Servings",
         "price": 3000000,
         "sku": "NUTRABIO-WHE-1",
+        "vipPrice": 2900000,
         "servings": 50
       }
     ],
@@ -129,9 +159,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Brownie Batter", "Cookies & Cream"],
     "sizes": [
       {
@@ -139,6 +178,7 @@
         "label": "1.81kg",
         "price": 2590000,
         "sku": "ANIMAL-ISOLA-1",
+        "vipPrice": 2490000,
         "compareAtPrice": 2850000,
         "servings": 52
       }
@@ -171,9 +211,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 102,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Gourmet Chocolate", "Creamy Vanilla"],
     "sizes": [
       {
@@ -181,6 +230,7 @@
         "label": "74 Servings",
         "price": 3650000,
         "sku": "NUTRABIO-WHE-1",
+        "vipPrice": 3550000,
         "compareAtPrice": 3850000,
         "servings": 74
       }
@@ -215,9 +265,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 218,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Gourmet Chocolate", "Gourmet Vanilla"],
     "sizes": [
       {
@@ -225,6 +284,7 @@
         "label": "71 Servings",
         "price": 4690000,
         "sku": "DYMATIZE-ISO-1",
+        "vipPrice": 4450000,
         "compareAtPrice": 4990000,
         "servings": 71
       }
@@ -260,9 +320,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 172,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Milk Chocolate"],
     "sizes": [
       {
@@ -270,6 +339,7 @@
         "label": "1.81kg",
         "price": 2150000,
         "sku": "MUSCLETECH-N-1",
+        "vipPrice": 2100000,
         "compareAtPrice": 2450000,
         "servings": 40
       }
@@ -303,9 +373,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 389,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Tres Leches", "Churros"],
     "sizes": [
       {
@@ -313,6 +392,7 @@
         "label": "2Lbs (908g)",
         "price": 1150000,
         "sku": "BASIC-SUPPLE-1",
+        "vipPrice": 1120000,
         "compareAtPrice": 3000000
       },
       {
@@ -320,6 +400,7 @@
         "label": "5Lbs (2.27kg)",
         "price": 2200000,
         "sku": "BASIC-SUPPLE-2",
+        "vipPrice": 2150000,
         "compareAtPrice": 3000000,
         "servings": 26
       }
@@ -352,9 +433,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 112,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [
       "Fruity Pebbles",
       "Cocoa Pebbles",
@@ -367,6 +457,7 @@
         "label": "20 Servings",
         "price": 1500000,
         "sku": "DYMATIZE-ISO-1",
+        "vipPrice": 1430000,
         "compareAtPrice": 1750000,
         "servings": 20
       }
@@ -401,9 +492,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 852,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Strawberry Cream",
       "Double Rich Chocolate",
@@ -416,6 +509,7 @@
         "label": "22 Servings",
         "price": 1300000,
         "sku": "100-WHEY-GOL-1",
+        "vipPrice": 1230000,
         "compareAtPrice": 1500000,
         "servings": 22
       }
@@ -447,9 +541,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 112,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Chocolate", "Vanilla"],
     "sizes": [
       {
@@ -457,6 +560,7 @@
         "label": "1.67lbs",
         "price": 1695000,
         "sku": "LABRADA-HYDR-1",
+        "vipPrice": 1650000,
         "compareAtPrice": 1950000,
         "servings": 20
       }
@@ -489,9 +593,11 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 211,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -499,6 +605,7 @@
         "label": "90 viên",
         "price": 350000,
         "sku": "NOW-OMEGA-3--1",
+        "vipPrice": 330000,
         "compareAtPrice": 380000,
         "servings": 90
       }
@@ -531,9 +638,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 366,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -541,6 +657,7 @@
         "label": "180 viên",
         "price": 550000,
         "sku": "NOW-ASHWAGAN-1",
+        "vipPrice": 520000,
         "compareAtPrice": 750000,
         "servings": 180
       }
@@ -571,9 +688,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 244,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Blue Raspberry"],
     "sizes": [
       {
@@ -581,6 +707,7 @@
         "label": "30 servings",
         "price": 750000,
         "sku": "JACKED-FACTO-1",
+        "vipPrice": 730000,
         "compareAtPrice": 1350000,
         "servings": 30
       }
@@ -615,9 +742,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 586,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Strawberry Watermelon"],
     "sizes": [
       {
@@ -625,6 +754,7 @@
         "label": "30 Servings",
         "price": 590000,
         "sku": "NUTREX-RESEA-1",
+        "vipPrice": 570000,
         "compareAtPrice": 1200000,
         "servings": 30
       }
@@ -661,9 +791,11 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 385,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -671,6 +803,7 @@
         "label": "60 viên",
         "price": 670000,
         "sku": "NORDIC-NATUR-1",
+        "vipPrice": 650000,
         "compareAtPrice": 1850000
       },
       {
@@ -678,6 +811,7 @@
         "label": "180 viên",
         "price": 1500000,
         "sku": "NORDIC-NATUR-2",
+        "vipPrice": 1430000,
         "compareAtPrice": 1850000,
         "servings": 30
       }
@@ -711,9 +845,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 239,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Chocolate Peanut Butter", "Cookies and Cream"],
     "sizes": [
       {
@@ -721,6 +864,7 @@
         "label": "57 servings",
         "price": 3720000,
         "sku": "EVOGEN-ISOJE-1",
+        "vipPrice": 3620000,
         "compareAtPrice": 3990000,
         "servings": 57
       }
@@ -756,9 +900,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 293,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Berry Punch"],
     "sizes": [
       {
@@ -766,6 +919,7 @@
         "label": "925.2g",
         "price": 1500000,
         "sku": "MR-HYDE-SIGN-1",
+        "vipPrice": 1430000,
         "compareAtPrice": 1850000,
         "servings": 72
       }
@@ -800,9 +954,24 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 112,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      },
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Vanilla"],
     "sizes": [
       {
@@ -810,6 +979,7 @@
         "label": "35 Servings",
         "price": 1500000,
         "sku": "PREMIER-PROT-1",
+        "vipPrice": 1430000,
         "compareAtPrice": 1750000,
         "servings": 35
       }
@@ -845,16 +1015,19 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 233,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Chocolate", "Vanilla"],
     "sizes": [
       {
         "id": "s1",
         "label": "907g",
-        "price": 900000,
+        "price": 790000,
         "sku": "NUGO-NUTRITI-1",
+        "vipPrice": 750000,
         "compareAtPrice": 1500000,
         "servings": 25
       }
@@ -887,9 +1060,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 233,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Chocolate", "Vanilla"],
     "sizes": [
       {
@@ -897,6 +1079,7 @@
         "label": "5.89Lbs",
         "price": 1290000,
         "sku": "REDCON1-MASS-1",
+        "vipPrice": 1260000,
         "compareAtPrice": 1550000,
         "servings": 8
       }
@@ -912,7 +1095,7 @@
     "ratingAvg": 5.0,
     "ratingCount": 13,
     "proteinPerServing": "50g protein mỗi muỗng",
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "nutricost-l-arginine-500mg-l-citrulline-250mg-120-vien",
@@ -930,9 +1113,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 394,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -967,9 +1152,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 384,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -1009,9 +1196,11 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 285,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -1053,9 +1242,11 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 189,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -1063,6 +1254,7 @@
         "label": "180 viên",
         "price": 1000000,
         "sku": "THORNE-ZINC--1",
+        "vipPrice": 970000,
         "compareAtPrice": 1950000,
         "servings": 180
       }
@@ -1087,9 +1279,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 774,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1097,6 +1298,7 @@
         "label": "Mặc định",
         "price": 750000,
         "sku": "ALLMAX-CREAT-1",
+        "vipPrice": 730000,
         "compareAtPrice": 1000000,
         "servings": 80
       }
@@ -1126,9 +1328,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1062,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Fruit Blast", "Cookie Crumble"],
     "sizes": [
       {
@@ -1136,6 +1347,7 @@
         "label": "2.27kg",
         "price": 3200000,
         "sku": "RONNIE-COLEM-1",
+        "vipPrice": 3150000,
         "compareAtPrice": 3650000,
         "servings": 75
       }
@@ -1170,9 +1382,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 112,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Mango (Bao bì cũ)", "Blood Orange", "Lemon Lime"],
     "sizes": [
       {
@@ -1180,6 +1394,7 @@
         "label": "40 servings",
         "price": 750000,
         "sku": "SCIVATION-XT-1",
+        "vipPrice": 730000,
         "compareAtPrice": 1250000,
         "servings": 40
       }
@@ -1209,9 +1424,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 102,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -1250,9 +1467,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 709,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -1260,6 +1479,7 @@
         "label": "180 viên",
         "price": 750000,
         "sku": "NOW-MAGNESIU-1",
+        "vipPrice": 720000,
         "compareAtPrice": 990000,
         "servings": 90
       }
@@ -1291,9 +1511,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 181,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Chocolate", "Vani", "Caramel", "Strawberry"],
     "sizes": [
       {
@@ -1301,6 +1523,7 @@
         "label": "2.27kg",
         "price": 1350000,
         "sku": "BIOTECH-HYPE-1",
+        "vipPrice": 1320000,
         "compareAtPrice": 1490000,
         "servings": 34
       }
@@ -1334,9 +1557,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 175,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -1344,6 +1569,7 @@
         "label": "135 Viên",
         "price": 1250000,
         "sku": "SR-MAGTEIN-M-1",
+        "vipPrice": 1180000,
         "compareAtPrice": 1450000,
         "servings": 45
       }
@@ -1372,9 +1598,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 2390,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Chocolate", "Chocolate Peanut Butter", "Vanilla"],
     "sizes": [
       {
@@ -1382,6 +1617,7 @@
         "label": "45 serving",
         "price": 3650000,
         "sku": "LABRADA-HYDR-1",
+        "vipPrice": 3550000,
         "compareAtPrice": 4000000,
         "servings": 45
       }
@@ -1418,16 +1654,19 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 173,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
         "id": "s1",
         "label": "Mặc định",
         "price": 150000,
-        "sku": "HOP-DUNG-VIT-1"
+        "sku": "HOP-DUNG-VIT-1",
+        "vipPrice": 99000
       }
     ],
     "summary": "Thương hiệu: Wheyshop Xuất xứ: Việt Nam Loại: 7 ngăn",
@@ -1450,9 +1689,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 100,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1460,6 +1708,7 @@
         "label": "90 viên",
         "price": 950000,
         "sku": "NOW-MAGTEIN--1",
+        "vipPrice": 920000,
         "compareAtPrice": 1150000,
         "servings": 30
       }
@@ -1493,9 +1742,11 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 586,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -1503,6 +1754,7 @@
         "label": "120 viên",
         "price": 1500000,
         "sku": "NORDIC-NATUR-1",
+        "vipPrice": 1430000,
         "compareAtPrice": 1990000,
         "servings": 60
       }
@@ -1533,9 +1785,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 322,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1543,6 +1804,7 @@
         "label": "60 viên",
         "price": 550000,
         "sku": "THORNE-ZINC--1",
+        "vipPrice": 530000,
         "compareAtPrice": 650000,
         "servings": 60
       }
@@ -1570,9 +1832,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 111,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1580,6 +1851,7 @@
         "label": "100 viên",
         "price": 430000,
         "sku": "NOW-NAC-600M-1",
+        "vipPrice": 410000,
         "compareAtPrice": 500000,
         "servings": 100
       }
@@ -1610,9 +1882,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 456,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "hop-dung-vitamin-wheyshop",
+        "name": "Hộp đựng Vitamin Wheyshop",
+        "type": "tang_qua",
+        "value": 150000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1620,6 +1901,7 @@
         "label": "60 viên",
         "price": 1590000,
         "sku": "LIPOSOMAL-GL-1",
+        "vipPrice": 1520000,
         "compareAtPrice": 1700000,
         "servings": 30
       }
@@ -1630,7 +1912,7 @@
       { "label": "Số lần dùng mỗi hộp", "value": "30" },
       { "label": "Setria® L-Glutathione", "value": "500 mg" }
     ],
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "liposomal-glutathione-60-vien",
@@ -1647,9 +1929,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 89,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "hop-dung-vitamin-wheyshop",
+        "name": "Hộp đựng Vitamin Wheyshop",
+        "type": "tang_qua",
+        "value": 150000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1657,6 +1948,7 @@
         "label": "60 viên",
         "price": 1950000,
         "sku": "LIPOSOMAL-GL-1",
+        "vipPrice": 1850000,
         "compareAtPrice": 2550000,
         "servings": 30
       }
@@ -1669,7 +1961,7 @@
     ],
     "ratingAvg": 5.0,
     "ratingCount": 36,
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "webber-milk-thistle-150mg-240v",
@@ -1683,9 +1975,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 60,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "hop-dung-vitamin-wheyshop",
+        "name": "Hộp đựng Vitamin Wheyshop",
+        "type": "tang_qua",
+        "value": 150000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1693,6 +1994,7 @@
         "label": "240 viên",
         "price": 660000,
         "sku": "WEBBER-MILK--1",
+        "vipPrice": 630000,
         "compareAtPrice": 790000,
         "servings": 240
       }
@@ -1708,7 +2010,7 @@
     ],
     "ratingAvg": 5.0,
     "ratingCount": 33,
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "doctor-s-best-high-absorption-magnesium-120-vien",
@@ -1727,9 +2029,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1250,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1744,6 +2055,7 @@
         "label": "240 viên",
         "price": 790000,
         "sku": "DOCTOR-S-BES-2",
+        "vipPrice": 770000,
         "compareAtPrice": 1150000,
         "servings": 60
       }
@@ -1775,9 +2087,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1186,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -1785,6 +2099,7 @@
         "label": "60 viên",
         "price": 600000,
         "sku": "SR-VITAMIN-D-1",
+        "vipPrice": 570000,
         "compareAtPrice": 1350000
       },
       {
@@ -1792,6 +2107,7 @@
         "label": "160 viên",
         "price": 1050000,
         "sku": "SR-VITAMIN-D-2",
+        "vipPrice": 1020000,
         "compareAtPrice": 1350000,
         "servings": 60
       }
@@ -1822,9 +2138,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 268,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1832,6 +2157,7 @@
         "label": "120 viên",
         "price": 450000,
         "sku": "DOCTOR-S-BES-1",
+        "vipPrice": 430000,
         "compareAtPrice": 550000,
         "servings": 120
       }
@@ -1861,9 +2187,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 5743,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "hop-dung-vitamin-wheyshop",
+        "name": "Hộp đựng Vitamin Wheyshop",
+        "type": "tang_qua",
+        "value": 150000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1871,6 +2206,7 @@
         "label": "60 viên",
         "price": 320000,
         "sku": "WEBBER-NATUR-1",
+        "vipPrice": 300000,
         "compareAtPrice": 750000
       },
       {
@@ -1878,6 +2214,7 @@
         "label": "120 viên",
         "price": 535000,
         "sku": "WEBBER-NATUR-2",
+        "vipPrice": 499000,
         "compareAtPrice": 750000,
         "servings": 60
       }
@@ -1893,7 +2230,7 @@
     ],
     "ratingAvg": 5.0,
     "ratingCount": 3,
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "now-magnesium-citrate-120-vien",
@@ -1910,9 +2247,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 112,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -1920,6 +2266,7 @@
         "label": "120 viên",
         "price": 550000,
         "sku": "NOW-MAGNESIU-1",
+        "vipPrice": 530000,
         "compareAtPrice": 750000,
         "servings": 40
       }
@@ -1952,9 +2299,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 3450,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -1962,6 +2311,7 @@
         "label": "90 viên",
         "price": 800000,
         "sku": "SR-TRIPLE-ST-1",
+        "vipPrice": 770000,
         "compareAtPrice": 1500000
       },
       {
@@ -1969,6 +2319,7 @@
         "label": "150 viên",
         "price": 1050000,
         "sku": "SR-TRIPLE-ST-2",
+        "vipPrice": 1030000,
         "compareAtPrice": 1500000,
         "servings": 90
       }
@@ -2003,9 +2354,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": ["Chocolate"],
     "freeShipping": true,
     "soldCount": 215,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Vanilla"],
     "sizes": [
       {
@@ -2013,6 +2373,7 @@
         "label": "20 Servings",
         "price": 1150000,
         "sku": "ORGAIN-ORGAN-1",
+        "vipPrice": 1120000,
         "compareAtPrice": 1500000,
         "servings": 20
       }
@@ -2031,7 +2392,7 @@
     "ratingAvg": 5.0,
     "ratingCount": 117,
     "proteinPerServing": "21g protein mỗi muỗng",
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "webber-naturals-glucosamine-chondroitin-msm-120-vien",
@@ -2049,9 +2410,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 133,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "hop-dung-vitamin-wheyshop",
+        "name": "Hộp đựng Vitamin Wheyshop",
+        "type": "tang_qua",
+        "value": 150000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -2059,6 +2429,7 @@
         "label": "120 viên",
         "price": 799000,
         "sku": "WEBBER-NATUR-1",
+        "vipPrice": 750000,
         "compareAtPrice": 950000,
         "servings": 120
       }
@@ -2076,7 +2447,7 @@
     ],
     "ratingAvg": 5.0,
     "ratingCount": 83,
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "webber-naturals-triple-strength-omega-3-900mg-80-vien",
@@ -2095,9 +2466,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 4788,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "hop-dung-vitamin-wheyshop",
+        "name": "Hộp đựng Vitamin Wheyshop",
+        "type": "tang_qua",
+        "value": 150000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -2105,6 +2485,7 @@
         "label": "80 viên",
         "price": 825000,
         "sku": "WEBBER-NATUR-1",
+        "vipPrice": 775000,
         "compareAtPrice": 1150000
       },
       {
@@ -2112,6 +2493,7 @@
         "label": "120 viên",
         "price": 1090000,
         "sku": "WEBBER-NATUR-2",
+        "vipPrice": 1020000,
         "compareAtPrice": 1150000,
         "servings": 80
       }
@@ -2130,7 +2512,7 @@
     ],
     "ratingAvg": 5.0,
     "ratingCount": 114,
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "ostrovit-omega-3-90-vien",
@@ -2146,9 +2528,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 388,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2156,6 +2540,7 @@
         "label": "90 viên",
         "price": 290000,
         "sku": "OSTROVIT-OME-1",
+        "vipPrice": 270000,
         "compareAtPrice": 690000
       },
       {
@@ -2163,6 +2548,7 @@
         "label": "180 viên",
         "price": 490000,
         "sku": "OSTROVIT-OME-2",
+        "vipPrice": 470000,
         "compareAtPrice": 690000,
         "servings": 90
       }
@@ -2193,9 +2579,24 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1062,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      },
+      {
+        "id": "hop-dung-vitamin-wheyshop",
+        "name": "Hộp đựng Vitamin Wheyshop",
+        "type": "tang_qua",
+        "value": 150000
+      }
+    ],
     "flavors": [
       "SÔ CÔ LA BẠC HÀ",
       "SÔ CÔ LA HẠT PHỈ",
@@ -2208,6 +2609,7 @@
         "label": "1.8 kg",
         "price": 2190000,
         "sku": "BIOX-POWER-W-1",
+        "vipPrice": 2150000,
         "compareAtPrice": 2550000,
         "servings": 52
       }
@@ -2243,9 +2645,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 200,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2253,6 +2657,7 @@
         "label": "100 viên",
         "price": 680000,
         "sku": "BIOTECHUSA-O-1",
+        "vipPrice": 650000,
         "compareAtPrice": 800000,
         "servings": 100
       }
@@ -2286,9 +2691,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 351,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2296,6 +2703,7 @@
         "label": "100 viên",
         "price": 450000,
         "sku": "BIOTECH-CALC-1",
+        "vipPrice": 430000,
         "compareAtPrice": 550000,
         "servings": 50
       }
@@ -2328,9 +2736,11 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 308,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2338,6 +2748,7 @@
         "label": "90 viên",
         "price": 550000,
         "sku": "NUTREX-VITAD-1",
+        "vipPrice": 530000,
         "compareAtPrice": 750000,
         "servings": 30
       }
@@ -2372,9 +2783,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 403,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Blueberry Lemonade", "Miami Vice", "Fruit Punch"],
     "sizes": [
       {
@@ -2382,6 +2802,7 @@
         "label": "22 servings",
         "price": 950000,
         "sku": "NUTREX-OUTLI-1",
+        "vipPrice": 920000,
         "compareAtPrice": 1190000,
         "servings": 22
       }
@@ -2414,9 +2835,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 223,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2424,6 +2847,7 @@
         "label": "90 viên",
         "price": 750000,
         "sku": "BIOTECH-TRIB-1",
+        "vipPrice": 720000,
         "compareAtPrice": 850000,
         "servings": 90
       }
@@ -2452,9 +2876,24 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1186,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      },
+      {
+        "id": "hop-dung-vitamin-wheyshop",
+        "name": "Hộp đựng Vitamin Wheyshop",
+        "type": "tang_qua",
+        "value": 150000
+      }
+    ],
     "flavors": [
       "SÔ CÔ LA BƠ ĐẬU PHỘNG",
       "SÔ CÔ LA CARAMEL FUDGE",
@@ -2467,6 +2906,7 @@
         "label": "1.8 kg",
         "price": 2990000,
         "sku": "BIOX-WHEY-IS-1",
+        "vipPrice": 2950000,
         "compareAtPrice": 3550000,
         "servings": 52
       }
@@ -2499,9 +2939,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 322,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -2509,6 +2958,7 @@
         "label": "60 servings",
         "price": 500000,
         "sku": "NUTREX-CREAT-1",
+        "vipPrice": 480000,
         "compareAtPrice": 650000,
         "servings": 60
       }
@@ -2537,9 +2987,17 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [
+      "Chocolate",
+      "No Flavour",
+      "Banana",
+      "Raspberry",
+      "Coconut"
+    ],
     "freeShipping": true,
     "soldCount": 377,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Strawberry", "Tiramisu"],
     "sizes": [
       {
@@ -2547,6 +3005,7 @@
         "label": "2.27kg",
         "price": 550000,
         "sku": "OSTROVIT-INS-1",
+        "vipPrice": 520000,
         "compareAtPrice": 850000,
         "servings": 45
       }
@@ -2577,9 +3036,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 380,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [
       "Iced Mocha Cappuccino",
       "Vanilla Milkshake",
@@ -2592,6 +3060,7 @@
         "label": "1.81kg",
         "price": 3100000,
         "sku": "PVL-ISO-GOLD-1",
+        "vipPrice": 3000000,
         "compareAtPrice": 3550000,
         "servings": 53
       }
@@ -2624,9 +3093,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 487,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2634,6 +3105,7 @@
         "label": "90 viên",
         "price": 250000,
         "sku": "OSTROVIT-VIT-1",
+        "vipPrice": 230000,
         "compareAtPrice": 350000,
         "servings": 45
       }
@@ -2667,9 +3139,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 325,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -2677,6 +3158,7 @@
         "label": "Icy Blue Storm",
         "price": 630000,
         "sku": "PVL-EAA-BCAA-1",
+        "vipPrice": 610000,
         "compareAtPrice": 790000,
         "servings": 30
       },
@@ -2685,6 +3167,7 @@
         "label": "Orange",
         "price": 630000,
         "sku": "PVL-EAA-BCAA-2",
+        "vipPrice": 610000,
         "compareAtPrice": 790000,
         "servings": 30
       },
@@ -2693,6 +3176,7 @@
         "label": "Sweet Ice Tea",
         "price": 630000,
         "sku": "PVL-EAA-BCAA-3",
+        "vipPrice": 610000,
         "compareAtPrice": 790000,
         "servings": 30
       },
@@ -2701,6 +3185,7 @@
         "label": "Tropical Punch",
         "price": 630000,
         "sku": "PVL-EAA-BCAA-4",
+        "vipPrice": 610000,
         "compareAtPrice": 790000,
         "servings": 30
       }
@@ -2744,9 +3229,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 410,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2754,6 +3241,7 @@
         "label": "90 viên",
         "price": 550000,
         "sku": "BIOTECH-CA-D-1",
+        "vipPrice": 530000,
         "compareAtPrice": 650000,
         "servings": 30
       }
@@ -2787,9 +3275,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": ["90 viên"],
     "freeShipping": true,
     "soldCount": 1062,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2797,6 +3287,7 @@
         "label": "180 viên",
         "price": 890000,
         "sku": "NOW-OMEGA-3--1",
+        "vipPrice": 870000,
         "compareAtPrice": 1300000,
         "servings": 90
       }
@@ -2827,9 +3318,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 423,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -2837,6 +3337,7 @@
         "label": "90 viên",
         "price": 620000,
         "sku": "NOW-ZMA-90-V-1",
+        "vipPrice": 590000,
         "compareAtPrice": 790000,
         "servings": 30
       }
@@ -2868,9 +3369,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 192,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2899,9 +3402,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 396,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2945,9 +3450,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 270,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -2976,9 +3483,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 233,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3028,9 +3537,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 189,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3074,9 +3585,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 1250,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3104,9 +3617,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 280,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3151,9 +3666,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 2440,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3161,6 +3678,7 @@
         "label": "100 viên",
         "price": 220000,
         "sku": "NOW-ZINC-50M-1",
+        "vipPrice": 200000,
         "compareAtPrice": 650000
       },
       {
@@ -3168,6 +3686,7 @@
         "label": "250 viên",
         "price": 400000,
         "sku": "NOW-ZINC-50M-2",
+        "vipPrice": 380000,
         "compareAtPrice": 650000,
         "servings": 100
       }
@@ -3198,9 +3717,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": ["Black", "Green"],
     "freeShipping": false,
     "soldCount": 133,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3228,9 +3749,19 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [
+      "Apple",
+      "Cherry",
+      "Cola",
+      "Lemon",
+      "Orange",
+      "Watermelon",
+      "Pinapple"
+    ],
     "freeShipping": true,
     "soldCount": 670,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Mango", "No Flavour"],
     "sizes": [
       {
@@ -3238,6 +3769,7 @@
         "label": "300g",
         "price": 440000,
         "sku": "OSTROVIT-CRE-1",
+        "vipPrice": 420000,
         "compareAtPrice": 550000,
         "servings": 120
       }
@@ -3270,9 +3802,19 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [
+      "Apple",
+      "Lemon",
+      "Miami Vibes",
+      "Cherry",
+      "Watermelon",
+      "Cola",
+      "Orange"
+    ],
     "freeShipping": true,
     "soldCount": 1879,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Mango", "No flavour"],
     "sizes": [
       {
@@ -3280,6 +3822,7 @@
         "label": "500g",
         "price": 640000,
         "sku": "OSTROVIT-CRE-1",
+        "vipPrice": 610000,
         "compareAtPrice": 850000,
         "servings": 166
       }
@@ -3310,9 +3853,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1166,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3320,6 +3865,7 @@
         "label": "90 viên",
         "price": 550000,
         "sku": "OSTROVIT-OME-1",
+        "vipPrice": 530000,
         "compareAtPrice": 1190000
       },
       {
@@ -3327,6 +3873,7 @@
         "label": "180 viên",
         "price": 950000,
         "sku": "OSTROVIT-OME-2",
+        "vipPrice": 920000,
         "compareAtPrice": 1190000,
         "servings": 90
       }
@@ -3356,9 +3903,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 209,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3387,9 +3936,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 641,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3422,9 +3973,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 2355,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Apple Pear",
       "Blood Orange",
@@ -3443,6 +3996,7 @@
         "label": "30 servings",
         "price": 710000,
         "sku": "NUTREX-EAA-H-1",
+        "vipPrice": 699000,
         "compareAtPrice": 950000,
         "servings": 30
       }
@@ -3475,9 +4029,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 513,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3485,6 +4041,7 @@
         "label": "90 viên",
         "price": 500000,
         "sku": "OSTROVIT-AST-1",
+        "vipPrice": 480000,
         "compareAtPrice": 600000,
         "servings": 90
       }
@@ -3511,9 +4068,18 @@
     "images": ["https://bizweb.dktcdn.net/100/517/390/products/sp-now41.jpg"],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 484,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -3521,6 +4087,7 @@
         "label": "120 viên",
         "price": 370000,
         "sku": "NOW-VITAMIN--1",
+        "vipPrice": 350000,
         "compareAtPrice": 450000,
         "servings": 120
       }
@@ -3546,9 +4113,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 175,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       { "id": "s1", "label": "170ml", "price": 50000, "sku": "BINH-NUOC-CH-1" }
@@ -3568,9 +4137,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3596,9 +4167,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 539,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3606,6 +4179,7 @@
         "label": "90 viên",
         "price": 350000,
         "sku": "OSTROVIT-VIT-1",
+        "vipPrice": 330000,
         "compareAtPrice": 450000,
         "servings": 45
       }
@@ -3635,9 +4209,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [
+      "M / Mặc định / Mặc định",
+      "M / Coral / Mặc định",
+      "Peach / Mặc định / Mặc định",
+      "L / Merlot / Mặc định",
+      "S / Black / Mặc định",
+      "S / Coral / Mặc định"
+    ],
     "freeShipping": false,
     "soldCount": 126,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3680,9 +4263,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 276,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3690,6 +4275,7 @@
         "label": "Mặc định",
         "price": 99000,
         "sku": "DAY-KEO-LUNG-1",
+        "vipPrice": 80000,
         "compareAtPrice": 250000
       }
     ],
@@ -3711,9 +4297,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1464,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3721,6 +4309,7 @@
         "label": "90 viên",
         "price": 250000,
         "sku": "OSTROVIT-VIT-1",
+        "vipPrice": 230000,
         "compareAtPrice": 450000,
         "servings": 45
       }
@@ -3754,9 +4343,18 @@
     ],
     "status": "mixed",
     "preorderFlavors": ["Bubble Gum Crush", "Drumstick", "Lemon Refresher"],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 895,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Bubble Gum Crush", "Energy", "Drumstick", "Lemon Refresher"],
     "sizes": [
       {
@@ -3764,6 +4362,7 @@
         "label": "30 servings",
         "price": 990000,
         "sku": "ABE-PRE-WORK-1",
+        "vipPrice": 950000,
         "compareAtPrice": 1150000,
         "servings": 30
       }
@@ -3784,7 +4383,7 @@
     ],
     "ratingAvg": 4.9,
     "ratingCount": 73,
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "mutant-eaa-geaar-30-lan-dung",
@@ -3803,9 +4402,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1161,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -3813,6 +4421,7 @@
         "label": "Blue Rasberry",
         "price": 750000,
         "sku": "MUTANT-EAA-G-1",
+        "vipPrice": 730000,
         "compareAtPrice": 890000,
         "servings": 30
       },
@@ -3821,6 +4430,7 @@
         "label": "Fruit Punch",
         "price": 750000,
         "sku": "MUTANT-EAA-G-2",
+        "vipPrice": 730000,
         "compareAtPrice": 890000,
         "servings": 30
       },
@@ -3829,6 +4439,7 @@
         "label": "Peach Mango",
         "price": 750000,
         "sku": "MUTANT-EAA-G-3",
+        "vipPrice": 730000,
         "compareAtPrice": 890000,
         "servings": 30
       },
@@ -3837,6 +4448,7 @@
         "label": "Rocket pop",
         "price": 750000,
         "sku": "MUTANT-EAA-G-4",
+        "vipPrice": 730000,
         "compareAtPrice": 890000,
         "servings": 30
       },
@@ -3845,6 +4457,7 @@
         "label": "Tiger Blood",
         "price": 750000,
         "sku": "MUTANT-EAA-G-5",
+        "vipPrice": 730000,
         "compareAtPrice": 890000,
         "servings": 30
       },
@@ -3853,6 +4466,7 @@
         "label": "Tropical",
         "price": 750000,
         "sku": "MUTANT-EAA-G-6",
+        "vipPrice": 730000,
         "compareAtPrice": 890000,
         "servings": 30
       },
@@ -3861,6 +4475,7 @@
         "label": "Sweet iced tea",
         "price": 750000,
         "sku": "MUTANT-EAA-G-7",
+        "vipPrice": 730000,
         "compareAtPrice": 890000,
         "servings": 30
       },
@@ -3869,6 +4484,7 @@
         "label": "Orange rush",
         "price": 750000,
         "sku": "MUTANT-EAA-G-8",
+        "vipPrice": 730000,
         "compareAtPrice": 890000,
         "servings": 30
       }
@@ -3903,9 +4519,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1161,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -3913,6 +4531,7 @@
         "label": "90 viên",
         "price": 420000,
         "sku": "OSTROVIT-GLU-1",
+        "vipPrice": 400000,
         "compareAtPrice": 550000,
         "servings": 45
       }
@@ -3944,9 +4563,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 294,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -3954,6 +4582,7 @@
         "label": "100 viên",
         "price": 690000,
         "sku": "HYDROXYCUT-E-1",
+        "vipPrice": 670000,
         "compareAtPrice": 790000,
         "servings": 50
       }
@@ -3998,9 +4627,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1877,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -4008,6 +4646,7 @@
         "label": "60 viên",
         "price": 420000,
         "sku": "MUTANT-MULTI-1",
+        "vipPrice": 400000,
         "compareAtPrice": 650000,
         "servings": 30
       }
@@ -4038,9 +4677,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": ["Original Black"],
     "freeShipping": false,
     "soldCount": 140,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -4068,9 +4709,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 487,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Chocolate", "Strawberry", "Vanilla"],
     "sizes": [
       {
@@ -4078,6 +4728,7 @@
         "label": "2.1kg",
         "price": 2487000,
         "sku": "LEAN-BODY-4--1",
+        "vipPrice": 2430000,
         "compareAtPrice": 2950000,
         "servings": 30
       }
@@ -4115,9 +4766,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 172,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -4125,6 +4778,7 @@
         "label": "600ml",
         "price": 290000,
         "sku": "SMARTSHAKE-R-1",
+        "vipPrice": 260000,
         "compareAtPrice": 350000
       }
     ],
@@ -4145,9 +4799,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 328,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Blue Raspberry", "Peach Mango", "Pineapple"],
     "sizes": [
       {
@@ -4155,6 +4818,7 @@
         "label": "30 servings",
         "price": 720000,
         "sku": "MUTANT-MADNE-1",
+        "vipPrice": 700000,
         "compareAtPrice": 1200000,
         "servings": 30
       }
@@ -4189,9 +4853,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -4199,6 +4865,7 @@
         "label": "120 viên",
         "price": 330000,
         "sku": "NOW-VITAMIN--1",
+        "vipPrice": 300000,
         "compareAtPrice": 490000,
         "servings": 120
       }
@@ -4229,9 +4896,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 181,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -4239,6 +4915,7 @@
         "label": "Chocolate",
         "price": 1950000,
         "sku": "HYPER-MASS-8-1",
+        "vipPrice": 1920000,
         "compareAtPrice": 2000000
       },
       {
@@ -4246,6 +4923,7 @@
         "label": "Strawberry",
         "price": 1950000,
         "sku": "HYPER-MASS-8-2",
+        "vipPrice": 1920000,
         "compareAtPrice": 2000000
       },
       {
@@ -4253,6 +4931,7 @@
         "label": "Vanilla",
         "price": 1950000,
         "sku": "HYPER-MASS-8-3",
+        "vipPrice": 1920000,
         "compareAtPrice": 2000000
       },
       {
@@ -4260,6 +4939,7 @@
         "label": "Caramel Capuchino",
         "price": 1950000,
         "sku": "HYPER-MASS-8-4",
+        "vipPrice": 1920000,
         "compareAtPrice": 2000000,
         "servings": 61
       }
@@ -4278,7 +4958,7 @@
     "ratingAvg": 5.0,
     "ratingCount": 94,
     "proteinPerServing": "20g protein mỗi muỗng",
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "yen-mach-an-lien-innovation-daily-oats-10lbs-4-54kg",
@@ -4293,9 +4973,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 88,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -4344,9 +5026,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 327,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -4354,6 +5045,7 @@
         "label": "200 viên",
         "price": 560000,
         "sku": "NOW-OMEGA-3--1",
+        "vipPrice": 530000,
         "compareAtPrice": 750000,
         "servings": 100
       }
@@ -4389,9 +5081,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1372,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [
       "Chocolate Fudge Brownie",
       "Cookies & Cream",
@@ -4406,6 +5107,7 @@
         "label": "6.8kg",
         "price": 2300000,
         "sku": "MUTANT-MASS--1",
+        "vipPrice": 2250000,
         "compareAtPrice": 2800000,
         "servings": 49
       }
@@ -4424,7 +5126,7 @@
     "ratingAvg": 4.9,
     "ratingCount": 121,
     "proteinPerServing": "28g protein mỗi muỗng",
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "lipo-6-black-ultra-concentrate-133",
@@ -4443,9 +5145,18 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 967,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "dat-truoc-giam-30-000d",
+        "name": "Đặt trước giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": [],
     "sizes": [
       {
@@ -4453,6 +5164,7 @@
         "label": "60 viên",
         "price": 590000,
         "sku": "LIPO-6-BLACK-1",
+        "vipPrice": 570000,
         "compareAtPrice": 850000,
         "servings": 60
       }
@@ -4492,9 +5204,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 3688,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Blue RaspBerry",
       "Fruit Punch",
@@ -4508,6 +5222,7 @@
         "label": "50 servings",
         "price": 890000,
         "sku": "PRE-WORKOUT--1",
+        "vipPrice": 870000,
         "compareAtPrice": 1000000,
         "servings": 50
       }
@@ -4547,9 +5262,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 4115,
-    "hasShakerGift": false,
+    "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Date 05/27", "Strawberry", "Vanilla", "Chocolate"],
     "sizes": [
       {
@@ -4557,6 +5281,7 @@
         "label": "5.4kg",
         "price": 2190000,
         "sku": "MUSCLE-MASS--1",
+        "vipPrice": 2150000,
         "compareAtPrice": 2550000,
         "servings": 16
       }
@@ -4575,7 +5300,7 @@
     "ratingAvg": 5.0,
     "ratingCount": 87,
     "proteinPerServing": "52g protein mỗi muỗng",
-    "perkBadge": "Freeship"
+    "perkBadge": "Tặng bình lắc"
   },
   {
     "slug": "platinum-hydro-whey-3-5lbs-1-59kg",
@@ -4589,9 +5314,18 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 1062,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      }
+    ],
     "flavors": ["Velocity Vanilla", "Turbo Chocolate"],
     "sizes": [
       {
@@ -4599,6 +5333,7 @@
         "label": "1.59kg",
         "price": 2950000,
         "sku": "PLATINUM-HYD-1",
+        "vipPrice": 2800000,
         "compareAtPrice": 3900000,
         "servings": 40
       }
@@ -4636,9 +5371,24 @@
     ],
     "status": "preorder",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 2557,
     "hasShakerGift": true,
+    "gifts": [
+      {
+        "id": "khong-qua-giam-30-000d",
+        "name": "Không quà giảm 30.000đ",
+        "type": "giam_tien",
+        "value": 30000
+      },
+      {
+        "id": "hop-dung-vitamin-wheyshop",
+        "name": "Hộp đựng Vitamin Wheyshop",
+        "type": "tang_qua",
+        "value": 150000
+      }
+    ],
     "flavors": [
       "Cookies & Cream",
       "Delicious Strawberry",
@@ -4655,6 +5405,7 @@
         "label": "2.3kg",
         "price": 2950000,
         "sku": "100-WHEY-GOL-1",
+        "vipPrice": 2850000,
         "compareAtPrice": 3500000,
         "servings": 73
       }
@@ -4688,9 +5439,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": ["Vanilla / Mua lẻ", "Strawberry / Mua lẻ"],
     "freeShipping": true,
     "soldCount": 2291,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Chocolate"],
     "sizes": [
       {
@@ -4744,9 +5497,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Gourmet Chocolate", "Strawberry Ice Cream", "Creamy Vanilla"],
     "sizes": [
       {
@@ -4787,9 +5542,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Brownie Batter", "Cookies & Cream"],
     "sizes": [
       {
@@ -4830,9 +5587,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Strawberry Watermelon"],
     "sizes": [
       {
@@ -4862,9 +5621,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Strawberry Cream",
       "Double Rich Chocolate",
@@ -4897,9 +5658,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Fruity Pebbles",
       "Cocoa Pebbles",
@@ -4934,9 +5697,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Chocolate",
       "Strawberry",
@@ -4971,9 +5736,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5005,9 +5772,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5044,9 +5813,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5076,9 +5847,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Apple",
       "Lemon",
@@ -5120,9 +5893,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Blue RaspBerry",
       "Candy",
@@ -5175,9 +5950,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Apple Pear",
       "Blood Orange",
@@ -5218,9 +5995,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "SÔ CÔ LA BẠC HÀ",
       "SÔ CÔ LA HẠT PHỈ",
@@ -5252,9 +6031,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Chocolate", "Strawberry", "Vanilla"],
     "sizes": [
       {
@@ -5282,9 +6063,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Tres Leches", "Churros"],
     "sizes": [
       {
@@ -5320,9 +6103,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "SÔ CÔ LA BƠ ĐẬU PHỘNG",
       "SÔ CÔ LA CARAMEL FUDGE",
@@ -5358,9 +6143,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Chocolate Peanut Butter", "Cookies and Cream"],
     "sizes": [
       {
@@ -5390,9 +6177,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Date 05/27", "Strawberry", "Vanilla", "Chocolate"],
     "sizes": [
       {
@@ -5421,9 +6210,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Chocolate", "Vanilla"],
     "sizes": [
       {
@@ -5450,9 +6241,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Velocity Vanilla", "Turbo Chocolate"],
     "sizes": [
       {
@@ -5482,9 +6275,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Fruit Blast", "Cookie Crumble"],
     "sizes": [
       {
@@ -5512,9 +6307,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Chocolate", "Chocolate Peanut Butter", "Vanilla"],
     "sizes": [
       {
@@ -5544,9 +6341,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Gourmet Chocolate", "Creamy Vanilla"],
     "sizes": [
       {
@@ -5576,9 +6375,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Gourmet Chocolate", "Gourmet Vanilla"],
     "sizes": [
       {
@@ -5606,9 +6407,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5635,9 +6438,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": false,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5663,9 +6468,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Chocolate Fudge Brownie",
       "Cookies & Cream",
@@ -5699,9 +6506,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [
       "Banana Strawberry Cream",
       "Chocolate Fudge Brownie",
@@ -5735,9 +6544,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5785,9 +6596,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": ["Chocolate", "Vani", "Caramel", "Strawberry"],
     "sizes": [
       {
@@ -5814,9 +6627,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5847,9 +6662,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5880,9 +6697,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5913,9 +6732,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5944,9 +6765,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {
@@ -5984,9 +6807,11 @@
     ],
     "status": "in-stock",
     "preorderFlavors": [],
+    "outOfStockFlavors": [],
     "freeShipping": true,
     "soldCount": 0,
     "hasShakerGift": false,
+    "gifts": [],
     "flavors": [],
     "sizes": [
       {

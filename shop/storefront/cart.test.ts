@@ -42,14 +42,14 @@ describe("storefront formatting and per-serving math", () => {
 });
 
 describe("cart calculations and storage resilience", () => {
-  it("includes free shaker gift by default and applies WSGG30 above 1,000,000 VND", () => {
+  it("includes physical gift when selected and applies WSGG30 above 1,000,000 VND", () => {
     const withWhey = addItemToCart(
       { ...EMPTY_CART, savedCoupon: "WSGG30", appliedCoupon: "WSGG30" },
       {
-        slug: "nutrabio-whey-protein-isolate-5lbs-74-servings",
+        slug: "100-whey-gold-standard-5lbs-2-3kg-13-2x",
         sizeId: "s1",
-        flavor: "Gourmet Chocolate",
-        gift: "shaker",
+        flavor: "Cookies & Cream",
+        gift: "hop-dung-vitamin-wheyshop",
       },
     );
 
@@ -57,11 +57,11 @@ describe("cart calculations and storage resilience", () => {
 
     expect(summary.totalItems).toBe(1);
     expect(summary.shakerGiftCount).toBe(1);
-    expect(summary.subtotal).toBe(3_650_000);
+    expect(summary.subtotal).toBe(2_950_000);
     expect(summary.couponApplied).toBe(true);
     expect(summary.couponSavings).toBe(30_000);
     expect(summary.shippingFee).toBe(0);
-    expect(summary.total).toBe(3_620_000);
+    expect(summary.total).toBe(2_920_000);
   });
 
   it("deducts 30,000 VND per tub when customer declines the shaker gift", () => {
@@ -124,6 +124,58 @@ describe("cart calculations and storage resilience", () => {
 
     expect(readCartState(refusingStore())).toEqual(EMPTY_CART);
     expect(readCartState(memoryStore("{bad json"))).toEqual(EMPTY_CART);
+  });
+
+  it("applies real Dymatize ISO 100 1.34Lbs retail/VIP price and per-qty gift discount", () => {
+    const oneTub = addItemToCart(EMPTY_CART, {
+      slug: "dymatize-iso-100-1-34-lbs-20-servings",
+      sizeId: "s1",
+      flavor: "Fruity Pebbles",
+      gift: "khong-qua-giam-30-000d",
+    });
+    const regularOne = computeCartSummary(oneTub, { isVip: false });
+    expect(regularOne.subtotal).toBe(1_500_000);
+    expect(regularOne.noGiftSavings).toBe(30_000);
+    expect(regularOne.total).toBe(1_470_000);
+
+    const vipOne = computeCartSummary(oneTub, { isVip: true });
+    expect(vipOne.subtotal).toBe(1_430_000);
+    expect(vipOne.noGiftSavings).toBe(30_000);
+    expect(vipOne.total).toBe(1_400_000);
+
+    const twoTubs = setCartItemQuantity(oneTub, oneTub.items[0].key, 2);
+    const regularTwo = computeCartSummary(twoTubs, { isVip: false });
+    expect(regularTwo.noGiftSavings).toBe(60_000);
+    expect(regularTwo.total).toBe(2_940_000);
+  });
+
+  it("enforces single voucher only (WSGG30 vs VIP100) and respects VIP monthly limit", () => {
+    const baseCart = addItemToCart(EMPTY_CART, {
+      slug: "dymatize-iso-100-1-34-lbs-20-servings",
+      sizeId: "s1",
+      flavor: "Fruity Pebbles",
+      gift: "khong-qua-giam-30-000d",
+    });
+    const withWsgg = computeCartSummary(
+      { ...baseCart, appliedCoupon: "WSGG30" },
+      { isVip: true },
+    );
+    expect(withWsgg.appliedCouponCode).toBe("WSGG30");
+    expect(withWsgg.couponSavings).toBe(30_000);
+
+    const withVip = computeCartSummary(
+      { ...baseCart, appliedCoupon: "VIP100" },
+      { isVip: true, vipVoucherUsedThisMonth: false },
+    );
+    expect(withVip.appliedCouponCode).toBe("VIP100");
+    expect(withVip.couponSavings).toBe(100_000);
+
+    const vipAlreadyUsed = computeCartSummary(
+      { ...baseCart, appliedCoupon: "VIP100" },
+      { isVip: true, vipVoucherUsedThisMonth: true },
+    );
+    expect(vipAlreadyUsed.couponApplied).toBe(false);
+    expect(vipAlreadyUsed.couponMessage).toBe("Đã dùng tháng này");
   });
 });
 
