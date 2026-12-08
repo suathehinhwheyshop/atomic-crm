@@ -16,6 +16,7 @@ import {
   SHAKER_GIFT,
   findProduct,
   findSize,
+  isClearanceProduct,
 } from "./catalog";
 import { formatVnd } from "./format";
 import { computeVipPrice } from "./loyalty";
@@ -382,23 +383,28 @@ export function CartPage() {
             </strong>
             <span
               className={`font-bold tabular-nums ${
-                loyalty.isVip && upsellProduct.group !== "clearance"
+                loyalty.isVip && !isClearanceProduct(upsellProduct)
                   ? "vip-price-text"
                   : "text-brand"
               }`}
             >
               {formatVnd(
-                loyalty.isVip && upsellProduct.group !== "clearance"
+                loyalty.isVip && !isClearanceProduct(upsellProduct)
                   ? computeVipPrice(findSize(upsellProduct).price, false)
                   : findSize(upsellProduct).price,
               )}
             </span>{" "}
-            {loyalty.isVip && upsellProduct.group !== "clearance" ? (
+            {loyalty.isVip &&
+            !isClearanceProduct(upsellProduct) &&
+            computeVipPrice(findSize(upsellProduct).price, false) <
+              findSize(upsellProduct).price ? (
               <s className="text-[11px] text-muted tabular-nums">
                 {formatVnd(findSize(upsellProduct).price)}
               </s>
             ) : (
-              findSize(upsellProduct).compareAtPrice !== undefined && (
+              findSize(upsellProduct).compareAtPrice !== undefined &&
+              findSize(upsellProduct).compareAtPrice! >
+                findSize(upsellProduct).price && (
                 <s className="text-[11px] text-muted tabular-nums">
                   {formatVnd(findSize(upsellProduct).compareAtPrice!)}
                 </s>

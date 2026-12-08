@@ -9,7 +9,7 @@ export const shopMessages = {
   backButtonLabel: "Quay lại",
   strip: {
     authentic: "Chính hãng 100%",
-    freeship: "Freeship mọi đơn",
+    freeship: "Miễn phí giao hàng toàn quốc",
     branches: "4 cửa hàng HN · Vinh · ĐN · HCM",
   },
   hero: {
@@ -29,9 +29,9 @@ export const shopMessages = {
     categories: "Danh mục",
     featured: "Bán chạy tại WheyShop",
     seeAll: "Xem tất cả",
-    dealsTitle: "Ưu đãi đang mở",
+    dealsTitle: "Voucher giảm giá",
     dealsSubtitle:
-      "Lưu mã hoặc chọn sản phẩm có nhãn quà tặng để áp dụng tự động.",
+      "Lưu voucher để áp dụng tự động trong giỏ hàng và cộng dồn với Giá VIP.",
   },
   card: {
     quickAdd: "Thêm vào giỏ",
@@ -174,7 +174,7 @@ export const shopMessages = {
     viewCart: "Xem giỏ",
     home: "Trang chủ",
     categories: "Danh mục",
-    assistant: "Trợ lý",
+    assistant: "Tư vấn",
     deals: "Ưu đãi",
     orders: "Đơn hàng",
   },

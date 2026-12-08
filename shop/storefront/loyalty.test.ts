@@ -56,16 +56,17 @@ describe("loyalty check-in rules", () => {
 });
 
 describe("points redemption, earning, and VIP pricing", () => {
-  it("enforces 300k minimum order, 10% cap, and 100k ceiling", () => {
-    expect(computeMaxRedeemablePoints(299_000, 50_000)).toBe(0);
-    expect(computeMaxRedeemablePoints(500_000, 80_000)).toBe(50_000);
+  it("enforces 1,000,000 VND minimum order, 10% cap, and 100,000 VND ceiling", () => {
+    expect(computeMaxRedeemablePoints(999_000, 50_000)).toBe(0);
+    expect(computeMaxRedeemablePoints(1_000_000, 80_000)).toBe(80_000);
     expect(computeMaxRedeemablePoints(2_000_000, 150_000)).toBe(100_000);
     expect(computeMaxRedeemablePoints(2_000_000, 42_000)).toBe(42_000);
     expect(computeEarnedPoints(2_150_000)).toBe(21_500);
   });
 
-  it("applies VIP discount only on regular items and never on clearance items", () => {
+  it("applies VIP discount only on regular items and never exceeds regular price", () => {
     expect(computeVipPrice(2_000_000, false)).toBe(1_900_000);
+    expect(computeVipPrice(99_000, false)).toBe(94_000);
     expect(computeVipPrice(680_000, true)).toBe(680_000);
   });
 

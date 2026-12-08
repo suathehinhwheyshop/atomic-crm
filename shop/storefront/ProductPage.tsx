@@ -17,6 +17,7 @@ import {
   COUPON_WSGG30,
   SHAKER_GIFT,
   findProduct,
+  isClearanceProduct,
   isFlavorPreorder,
   type GiftOption,
 } from "./catalog";
@@ -83,19 +84,26 @@ export function ProductPage() {
     product.sizes.find((size) => size.id === selectedSizeId) ??
     product.sizes[product.sizes.length - 1];
   const baseSize = product.sizes[0];
-  const isClearance = product.group === "clearance";
-  const showVipPrice = loyalty.isVip && !isClearance;
-  const displayPrice = showVipPrice
-    ? computeVipPrice(activeSize.price, isClearance)
-    : activeSize.price;
-  const strikePrice = showVipPrice
+  const isClearance = isClearanceProduct(product);
+  const vipUnitPrice = computeVipPrice(activeSize.price, isClearance);
+  const showVipPrice =
+    loyalty.isVip && !isClearance && vipUnitPrice < activeSize.price;
+  const displayPrice = showVipPrice ? vipUnitPrice : activeSize.price;
+  const rawStrikePrice = showVipPrice
     ? activeSize.price
     : activeSize.compareAtPrice;
+  const strikePrice =
+    rawStrikePrice !== undefined && rawStrikePrice > displayPrice
+      ? rawStrikePrice
+      : undefined;
   const vipSaved = Math.max(0, activeSize.price - displayPrice);
   const estEarn = isClearance ? 0 : computeEarnedPoints(displayPrice);
   const offPct = discountPercent(
     displayPrice,
-    activeSize.compareAtPrice ?? (showVipPrice ? activeSize.price : undefined),
+    activeSize.compareAtPrice !== undefined &&
+      activeSize.compareAtPrice > displayPrice
+      ? activeSize.compareAtPrice
+      : strikePrice,
   );
   const perServing = pricePerServing(displayPrice, activeSize.servings);
   const isCouponSaved = cart.savedCoupon === COUPON_WSGG30.code;

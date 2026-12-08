@@ -1,15 +1,23 @@
 import {
+  ArrowRight,
   CalendarCheck2,
   Check,
   ChevronRight,
+  Coins,
   Crown,
   Wallet,
 } from "lucide-react";
 import { Link } from "react-router";
 
 import { formatVnd } from "./format";
-import { CHECKIN_BUCKET_CAP, CHECKIN_MONTHLY_DAYS_CAP } from "./loyalty";
+import {
+  CHECKIN_BUCKET_CAP,
+  CHECKIN_MONTHLY_DAYS_CAP,
+  REDEEM_MAX_AMOUNT,
+  REDEEM_MIN_ORDER,
+} from "./loyalty";
 import { useLoyalty } from "./useLoyalty";
+import { useShop } from "./useShop";
 
 export function CheckinWidget() {
   const { loyalty, totalBalance, checkinStatus, triggerCheckin } = useLoyalty();
@@ -52,7 +60,7 @@ export function CheckinWidget() {
           <p className="mt-0.5 text-[11.5px] text-muted">
             {isCapped
               ? "Đặt đơn dùng bớt điểm để mở khoá tích +2.000đ/ngày tiếp."
-              : "Tích tối đa 50.000đ/tháng · Trừ thẳng vào đơn từ 300k"}
+              : "Tích tối đa 50.000đ/tháng · Trừ thẳng vào đơn từ 1.000.000đ"}
           </p>
         </div>
 
@@ -149,18 +157,20 @@ export function WalletCard() {
     openVipSheet,
     triggerCheckin,
   } = useLoyalty();
+  const { summary } = useShop();
   const pct = Math.min(
     100,
     Math.round((loyalty.checkinBucket / CHECKIN_BUCKET_CAP) * 100),
   );
+  const hasItemsInCart = summary.totalItems > 0;
 
   return (
     <div className="space-y-3">
       <section className="vip-surface rounded-2xl p-4 text-white">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#f3d794]/90 uppercase">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-wider text-[#ffe08a]/90 uppercase">
             <Wallet className="h-3.5 w-3.5" />
-            {loyalty.isVip ? "WheyShop VIP Wallet" : "Ví điểm WheyShop"}
+            {loyalty.isVip ? "Ví điểm VIP WheyShop" : "Ví điểm WheyShop"}
           </span>
           {loyalty.isVip ? (
             <button
@@ -175,7 +185,7 @@ export function WalletCard() {
             <button
               type="button"
               onClick={openVipSheet}
-              className="inline-flex items-center gap-1 rounded-full border border-[#f3d794]/45 bg-[#f3d794]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#f3d794]"
+              className="inline-flex items-center gap-1 rounded-full border border-[#ffe08a]/45 bg-[#ffe08a]/12 px-2.5 py-0.5 text-[11px] font-bold text-[#ffe08a]"
             >
               <Crown className="h-3 w-3" />
               Kích hoạt VIP ›
@@ -186,24 +196,81 @@ export function WalletCard() {
         <div className="vip-gold-text mt-2 text-[28px] leading-tight font-extrabold tracking-tight tabular-nums">
           {loyalty.isZaloLinked ? formatVnd(totalBalance) : "0đ"}
         </div>
-        <p className="mt-0.5 text-[11px] text-white/70">
-          1 điểm = 1đ · Trừ tối đa 10% (≤ 100k) cho đơn từ 300k
-        </p>
+        <div className="mt-1 space-y-0.5 text-[11px] leading-relaxed text-white/75">
+          <p>1 điểm = 1đ</p>
+          <p>
+            Đổi điểm tối đa 10% (≤ {formatVnd(REDEEM_MAX_AMOUNT)}) cho đơn hàng
+            bất kỳ từ {formatVnd(REDEEM_MIN_ORDER)}
+          </p>
+        </div>
 
         <div className="mt-3.5 grid grid-cols-2 gap-2">
-          <div className="rounded-xl border border-[#f3d794]/20 bg-white/6 px-3 py-2 text-[11px]">
+          <div className="rounded-xl border border-[#ffe08a]/20 bg-white/6 px-3 py-2 text-[11px]">
             <span className="text-white/70">Từ đơn hàng (1%)</span>
             <strong className="mt-0.5 block text-sm text-white tabular-nums">
               {loyalty.isZaloLinked ? formatVnd(loyalty.orderPoints) : "0đ"}
             </strong>
           </div>
-          <div className="rounded-xl border border-[#f3d794]/20 bg-white/6 px-3 py-2 text-[11px]">
+          <div className="rounded-xl border border-[#ffe08a]/20 bg-white/6 px-3 py-2 text-[11px]">
             <span className="text-white/70">Bình điểm danh ({pct}%)</span>
             <strong className="mt-0.5 block text-sm text-white tabular-nums">
               {loyalty.isZaloLinked
-                ? `${formatVnd(loyalty.checkinBucket)} / 50k`
-                : "0đ / 50k"}
+                ? `${formatVnd(loyalty.checkinBucket)} / ${formatVnd(CHECKIN_BUCKET_CAP)}`
+                : `0đ / ${formatVnd(CHECKIN_BUCKET_CAP)}`}
             </strong>
+          </div>
+        </div>
+
+        {/* Direct points redemption action block inside Wallet */}
+        <div className="mt-3 rounded-xl border border-[#ffe08a]/25 bg-black/25 p-3">
+          <div className="flex items-center justify-between gap-2 text-[11.5px]">
+            <span className="inline-flex items-center gap-1.5 font-bold text-[#ffe08a]">
+              <Coins className="h-3.5 w-3.5 shrink-0" />
+              Đổi điểm trừ tiền đơn hàng
+            </span>
+            {loyalty.isZaloLinked && totalBalance > 0 && (
+              <span className="text-[11px] font-semibold text-white/80">
+                Khả dụng: {formatVnd(totalBalance)}
+              </span>
+            )}
+          </div>
+          <p className="mt-1 text-[11px] leading-relaxed text-white/70">
+            {!loyalty.isZaloLinked
+              ? "Liên kết Zalo 1 chạm để tích điểm và dùng điểm trừ thẳng vào đơn hàng."
+              : totalBalance === 0
+                ? "Bấm điểm danh (+2.000đ/ngày) hoặc đặt đơn để có điểm đổi giảm giá ngay."
+                : hasItemsInCart
+                  ? "Bật nút Dùng điểm tại màn Thanh toán để trừ thẳng vào đơn hiện tại."
+                  : "Chọn sản phẩm có tổng đơn từ 1.000.000đ để dùng điểm trừ tối đa 100.000đ."}
+          </p>
+
+          <div className="mt-2.5 flex gap-2">
+            {!loyalty.isZaloLinked ? (
+              <button
+                type="button"
+                onClick={openZaloSheet}
+                className="vip-btn-gold inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold active:opacity-90"
+              >
+                Liên kết Zalo để đổi điểm
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            ) : hasItemsInCart ? (
+              <Link
+                to="/dat-hang"
+                className="vip-btn-gold inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold active:opacity-90"
+              >
+                Dùng điểm ngay ({summary.totalItems} món trong giỏ)
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            ) : (
+              <Link
+                to="/danh-muc"
+                className="vip-btn-gold inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl py-2.5 text-xs font-extrabold active:opacity-90"
+              >
+                Chọn sản phẩm để đổi điểm
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
           </div>
         </div>
       </section>
@@ -229,9 +296,9 @@ export function WalletCard() {
               <button
                 type="button"
                 onClick={triggerCheckin}
-                className="rounded-lg bg-brand px-2.5 py-1 text-[11.5px] font-bold text-white active:opacity-85"
+                className="rounded-lg bg-ink px-2.5 py-1 text-[11.5px] font-bold text-white active:opacity-85"
               >
-                +2k hôm nay
+                +2.000đ hôm nay
               </button>
             ) : checkinStatus === "done" ? (
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-good">
@@ -240,7 +307,7 @@ export function WalletCard() {
               </span>
             ) : (
               <span className="text-[11px] font-semibold text-muted">
-                Chạm trần 50k
+                Chạm trần 50.000đ
               </span>
             )}
           </div>

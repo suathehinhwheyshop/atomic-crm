@@ -49,8 +49,8 @@ export function ShopShell({
       {toast !== null && (
         <div
           role="status"
-          className={`fixed top-12 left-1/2 z-50 w-[min(22rem,92vw)] -translate-x-1/2 rounded-xl px-3.5 py-2.5 text-xs font-semibold text-white shadow-lg ${
-            toast.isVip ? "border border-[#f3d98b] bg-[#5c3d00]" : "bg-ink/95"
+          className={`fixed top-12 left-1/2 z-50 w-[min(22rem,92vw)] -translate-x-1/2 rounded-xl px-3.5 py-2.5 text-xs font-semibold shadow-lg ${
+            toast.isVip ? "vip-strip text-[#ffe08a]" : "bg-ink/95 text-white"
           }`}
         >
           {toast.text}

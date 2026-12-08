@@ -6,6 +6,7 @@ import {
   NO_GIFT_DISCOUNT,
   findProduct,
   findSize,
+  isClearanceProduct,
   type BranchId,
   type GiftOption,
   type Product,
@@ -94,7 +95,7 @@ export const computeCartSummary = (
     const effectiveGift: GiftOption = product.hasShakerGift
       ? item.gift
       : "none";
-    const isClearance = product.group === "clearance";
+    const isClearance = isClearanceProduct(product);
     const unitPrice =
       isVip && !isClearance ? computeVipPrice(size.price, false) : size.price;
     const regularLineTotal = size.price * item.quantity;

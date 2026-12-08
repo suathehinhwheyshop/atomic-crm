@@ -2,7 +2,12 @@ import { ArrowLeft, Coins, Crown, Lock, ShieldCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
 
-import { BRANCHES, COUPON_WSGG30, type BranchId } from "./catalog";
+import {
+  BRANCHES,
+  COUPON_WSGG30,
+  isClearanceProduct,
+  type BranchId,
+} from "./catalog";
 import {
   validateCheckout,
   type CheckoutDraft,
@@ -63,13 +68,13 @@ export function CheckoutPage() {
     return <Navigate to="/gio-hang" replace />;
   }
 
-  const hasClearanceItem = summary.lines.some(
-    (line) => line.product.group === "clearance",
+  const hasClearanceItem = summary.lines.some((line) =>
+    isClearanceProduct(line.product),
   );
   const vipSavings = summary.vipSavings;
   const clearanceSubtotal = summary.lines.reduce(
     (sum, line) =>
-      line.product.group === "clearance" ? sum + line.lineTotal : sum,
+      isClearanceProduct(line.product) ? sum + line.lineTotal : sum,
     0,
   );
   const eligibleAfterPromo = Math.max(0, summary.total - clearanceSubtotal);
@@ -440,7 +445,9 @@ export function CheckoutPage() {
               </div>
               <p className="mt-0.5 text-[11.5px] text-muted">
                 {loyalty.isZaloLinked
-                  ? `Số dư ${formatVnd(totalBalance)} · Tối đa đơn này: ${formatVnd(maxRedeemable)} (≤ 10%, trần 100k)`
+                  ? eligibleAfterPromo < 1_000_000
+                    ? `Số dư ${formatVnd(totalBalance)} · Áp dụng cho đơn hàng từ 1.000.000đ`
+                    : `Số dư ${formatVnd(totalBalance)} · Tối đa đơn này: ${formatVnd(maxRedeemable)} (tối đa 10%, ≤ 100.000đ)`
                   : "Đăng nhập Zalo 1 chạm để kiểm tra và dùng điểm"}
               </p>
             </div>

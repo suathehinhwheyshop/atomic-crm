@@ -117,3 +117,10 @@ Names only. No secret is needed for the storefront at this stage.
 - No invented numbers, links or field names. Reports in Vietnamese, short.
 - Committed files are English-only (`.claude/rules/english-only.md`); the two
   plan documents are Vietnamese on purpose because the owner reads them.
+- **Zalo storefront catalog & loyalty conventions (owner-confirmed 2026-12-08):**
+  - Hide all `[COMBO]` listings (`group === "combo"` or name starting with `[COMBO]`) from the Zalo storefront and remove the Combo category/section everywhere — these are website-only variant clones.
+  - Clearance items (`thanh_ly` section / `group === "clearance"`) never receive VIP pricing, points earning, or points redemption.
+  - Points rules (never abbreviate amounts such as `50k`/`100k` in the wallet UI; always format full VND like `50.000đ`, `100.000đ`, `1.000.000đ`):
+    - `1 point = 1đ`
+    - Daily check-in: `+2.000đ/day`, capped at `50.000đ/month` (25 days) and unspent check-in bucket `<= 50.000đ`.
+    - Redemption: up to `10%` (`<= 100.000đ`) on any eligible order from `1.000.000đ`.

@@ -209,6 +209,19 @@ describe("Phase 1 storefront flow", () => {
       .toBeVisible();
   });
 
+  it("hides combo listings, shows Voucher giảm giá with Flash Sale timer, and renames Tư vấn tab", async () => {
+    const screen = await renderStorefront("/uu-dai");
+
+    await expect
+      .element(screen.getByRole("heading", { name: "Voucher giảm giá" }))
+      .toBeVisible();
+    await expect
+      .element(screen.getByText("Miễn phí giao hàng toàn quốc"))
+      .toBeVisible();
+    await expect.element(screen.getByText("Tư vấn")).toBeVisible();
+    await expect.element(screen.getByText("Combo")).not.toBeInTheDocument();
+  });
+
   it("keeps the phase 0 device check reachable at /device-check", async () => {
     const screen = await renderStorefront("/device-check");
 

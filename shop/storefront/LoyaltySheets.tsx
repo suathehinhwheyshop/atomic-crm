@@ -113,8 +113,8 @@ export function LoyaltySheets() {
               <p className="mt-2 text-[11.5px] leading-relaxed text-white/75">
                 Nhập SĐT đã mua tại WheyShop để mở khóa{" "}
                 <strong className="vip-gold-text">Giá VIP</strong> toàn bộ sản
-                phẩm chính — cộng dồn freeship, bỏ quà -30k, mã WSGG30 và
-                tích/đổi điểm.
+                phẩm chính — cộng dồn miễn phí giao hàng, bỏ quà -30.000đ, mã
+                WSGG30 và tích/đổi điểm.
               </p>
             </div>
 

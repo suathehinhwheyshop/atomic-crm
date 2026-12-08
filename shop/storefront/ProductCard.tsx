@@ -1,7 +1,7 @@
 import { Plus, Star } from "lucide-react";
 import { Link } from "react-router";
 
-import { findSize, type Product } from "./catalog";
+import { findSize, isClearanceProduct, type Product } from "./catalog";
 import { discountPercent, formatVnd, pricePerServing } from "./format";
 import { computeVipPrice } from "./loyalty";
 import { shopMessages } from "./messages";
@@ -18,18 +18,24 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
   const { addItem } = useShop();
   const { loyalty } = useLoyalty();
   const defaultSize = findSize(product);
-  const isClearance = product.group === "clearance";
-  const showVipPrice = loyalty.isVip && !isClearance;
-  const displayPrice = showVipPrice
-    ? computeVipPrice(defaultSize.price, isClearance)
-    : defaultSize.price;
-  const strikePrice = showVipPrice
+  const isClearance = isClearanceProduct(product);
+  const vipUnitPrice = computeVipPrice(defaultSize.price, isClearance);
+  const showVipPrice =
+    loyalty.isVip && !isClearance && vipUnitPrice < defaultSize.price;
+  const displayPrice = showVipPrice ? vipUnitPrice : defaultSize.price;
+  const rawStrikePrice = showVipPrice
     ? defaultSize.price
     : defaultSize.compareAtPrice;
+  const strikePrice =
+    rawStrikePrice !== undefined && rawStrikePrice > displayPrice
+      ? rawStrikePrice
+      : undefined;
   const offPct = discountPercent(
     displayPrice,
-    defaultSize.compareAtPrice ??
-      (showVipPrice ? defaultSize.price : undefined),
+    defaultSize.compareAtPrice !== undefined &&
+      defaultSize.compareAtPrice > displayPrice
+      ? defaultSize.compareAtPrice
+      : strikePrice,
   );
   const perServing = pricePerServing(displayPrice, defaultSize.servings);
   const isPreorder = product.status === "preorder";

@@ -74,6 +74,11 @@ Unlike `ops/` and `prototype/`, the storefront uses `shop/` as its Vite root
   together with the feature that needs it.
 - Keep `Intl` formatters out of code that runs on page load: building the first one
   takes tens of milliseconds on a slow phone.
+- Hide all `[COMBO]` products (`group === "combo"` or `[COMBO]` prefix) from the Zalo
+  storefront and omit Combo categories/sections (these are website-only variant clones).
+- Loyalty & wallet rules: `1 point = 1đ`; redeem up to `10%` (`<= 100.000đ`) on any
+  eligible order from `1.000.000đ`; always display full VND figures (`50.000đ`,
+  `100.000đ`, `1.000.000đ`) rather than abbreviations like `50k`/`100k` in the wallet.
 
 ## Hosting: Cloudflare Pages
 

@@ -6,7 +6,7 @@ export const CHECKIN_DAILY_REWARD = 2_000;
 export const CHECKIN_BUCKET_CAP = 50_000;
 export const CHECKIN_MONTHLY_DAYS_CAP = 25;
 export const ORDER_EARN_RATE = 0.01;
-export const REDEEM_MIN_ORDER = 300_000;
+export const REDEEM_MIN_ORDER = 1_000_000;
 export const REDEEM_MAX_RATE = 0.1;
 export const REDEEM_MAX_AMOUNT = 100_000;
 
@@ -18,8 +18,11 @@ export const computeVipPrice = (
   isClearance: boolean,
 ): number => {
   if (isClearance || regularPrice <= 0) return regularPrice;
-  const discounted = regularPrice * (1 - PREVIEW_VIP_DISCOUNT_RATE);
-  return Math.max(10_000, Math.round(discounted / 10_000) * 10_000);
+  const step = regularPrice >= 200_000 ? 10_000 : 1_000;
+  const discounted =
+    Math.floor((regularPrice * (1 - PREVIEW_VIP_DISCOUNT_RATE)) / step) * step;
+  if (discounted <= 0 || discounted >= regularPrice) return regularPrice;
+  return discounted;
 };
 
 export const computeMaxRedeemablePoints = (

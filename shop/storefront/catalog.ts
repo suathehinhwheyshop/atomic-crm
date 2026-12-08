@@ -148,13 +148,20 @@ const ARTWORK_BY_CATEGORY: Record<Exclude<CategoryId, "all">, ArtworkKind> = {
   combo: "whey-tub",
 };
 
-export const PRODUCTS: readonly Product[] = (
-  rawCatalog as RawCatalogItem[]
-).map((item) => ({
-  ...item,
-  artwork: ARTWORK_BY_CATEGORY[item.category],
-  accentColor: "#fa4f26",
-}));
+// Hide cloned [COMBO] website variant listings on Zalo storefront per owner policy.
+const isComboListing = (
+  item: Pick<RawCatalogItem, "group" | "name">,
+): boolean =>
+  item.group === "combo" ||
+  item.name.trim().toUpperCase().startsWith("[COMBO]");
+
+export const PRODUCTS: readonly Product[] = (rawCatalog as RawCatalogItem[])
+  .filter((item) => !isComboListing(item))
+  .map((item) => ({
+    ...item,
+    artwork: ARTWORK_BY_CATEGORY[item.category],
+    accentColor: "#fa4f26",
+  }));
 
 const PRODUCT_BY_SLUG = new Map<string, Product>(
   PRODUCTS.map((product) => [product.slug, product]),
@@ -214,26 +221,56 @@ export interface HomepageConfig {
 
 export const HOMEPAGE_DATA = rawHomepage as HomepageConfig;
 
+const CLEARANCE_SLUGS = new Set<string>(HOMEPAGE_DATA.sections.thanh_ly.ids);
+
+export const isClearanceProduct = (product: Product): boolean =>
+  product.group === "clearance" || CLEARANCE_SLUGS.has(product.slug);
+
 export const HOME_SECTION_ORDER: readonly HomeSectionKey[] = [
   "flash_sale",
   "ban_chay",
   "dat_truoc",
   "moi_ve",
   "sap_ve",
-  "combo",
   "thanh_ly",
 ];
 
 export const MAIN_PRODUCTS_COUNT = PRODUCTS.filter(
-  (product) => product.group === "main",
+  (product) => !isClearanceProduct(product),
 ).length;
 
 export const DEALS_SECTION_ORDER: readonly HomeSectionKey[] = [
   "flash_sale",
   "dat_truoc",
-  "combo",
   "thanh_ly",
 ];
+
+export const POPULAR_SEARCH_TERMS: readonly string[] = [
+  "Whey Isolate",
+  "Creatine",
+  "Omega-3",
+  "Vitamin D3 K2",
+  "Pre-Workout",
+  "Sữa tăng cân",
+];
+
+const CATEGORY_LABEL_BY_ID = new Map<CategoryId, string>(
+  CATEGORIES.map((cat) => [cat.id, cat.label]),
+);
+
+export const matchesProductQuery = (
+  product: Product,
+  rawQuery: string,
+): boolean => {
+  const normalized = normalizeSearchText(rawQuery);
+  if (normalized === "") return true;
+  const tokens = normalized.split(/\s+/).filter((token) => token.length > 0);
+  const categoryLabel = CATEGORY_LABEL_BY_ID.get(product.category) ?? "";
+  const haystack = normalizeSearchText(
+    `${product.name} ${product.brand} ${categoryLabel} ${product.summary}`,
+  );
+  return tokens.every((token) => haystack.includes(token));
+};
 
 export const CART_UPSELL_SLUG = "now-omega-3-90-vien";
 

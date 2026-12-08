@@ -3,7 +3,6 @@ import {
   ChevronRight,
   Clock,
   LayoutGrid,
-  Package,
   Search,
   ShoppingBag,
   Sparkles,
@@ -19,9 +18,11 @@ import {
   HOMEPAGE_DATA,
   HOME_SECTION_ORDER,
   MAIN_PRODUCTS_COUNT,
+  POPULAR_SEARCH_TERMS,
   PRODUCTS,
   findSize,
-  normalizeSearchText,
+  isClearanceProduct,
+  matchesProductQuery,
   productsByIds,
   type CategoryId,
   type HomeSectionKey,
@@ -134,7 +135,7 @@ export function CategoryPage() {
   const categoryCounts = useMemo(() => {
     const counts = new Map<CategoryId, number>();
     for (const product of PRODUCTS) {
-      if (product.group !== "main") continue;
+      if (isClearanceProduct(product)) continue;
       counts.set(product.category, (counts.get(product.category) ?? 0) + 1);
     }
     return counts;
@@ -162,11 +163,10 @@ export function CategoryPage() {
 
   const filtered = useMemo(() => {
     if (isDirectoryView) return [];
-    const normalizedQuery = normalizeSearchText(query);
     const baseList: readonly Product[] =
       activeSection !== null
         ? productsByIds(HOMEPAGE_DATA.sections[activeSection].ids)
-        : PRODUCTS.filter((product) => product.group === "main");
+        : PRODUCTS.filter((product) => !isClearanceProduct(product));
 
     const matching = baseList.filter((product) => {
       if (
@@ -177,12 +177,7 @@ export function CategoryPage() {
       ) {
         return false;
       }
-      if (normalizedQuery === "") return true;
-      return (
-        normalizeSearchText(product.name).includes(normalizedQuery) ||
-        normalizeSearchText(product.brand).includes(normalizedQuery) ||
-        normalizeSearchText(product.summary).includes(normalizedQuery)
-      );
+      return matchesProductQuery(product, query);
     });
 
     if (activeSection !== null && sort === "best") {
@@ -192,7 +187,6 @@ export function CategoryPage() {
   }, [isDirectoryView, activeSection, selectedCategory, query, sort]);
 
   const mainCategories = CATEGORIES.filter((cat) => cat.id !== "all");
-  const comboCount = HOMEPAGE_DATA.sections.combo.ids.length;
 
   const activeTitle =
     activeSection !== null
@@ -323,7 +317,24 @@ export function CategoryPage() {
       </header>
 
       {isDirectoryView ? (
-        <div className="space-y-4 px-3.5 pt-3.5 pb-4">
+        <div className="space-y-4 px-3.5 pt-3 pb-4">
+          {/* Quick popular search chips */}
+          <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto">
+            <span className="shrink-0 text-[11px] font-semibold text-muted">
+              Tìm nhanh:
+            </span>
+            {POPULAR_SEARCH_TERMS.map((term) => (
+              <button
+                key={term}
+                type="button"
+                onClick={() => setQuery(term)}
+                className="shrink-0 rounded-full border border-line bg-card px-2.5 py-1 text-[11.5px] font-medium text-ink active:bg-paper"
+              >
+                {term}
+              </button>
+            ))}
+          </div>
+
           {/* 4 Featured Spotlight Categories */}
           <section aria-label="Danh mục nổi bật">
             <div className="mb-2.5 flex items-baseline justify-between">
@@ -420,40 +431,27 @@ export function CategoryPage() {
             </div>
           </section>
 
-          {/* Combo & Browse All shortcuts */}
-          <section className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => handleSelectSection("combo")}
-              className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-card px-3.5 py-3 text-left active:bg-paper"
-            >
-              <span className="min-w-0">
-                <strong className="flex items-center gap-1.5 text-[13px] font-extrabold text-ink">
-                  <Package className="h-4 w-4 shrink-0 text-brand" />
-                  Combo tiết kiệm
-                </strong>
-                <span className="mt-0.5 block text-[11px] text-muted">
-                  {comboCount} bộ sản phẩm
-                </span>
-              </span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-muted" />
-            </button>
-
+          {/* Browse All shortcut (Combo listings are hidden on Zalo shop) */}
+          <section>
             <button
               type="button"
               onClick={() => handleSelectCategory("all")}
-              className="flex items-center justify-between gap-2 rounded-2xl border border-line bg-card px-3.5 py-3 text-left active:bg-paper"
+              className="flex w-full items-center justify-between gap-2 rounded-2xl border border-line bg-card px-4 py-3 text-left shadow-2xs active:bg-paper"
             >
-              <span className="min-w-0">
-                <strong className="flex items-center gap-1.5 text-[13px] font-extrabold text-ink">
-                  <LayoutGrid className="h-4 w-4 shrink-0 text-ink" />
-                  Xem tất cả
-                </strong>
-                <span className="mt-0.5 block text-[11px] text-muted">
-                  {MAIN_PRODUCTS_COUNT} sản phẩm chính
+              <span className="flex items-center gap-2.5">
+                <span className="grid h-9 w-9 place-items-center rounded-xl bg-paper text-ink">
+                  <LayoutGrid className="h-4.5 w-4.5" />
+                </span>
+                <span>
+                  <strong className="block text-[13.5px] font-extrabold text-ink">
+                    Xem tất cả sản phẩm chính
+                  </strong>
+                  <span className="block text-[11px] text-muted">
+                    {MAIN_PRODUCTS_COUNT} sản phẩm chính hãng tại WheyShop
+                  </span>
                 </span>
               </span>
-              <ChevronRight className="h-4 w-4 shrink-0 text-muted" />
+              <ChevronRight className="h-4.5 w-4.5 shrink-0 text-muted" />
             </button>
           </section>
         </div>
