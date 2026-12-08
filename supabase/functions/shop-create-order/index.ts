@@ -1,32 +1,9 @@
-import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import { corsHeaders, OptionsMiddleware } from "../_shared/cors.ts";
-import { supabaseAdmin } from "../_shared/supabaseAdmin.ts";
-
-interface OrderLineInput {
-  title: string;
-  subtitle: string;
-  quantity: number;
-  lineTotal: number;
-  isGift: boolean;
-}
-
-interface CreateOrderPayload {
-  idempotencyKey: string;
-  customerName: string;
-  phone: string;
-  deliveryMode: "shipping" | "pickup";
-  address: string;
-  pickupBranch: string;
-  paymentMethod: "qr" | "cod";
-  note: string;
-  couponCode: string | null;
-  isVip: boolean;
-  subtotal: number;
-  discountTotal: number;
-  pointsUsed: number;
-  total: number;
-  lines: OrderLineInput[];
-}
+const corsHeaders: Record<string, string> = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers":
+    "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
 
 const BRANCH_LABELS: Record<string, string> = {
   hn: "Hà Nội",
@@ -61,17 +38,14 @@ const formatVnd = (amount: number): string =>
     .replace(/\B(?=(\d{3})+(?!\d))/g, ".")}đ`;
 
 const generateOrderCode = (): string => {
-  const now = new Date();
-  const vnNow = new Date(now.getTime() + 7 * 60 * 60 * 1000);
+  const vnNow = new Date(Date.now() + 7 * 60 * 60 * 1000);
   const mm = String(vnNow.getUTCMonth() + 1).padStart(2, "0");
   const dd = String(vnNow.getUTCDate()).padStart(2, "0");
   const rand = String(Math.floor(1000 + Math.random() * 9000));
   return `WS-${mm}${dd}-${rand}`;
 };
 
-const splitCustomerName = (
-  fullName: string,
-): { firstName: string; lastName: string } => {
+const splitCustomerName = (fullName: string) => {
   const parts = fullName.trim().split(/\s+/).filter(Boolean);
   if (parts.length <= 1) {
     return { firstName: parts[0] ?? "Khach", lastName: "" };
@@ -82,98 +56,31 @@ const splitCustomerName = (
   };
 };
 
-const validatePayload = (
-  raw: unknown,
-): { ok: true; data: CreateOrderPayload } | { ok: false; error: string } => {
-  if (!raw || typeof raw !== "object") {
-    return { ok: false, error: "Invalid JSON payload" };
-  }
-  const obj = raw as Record<string, unknown>;
-  const idempotencyKey = String(obj.idempotencyKey ?? "").trim();
-  const customerName = String(obj.customerName ?? "").trim();
-  const phone = normalizeVnPhone(String(obj.phone ?? ""));
-  const deliveryMode = obj.deliveryMode === "pickup" ? "pickup" : "shipping";
-  const address = String(obj.address ?? "").trim();
-  const pickupBranch = String(obj.pickupBranch ?? "hn").trim() || "hn";
-  const paymentMethod = obj.paymentMethod === "cod" ? "cod" : "qr";
-  const note = String(obj.note ?? "")
-    .trim()
-    .slice(0, 500);
-  const couponCode =
-    typeof obj.couponCode === "string" && obj.couponCode.trim()
-      ? obj.couponCode.trim().toUpperCase().slice(0, 32)
-      : null;
-  const isVip = Boolean(obj.isVip);
-
-  if (idempotencyKey.length < 8 || idempotencyKey.length > 128) {
-    return { ok: false, error: "Invalid idempotencyKey" };
-  }
-  if (customerName.length < 2 || customerName.length > 120) {
-    return { ok: false, error: "Invalid customerName" };
-  }
-  if (!/^0\d{9,10}$/.test(phone)) {
-    return { ok: false, error: "Invalid Vietnam phone number" };
-  }
-  if (deliveryMode === "shipping" && address.length < 4) {
-    return { ok: false, error: "Shipping address is required" };
-  }
-  if (
-    !Array.isArray(obj.lines) ||
-    obj.lines.length === 0 ||
-    obj.lines.length > 50
-  ) {
-    return { ok: false, error: "Order must contain 1 to 50 line items" };
-  }
-
-  const lines: OrderLineInput[] = [];
-  for (const item of obj.lines) {
-    if (!item || typeof item !== "object") {
-      return { ok: false, error: "Invalid line item" };
-    }
-    const line = item as Record<string, unknown>;
-    const title = String(line.title ?? "")
-      .trim()
-      .slice(0, 180);
-    const subtitle = String(line.subtitle ?? "")
-      .trim()
-      .slice(0, 120);
-    const quantity = Math.floor(Number(line.quantity ?? 0));
-    const lineTotal = Math.max(0, Math.round(Number(line.lineTotal ?? 0)));
-    const isGift = Boolean(line.isGift);
-    if (!title || quantity < 1 || quantity > 99) {
-      return { ok: false, error: "Invalid line item fields" };
-    }
-    lines.push({ title, subtitle, quantity, lineTotal, isGift });
-  }
-
-  const subtotal = Math.max(0, Math.round(Number(obj.subtotal ?? 0)));
-  const discountTotal = Math.max(0, Math.round(Number(obj.discountTotal ?? 0)));
-  const pointsUsed = Math.max(
-    0,
-    Math.min(100_000, Math.round(Number(obj.pointsUsed ?? 0))),
-  );
-  const total = Math.max(0, Math.round(Number(obj.total ?? 0)));
-
-  return {
-    ok: true,
-    data: {
-      idempotencyKey,
-      customerName,
-      phone,
-      deliveryMode,
-      address,
-      pickupBranch,
-      paymentMethod,
-      note,
-      couponCode,
-      isVip,
-      subtotal,
-      discountTotal,
-      pointsUsed,
-      total,
-      lines,
-    },
+const restFetch = async (
+  path: string,
+  init: { method?: string; body?: unknown; prefer?: string } = {},
+) => {
+  const baseUrl = (Deno.env.get("SUPABASE_URL") ?? "").replace(/\/+$/, "");
+  const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const headers: Record<string, string> = {
+    apikey: serviceKey,
+    Authorization: `Bearer ${serviceKey}`,
+    "Content-Type": "application/json",
   };
+  if (init.prefer) headers["Prefer"] = init.prefer;
+  const res = await fetch(`${baseUrl}/rest/v1/${path}`, {
+    method: init.method ?? "GET",
+    headers,
+    body: init.body !== undefined ? JSON.stringify(init.body) : undefined,
+  });
+  const text = await res.text();
+  let data: unknown = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {
+    data = text;
+  }
+  return { ok: res.ok, status: res.status, data };
 };
 
 const upsertCrmContact = async (
@@ -182,25 +89,23 @@ const upsertCrmContact = async (
 ): Promise<number | null> => {
   try {
     const nowIso = new Date().toISOString();
-    const { data: existing } = await supabaseAdmin
-      .from("contacts")
-      .select("id")
-      .contains("phone_jsonb", [{ number: phone }])
-      .limit(1)
-      .maybeSingle();
-
-    if (existing?.id) {
-      await supabaseAdmin
-        .from("contacts")
-        .update({ last_seen: nowIso })
-        .eq("id", existing.id);
-      return Number(existing.id);
+    const filter = encodeURIComponent(JSON.stringify([{ number: phone }]));
+    const found = await restFetch(
+      `contacts?select=id&phone_jsonb=cs.${filter}&limit=1`,
+    );
+    if (found.ok && Array.isArray(found.data) && found.data.length > 0) {
+      const id = Number((found.data[0] as { id: number }).id);
+      await restFetch(`contacts?id=eq.${id}`, {
+        method: "PATCH",
+        body: { last_seen: nowIso },
+      });
+      return id;
     }
-
     const { firstName, lastName } = splitCustomerName(customerName);
-    const { data: inserted } = await supabaseAdmin
-      .from("contacts")
-      .insert({
+    const created = await restFetch("contacts?select=id", {
+      method: "POST",
+      prefer: "return=representation",
+      body: {
         first_name: firstName,
         last_name: lastName,
         phone_jsonb: [{ number: phone, type: "Other" }],
@@ -208,65 +113,69 @@ const upsertCrmContact = async (
         background: "Zalo Shop customer",
         first_seen: nowIso,
         last_seen: nowIso,
-      })
-      .select("id")
-      .single();
-
-    return inserted?.id ? Number(inserted.id) : null;
-  } catch (err) {
-    console.warn("shop-create-order: contact upsert skipped:", err);
+      },
+    });
+    if (created.ok && Array.isArray(created.data) && created.data.length > 0) {
+      return Number((created.data[0] as { id: number }).id);
+    }
+    return null;
+  } catch {
     return null;
   }
 };
 
-const ensureLoyaltyAccount = async (
-  phone: string,
-  contactId: number | null,
-): Promise<void> => {
-  try {
-    await supabaseAdmin.from("shop_loyalty_accounts").upsert(
-      {
-        phone,
-        ...(contactId !== null ? { contact_id: contactId } : {}),
-        updated_at: new Date().toISOString(),
-      },
-      { onConflict: "phone", ignoreDuplicates: false },
-    );
-  } catch (err) {
-    console.warn("shop-create-order: loyalty account upsert skipped:", err);
-  }
-};
+interface OrderLinePayload {
+  title?: string;
+  subtitle?: string;
+  quantity?: number;
+  lineTotal?: number;
+  isGift?: boolean;
+}
 
 const sendTelegramOrderAlert = async (
   code: string,
-  order: CreateOrderPayload,
+  order: {
+    customerName: string;
+    phone: string;
+    deliveryMode: string;
+    address: string;
+    pickupBranch: string;
+    paymentMethod: string;
+    note: string;
+    couponCode: string | null;
+    isVip: boolean;
+    subtotal: number;
+    discountTotal: number;
+    pointsUsed: number;
+    total: number;
+    lines: OrderLinePayload[];
+  },
 ): Promise<boolean> => {
   const token = Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim();
   const chatId = Deno.env.get("TELEGRAM_CHAT_ID")?.trim();
-  if (!token || !chatId) {
-    console.warn("shop-create-order: Telegram secrets not configured");
-    return false;
-  }
+  if (!token || !chatId) return false;
 
   const deliveryText =
     order.deliveryMode === "pickup"
       ? `Nhận tại cửa hàng (${BRANCH_LABELS[order.pickupBranch] ?? order.pickupBranch})`
       : `Giao tận nơi: ${escapeHtml(order.address)}`;
-
   const paymentText =
     order.paymentMethod === "cod"
       ? "Thanh toán khi nhận hàng (COD)"
       : "Chuyển khoản QR";
-
   const itemsText = order.lines
     .map((line) => {
-      const sub = line.subtitle ? ` — ${escapeHtml(line.subtitle)}` : "";
-      const price = line.isGift ? "Quà tặng" : formatVnd(line.lineTotal);
-      return `• ${line.quantity}× ${escapeHtml(line.title)}${sub} (${price})`;
+      const sub = line.subtitle
+        ? ` — ${escapeHtml(String(line.subtitle))}`
+        : "";
+      const price = line.isGift
+        ? "Quà tặng"
+        : formatVnd(Number(line.lineTotal ?? 0));
+      return `• ${line.quantity ?? 1}× ${escapeHtml(String(line.title ?? ""))}${sub} (${price})`;
     })
     .join("\n");
 
-  const lines: string[] = [
+  const msg = [
     `🛒 <b>ĐƠN ZALO SHOP MỚI #${escapeHtml(code)}</b>${order.isVip ? " 👑 <b>VIP</b>" : ""}`,
     `👤 ${escapeHtml(order.customerName)} — <code>${escapeHtml(order.phone)}</code>`,
     `🚚 ${deliveryText}`,
@@ -275,21 +184,18 @@ const sendTelegramOrderAlert = async (
     itemsText,
     "",
     `Tạm tính: ${formatVnd(order.subtotal)}`,
-  ];
-
-  if (order.discountTotal > 0) {
-    lines.push(`Giảm giá: -${formatVnd(order.discountTotal)}`);
-  }
-  if (order.pointsUsed > 0) {
-    lines.push(`Dùng điểm: -${formatVnd(order.pointsUsed)}`);
-  }
-  if (order.couponCode) {
-    lines.push(`Mã giảm giá: <code>${escapeHtml(order.couponCode)}</code>`);
-  }
-  lines.push(`<b>Tổng thanh toán: ${formatVnd(order.total)}</b>`);
-  if (order.note) {
-    lines.push(`📝 Ghi chú: ${escapeHtml(order.note)}`);
-  }
+    ...(order.discountTotal > 0
+      ? [`Giảm giá: -${formatVnd(order.discountTotal)}`]
+      : []),
+    ...(order.pointsUsed > 0
+      ? [`Dùng điểm: -${formatVnd(order.pointsUsed)}`]
+      : []),
+    ...(order.couponCode
+      ? [`Mã giảm giá: <code>${escapeHtml(order.couponCode)}</code>`]
+      : []),
+    `<b>Tổng thanh toán: ${formatVnd(order.total)}</b>`,
+    ...(order.note ? [`📝 Ghi chú: ${escapeHtml(order.note)}`] : []),
+  ].join("\n");
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 6000);
@@ -301,131 +207,172 @@ const sendTelegramOrderAlert = async (
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           chat_id: chatId,
-          text: lines.join("\n"),
+          text: msg,
           parse_mode: "HTML",
           disable_web_page_preview: true,
         }),
         signal: controller.signal,
       },
     );
-    if (!res.ok) {
-      console.warn("shop-create-order: Telegram HTTP", res.status);
-      return false;
-    }
-    return true;
-  } catch (err) {
-    console.warn("shop-create-order: Telegram send failed:", err);
+    return res.ok;
+  } catch {
     return false;
   } finally {
     clearTimeout(timeout);
   }
 };
 
-Deno.serve(async (req: Request) =>
-  OptionsMiddleware(req, async (request) => {
-    if (request.method !== "POST") {
-      return jsonResponse({ error: "Method not allowed" }, 405);
-    }
+Deno.serve(async (req: Request) => {
+  if (req.method === "OPTIONS") {
+    return new Response(null, { status: 204, headers: corsHeaders });
+  }
+  if (req.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
 
-    let rawBody: unknown;
-    try {
-      rawBody = await request.json();
-    } catch {
-      return jsonResponse({ error: "Malformed JSON body" }, 400);
-    }
+  let raw: Record<string, unknown>;
+  try {
+    raw = (await req.json()) as Record<string, unknown>;
+  } catch {
+    return jsonResponse({ error: "Malformed JSON" }, 400);
+  }
 
-    const parsed = validatePayload(rawBody);
-    if (!parsed.ok) {
-      return jsonResponse({ error: parsed.error }, 400);
-    }
-    const order = parsed.data;
+  const idempotencyKey = String(raw?.idempotencyKey ?? "").trim();
+  const customerName = String(raw?.customerName ?? "").trim();
+  const phone = normalizeVnPhone(String(raw?.phone ?? ""));
+  const deliveryMode = raw?.deliveryMode === "pickup" ? "pickup" : "shipping";
+  const address = String(raw?.address ?? "").trim();
+  const pickupBranch = String(raw?.pickupBranch ?? "hn").trim() || "hn";
+  const paymentMethod = raw?.paymentMethod === "cod" ? "cod" : "qr";
+  const note = String(raw?.note ?? "")
+    .trim()
+    .slice(0, 500);
+  const couponCode =
+    typeof raw?.couponCode === "string" && raw.couponCode.trim()
+      ? raw.couponCode.trim().toUpperCase().slice(0, 32)
+      : null;
+  const isVip = Boolean(raw?.isVip);
+  const lines = Array.isArray(raw?.lines) ? raw.lines.slice(0, 50) : [];
+  const subtotal = Math.max(0, Math.round(Number(raw?.subtotal ?? 0)));
+  const discountTotal = Math.max(
+    0,
+    Math.round(Number(raw?.discountTotal ?? 0)),
+  );
+  const pointsUsed = Math.max(
+    0,
+    Math.min(100_000, Math.round(Number(raw?.pointsUsed ?? 0))),
+  );
+  const total = Math.max(0, Math.round(Number(raw?.total ?? 0)));
 
-    // 1. Idempotency check: return existing order on retry / double-tap.
-    const { data: existingOrder } = await supabaseAdmin
-      .from("shop_orders")
-      .select("code, status, created_at, telegram_notified_at")
-      .eq("idempotency_key", order.idempotencyKey)
-      .maybeSingle();
+  if (
+    idempotencyKey.length < 8 ||
+    customerName.length < 2 ||
+    !/^0\d{9,10}$/.test(phone) ||
+    lines.length === 0
+  ) {
+    return jsonResponse({ error: "Invalid order payload" }, 400);
+  }
 
-    if (existingOrder) {
-      return jsonResponse({
-        code: existingOrder.code,
-        status: existingOrder.status,
-        createdAt: existingOrder.created_at,
-        telegramNotified: Boolean(existingOrder.telegram_notified_at),
-        duplicate: true,
-      });
-    }
+  const existing = await restFetch(
+    `shop_orders?select=code,status,created_at,telegram_notified_at&idempotency_key=eq.${encodeURIComponent(idempotencyKey)}&limit=1`,
+  );
+  if (existing.ok && Array.isArray(existing.data) && existing.data.length > 0) {
+    const row = existing.data[0] as Record<string, unknown>;
+    return jsonResponse({
+      code: row.code,
+      status: row.status,
+      createdAt: row.created_at,
+      telegramNotified: Boolean(row.telegram_notified_at),
+      duplicate: true,
+    });
+  }
 
-    // 2. Sync customer contact into Atomic CRM and ensure loyalty account.
-    const contactId = await upsertCrmContact(order.customerName, order.phone);
-    await ensureLoyaltyAccount(order.phone, contactId);
+  const contactId = await upsertCrmContact(customerName, phone);
+  await restFetch("shop_loyalty_accounts?on_conflict=phone", {
+    method: "POST",
+    prefer: "resolution=merge-duplicates",
+    body: {
+      phone,
+      ...(contactId !== null ? { contact_id: contactId } : {}),
+      updated_at: new Date().toISOString(),
+    },
+  });
 
-    // 3. Insert order with retry on rare random code collision.
-    let savedCode: string | null = null;
-    let savedCreatedAt = new Date().toISOString();
-    let lastError: string | null = null;
-
-    for (let attempt = 0; attempt < 3; attempt++) {
-      const candidateCode = generateOrderCode();
-      const { data: inserted, error } = await supabaseAdmin
-        .from("shop_orders")
-        .insert({
-          code: candidateCode,
-          idempotency_key: order.idempotencyKey,
-          status: "pending",
-          customer_name: order.customerName,
-          phone: order.phone,
-          delivery_mode: order.deliveryMode,
-          address: order.address,
-          pickup_branch: order.pickupBranch,
-          payment_method: order.paymentMethod,
-          note: order.note,
-          coupon_code: order.couponCode,
-          is_vip: order.isVip,
-          subtotal: order.subtotal,
-          discount_total: order.discountTotal,
-          points_used: order.pointsUsed,
-          total: order.total,
-          lines: order.lines,
-          contact_id: contactId,
-        })
-        .select("code, created_at")
-        .single();
-
-      if (!error && inserted) {
-        savedCode = inserted.code;
-        savedCreatedAt = inserted.created_at;
-        break;
-      }
-      lastError = error?.message ?? "Failed to save order";
-    }
-
-    if (!savedCode) {
-      return jsonResponse(
-        { error: lastError ?? "Unable to create order" },
-        500,
-      );
-    }
-
-    // 4. Notify Telegram group; order stays saved even if Telegram is slow/down.
-    const telegramNotified = await sendTelegramOrderAlert(savedCode, order);
-    if (telegramNotified) {
-      await supabaseAdmin
-        .from("shop_orders")
-        .update({ telegram_notified_at: new Date().toISOString() })
-        .eq("code", savedCode);
-    }
-
-    return jsonResponse(
-      {
-        code: savedCode,
+  let savedCode: string | null = null;
+  let savedCreatedAt = new Date().toISOString();
+  for (let i = 0; i < 3; i++) {
+    const candidateCode = generateOrderCode();
+    const inserted = await restFetch("shop_orders?select=code,created_at", {
+      method: "POST",
+      prefer: "return=representation",
+      body: {
+        code: candidateCode,
+        idempotency_key: idempotencyKey,
         status: "pending",
-        createdAt: savedCreatedAt,
-        contactId,
-        telegramNotified,
+        customer_name: customerName,
+        phone,
+        delivery_mode: deliveryMode,
+        address,
+        pickup_branch: pickupBranch,
+        payment_method: paymentMethod,
+        note,
+        coupon_code: couponCode,
+        is_vip: isVip,
+        subtotal,
+        discount_total: discountTotal,
+        points_used: pointsUsed,
+        total,
+        lines,
+        contact_id: contactId,
       },
-      201,
-    );
-  }),
-);
+    });
+    if (
+      inserted.ok &&
+      Array.isArray(inserted.data) &&
+      inserted.data.length > 0
+    ) {
+      const row = inserted.data[0] as { code: string; created_at: string };
+      savedCode = row.code;
+      savedCreatedAt = row.created_at;
+      break;
+    }
+  }
+
+  if (!savedCode) {
+    return jsonResponse({ error: "Unable to save order" }, 500);
+  }
+
+  const telegramNotified = await sendTelegramOrderAlert(savedCode, {
+    customerName,
+    phone,
+    deliveryMode,
+    address,
+    pickupBranch,
+    paymentMethod,
+    note,
+    couponCode,
+    isVip,
+    subtotal,
+    discountTotal,
+    pointsUsed,
+    total,
+    lines: lines as OrderLinePayload[],
+  });
+  if (telegramNotified) {
+    await restFetch(`shop_orders?code=eq.${encodeURIComponent(savedCode)}`, {
+      method: "PATCH",
+      body: { telegram_notified_at: new Date().toISOString() },
+    });
+  }
+
+  return jsonResponse(
+    {
+      code: savedCode,
+      status: "pending",
+      createdAt: savedCreatedAt,
+      contactId,
+      telegramNotified,
+    },
+    201,
+  );
+});
