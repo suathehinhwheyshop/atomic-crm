@@ -116,21 +116,25 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
         </Link>
 
         <div className="mt-1.5 flex flex-col">
-          <div className="flex items-center gap-1">
-            <strong
-              className={`text-[15px] leading-5 font-extrabold tracking-tight tabular-nums ${
-                showVipPrice ? "vip-price-text" : "text-brand"
-              }`}
-            >
-              {formatVnd(displayPrice)}
-            </strong>
-            {showVipPrice && (
-              <span className="vip-badge rounded-full px-1.5 py-0.5 text-[9px] leading-none font-extrabold">
-                VIP
+          {showVipPrice ? (
+            <div className="flex items-center">
+              <span className="vip-price-pill inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5">
+                <strong className="text-[14px] leading-5 font-extrabold tracking-tight tabular-nums">
+                  {formatVnd(displayPrice)}
+                </strong>
+                <span className="rounded bg-[#ffd86b]/20 px-1 py-0.5 text-[8.5px] leading-none font-extrabold tracking-wider text-[#ffe8a3]">
+                  VIP
+                </span>
               </span>
-            )}
-          </div>
-          <span className="min-h-[15px] text-[11px] leading-[15px] text-muted/80 tabular-nums">
+            </div>
+          ) : (
+            <div className="flex items-center gap-1">
+              <strong className="text-[15px] leading-5 font-extrabold tracking-tight text-brand tabular-nums">
+                {formatVnd(displayPrice)}
+              </strong>
+            </div>
+          )}
+          <span className="mt-0.5 min-h-[15px] text-[11px] leading-[15px] text-muted/80 tabular-nums">
             {strikePrice !== undefined && <s>{formatVnd(strikePrice)}</s>}
           </span>
         </div>

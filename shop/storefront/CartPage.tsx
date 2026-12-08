@@ -204,23 +204,25 @@ export function CartPage() {
               )}
 
               <div className="mt-2.5 flex items-center justify-between gap-2">
-                <div className="flex flex-wrap items-baseline gap-1.5">
-                  <strong
-                    className={`text-sm font-extrabold tabular-nums ${
-                      line.vipSavings > 0 ? "vip-price-text" : "text-brand"
-                    }`}
-                  >
-                    {formatVnd(line.lineTotal - line.noGiftDiscount)}
-                  </strong>
-                  {line.vipSavings > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {line.vipSavings > 0 ? (
                     <>
+                      <span className="vip-price-pill inline-flex items-center gap-1 rounded-lg px-2 py-0.5">
+                        <strong className="text-[13px] font-extrabold tabular-nums">
+                          {formatVnd(line.lineTotal - line.noGiftDiscount)}
+                        </strong>
+                        <span className="rounded bg-[#ffd86b]/20 px-1 py-0.5 text-[8.5px] leading-none font-extrabold text-[#ffe8a3]">
+                          VIP
+                        </span>
+                      </span>
                       <s className="text-[11px] text-muted tabular-nums">
                         {formatVnd(line.regularLineTotal)}
                       </s>
-                      <span className="vip-badge rounded-full px-1.5 py-0.5 text-[9px] leading-none font-extrabold">
-                        VIP
-                      </span>
                     </>
+                  ) : (
+                    <strong className="text-sm font-extrabold text-brand tabular-nums">
+                      {formatVnd(line.lineTotal - line.noGiftDiscount)}
+                    </strong>
                   )}
                 </div>
 
@@ -324,12 +326,17 @@ export function CartPage() {
             </dd>
           </div>
           {summary.vipSavings > 0 && (
-            <div className="vip-price-text flex justify-between font-semibold">
-              <dt className="inline-flex items-center gap-1">
-                <Crown className="h-3.5 w-3.5" />
+            <div className="flex justify-between font-semibold text-ink">
+              <dt className="inline-flex items-center gap-1.5">
+                <span className="vip-badge inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-extrabold">
+                  <Crown className="h-2.5 w-2.5" />
+                  VIP
+                </span>
                 Ưu đãi Giá VIP
               </dt>
-              <dd className="tabular-nums">-{formatVnd(summary.vipSavings)}</dd>
+              <dd className="text-good tabular-nums">
+                -{formatVnd(summary.vipSavings)}
+              </dd>
             </div>
           )}
           {summary.noGiftSavings > 0 && (
@@ -381,34 +388,33 @@ export function CartPage() {
             <strong className="block truncate text-[13px] text-ink">
               {upsellProduct.name}
             </strong>
-            <span
-              className={`font-bold tabular-nums ${
-                loyalty.isVip && !isClearanceProduct(upsellProduct)
-                  ? "vip-price-text"
-                  : "text-brand"
-              }`}
-            >
-              {formatVnd(
-                loyalty.isVip && !isClearanceProduct(upsellProduct)
-                  ? computeVipPrice(findSize(upsellProduct).price, false)
-                  : findSize(upsellProduct).price,
-              )}
-            </span>{" "}
             {loyalty.isVip &&
             !isClearanceProduct(upsellProduct) &&
             computeVipPrice(findSize(upsellProduct).price, false) <
               findSize(upsellProduct).price ? (
-              <s className="text-[11px] text-muted tabular-nums">
-                {formatVnd(findSize(upsellProduct).price)}
-              </s>
-            ) : (
-              findSize(upsellProduct).compareAtPrice !== undefined &&
-              findSize(upsellProduct).compareAtPrice! >
-                findSize(upsellProduct).price && (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="vip-price-pill rounded-md px-1.5 py-0.5 text-[11.5px] font-extrabold tabular-nums">
+                  {formatVnd(
+                    computeVipPrice(findSize(upsellProduct).price, false),
+                  )}
+                </span>
                 <s className="text-[11px] text-muted tabular-nums">
-                  {formatVnd(findSize(upsellProduct).compareAtPrice!)}
+                  {formatVnd(findSize(upsellProduct).price)}
                 </s>
-              )
+              </span>
+            ) : (
+              <>
+                <span className="font-bold text-brand tabular-nums">
+                  {formatVnd(findSize(upsellProduct).price)}
+                </span>{" "}
+                {findSize(upsellProduct).compareAtPrice !== undefined &&
+                  findSize(upsellProduct).compareAtPrice! >
+                    findSize(upsellProduct).price && (
+                    <s className="text-[11px] text-muted tabular-nums">
+                      {formatVnd(findSize(upsellProduct).compareAtPrice!)}
+                    </s>
+                  )}
+              </>
             )}
           </div>
           <button

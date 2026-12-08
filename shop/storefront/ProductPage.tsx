@@ -323,19 +323,37 @@ export function ProductPage() {
           </div>
         )}
 
-        <div
-          className={
-            showVipPrice
-              ? "vip-price-panel rounded-xl px-3.5 py-2.5"
-              : undefined
-          }
-        >
+        {showVipPrice ? (
+          <div className="vip-price-card rounded-2xl px-4 py-3 text-white">
+            <div className="flex flex-wrap items-baseline gap-2">
+              <strong className="vip-gold-text text-2xl font-extrabold tracking-tight tabular-nums">
+                {formatVnd(displayPrice)}
+              </strong>
+              {strikePrice !== undefined && (
+                <s className="text-sm text-white/55 tabular-nums">
+                  {formatVnd(strikePrice)}
+                </s>
+              )}
+              <span className="vip-btn-gold rounded-full px-2 py-0.5 text-[10px] font-extrabold tracking-wide">
+                GIÁ VIP
+              </span>
+              {offPct !== null && (
+                <span className="rounded-md bg-white/12 px-1.5 py-0.5 text-xs font-bold text-white">
+                  -{offPct}%
+                </span>
+              )}
+            </div>
+            {vipSaved > 0 && (
+              <p className="mt-1 text-[11.5px] font-medium text-white/80">
+                Ưu đãi thành viên VIP: tiết kiệm{" "}
+                <strong className="vip-gold-text">{formatVnd(vipSaved)}</strong>{" "}
+                so với giá thường
+              </p>
+            )}
+          </div>
+        ) : (
           <div className="flex flex-wrap items-baseline gap-2">
-            <strong
-              className={`text-2xl font-extrabold tracking-tight tabular-nums ${
-                showVipPrice ? "vip-price-text" : "text-brand"
-              }`}
-            >
+            <strong className="text-2xl font-extrabold tracking-tight text-brand tabular-nums">
               {formatVnd(displayPrice)}
             </strong>
             {strikePrice !== undefined && (
@@ -343,24 +361,13 @@ export function ProductPage() {
                 {formatVnd(strikePrice)}
               </s>
             )}
-            {showVipPrice && (
-              <span className="vip-badge rounded-full px-2 py-0.5 text-[10px] font-extrabold">
-                GIÁ VIP
-              </span>
-            )}
             {offPct !== null && (
-              <span className="rounded-md bg-ink/8 px-1.5 py-0.5 text-xs font-bold text-ink">
+              <span className="rounded-md bg-paper px-1.5 py-0.5 text-xs font-bold text-ink">
                 -{offPct}%
               </span>
             )}
           </div>
-          {showVipPrice && vipSaved > 0 && (
-            <p className="mt-1 text-[11.5px] font-semibold text-[#6e4c0e]">
-              Ưu đãi thành viên: tiết kiệm {formatVnd(vipSaved)} so với giá
-              thường
-            </p>
-          )}
-        </div>
+        )}
 
         {estEarn > 0 && (
           <div className="mt-2 inline-flex items-center gap-1.5 rounded-lg bg-good-weak px-2.5 py-1 text-[11.5px] font-semibold text-good">
@@ -411,7 +418,7 @@ export function ProductPage() {
         {canUseWsgg30 && (
           <div
             className={`mt-3 flex items-center justify-between rounded-xl px-3 py-2 text-xs ${
-              showVipPrice ? "vip-price-panel" : "bg-brand-weak"
+              showVipPrice ? "border border-line bg-paper" : "bg-brand-weak"
             }`}
           >
             <span className="font-medium text-ink">
@@ -472,7 +479,9 @@ export function ProductPage() {
                       </strong>
                       <span
                         className={`font-bold tabular-nums ${
-                          showVipPrice ? "vip-price-text" : "text-brand"
+                          showVipPrice
+                            ? "vip-price-pill rounded-md px-1.5 py-0.5 text-[11.5px]"
+                            : "text-brand"
                         }`}
                       >
                         {formatVnd(sizeDisplayPrice)}

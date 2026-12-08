@@ -227,12 +227,12 @@ export function CheckoutPage() {
                   placeholder={shopMessages.checkout.phonePlaceholder}
                   className={`h-11 w-full rounded-xl px-3.5 text-base font-medium focus:outline-none ${
                     loyalty.isVip
-                      ? "vip-price-panel font-bold text-ink"
+                      ? "border border-ink bg-paper font-bold text-ink"
                       : "bg-paper text-ink placeholder:text-[15px] placeholder:font-normal placeholder:text-muted focus:ring-2 focus:ring-ink/15"
                   }`}
                 />
                 {loyalty.isVip && (
-                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-[#6e4c0e]">
+                  <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px] text-muted">
                     <span>Đơn Giá VIP bắt buộc giao đúng SĐT VIP.</span>
                     <button
                       type="button"
@@ -488,12 +488,17 @@ export function CheckoutPage() {
               </dd>
             </div>
             {vipSavings > 0 && (
-              <div className="vip-price-text flex justify-between font-semibold">
-                <dt className="inline-flex items-center gap-1">
-                  <Crown className="h-3.5 w-3.5" />
+              <div className="flex justify-between font-semibold text-ink">
+                <dt className="inline-flex items-center gap-1.5">
+                  <span className="vip-badge inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 text-[9.5px] font-extrabold">
+                    <Crown className="h-2.5 w-2.5" />
+                    VIP
+                  </span>
                   Ưu đãi Giá VIP
                 </dt>
-                <dd className="tabular-nums">-{formatVnd(vipSavings)}</dd>
+                <dd className="text-good tabular-nums">
+                  -{formatVnd(vipSavings)}
+                </dd>
               </div>
             )}
             {summary.noGiftSavings > 0 && (

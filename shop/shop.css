@@ -119,29 +119,38 @@
 }
 
 .vip-badge {
-  background: linear-gradient(135deg, #1b1814 0%, #332919 100%);
-  color: #ffe28a;
-  border: 1px solid rgba(242, 198, 97, 0.72);
+  background: #171619;
+  color: #ffd86b;
+  border: 1px solid rgba(255, 216, 107, 0.55);
   letter-spacing: 0.04em;
 }
 
 .vip-btn-gold {
-  background: linear-gradient(135deg, #ffe299 0%, #dda534 100%);
-  color: #171410;
-  box-shadow: 0 2px 10px -2px rgba(221, 165, 52, 0.52);
+  background: linear-gradient(135deg, #ffe494 0%, #f0b83a 100%);
+  color: #151412;
+  box-shadow: 0 2px 10px -2px rgba(240, 184, 58, 0.45);
 }
 
-.vip-price-panel {
-  background: linear-gradient(180deg, #fffcf2 0%, #fdf3d7 100%);
-  border: 1px solid #ecc977;
+/* Crisp obsidian pill so bright champagne-gold price stays clean & high-contrast */
+.vip-price-pill {
+  background: linear-gradient(135deg, #171619 0%, #262320 100%);
+  color: #ffd86b;
+  border: 1px solid rgba(255, 216, 107, 0.42);
 }
 
-.vip-price-text {
-  color: #c87a00;
+.vip-price-card {
+  background:
+    radial-gradient(
+      115% 95% at 100% 0%,
+      rgba(255, 216, 107, 0.18) 0%,
+      rgba(255, 216, 107, 0) 58%
+    ),
+    linear-gradient(135deg, #161518 0%, #23201c 62%, #151417 100%);
+  border: 1px solid rgba(255, 216, 107, 0.42);
 }
 
 .vip-gold-text {
-  color: #ffe08a;
+  color: #ffd86b;
 }
 
 .voucher-stub::after {

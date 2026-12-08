@@ -518,20 +518,20 @@ export function HomePage({ dealsOnly = false }: { dealsOnly?: boolean }) {
                           <strong className="block truncate text-xs font-semibold text-ink">
                             {product.name}
                           </strong>
-                          <span className="inline-flex items-center gap-1.5 text-[11.5px]">
-                            <strong
-                              className={`font-extrabold tabular-nums ${
-                                showVip ? "vip-price-text" : "text-brand"
-                              }`}
-                            >
-                              {formatVnd(price)}
-                            </strong>
-                            {showVip && (
-                              <span className="vip-badge rounded-full px-1.5 py-0.5 text-[8.5px] leading-none font-extrabold">
+                          {showVip ? (
+                            <span className="vip-price-pill mt-0.5 inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11px]">
+                              <strong className="font-extrabold tabular-nums">
+                                {formatVnd(price)}
+                              </strong>
+                              <span className="text-[8.5px] font-extrabold text-[#ffe8a3]">
                                 VIP
                               </span>
-                            )}
-                          </span>
+                            </span>
+                          ) : (
+                            <strong className="text-[11.5px] font-extrabold text-brand tabular-nums">
+                              {formatVnd(price)}
+                            </strong>
+                          )}
                         </div>
                       </Link>
                     );
