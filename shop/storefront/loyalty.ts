@@ -9,6 +9,12 @@ export const ORDER_EARN_RATE = 0.01;
 export const REDEEM_MIN_ORDER = 1_000_000;
 export const REDEEM_MAX_RATE = 0.1;
 export const REDEEM_MAX_AMOUNT = 100_000;
+export const VIP_SPEND_THRESHOLD = 5_000_000;
+export const VIP_MONTHLY_VOUCHER = {
+  code: "VIP100",
+  discount: 100_000,
+  minSubtotal: 1_000_000,
+} as const;
 
 // Preview VIP discount rate until per-SKU VIP pricing arrives from Supabase.
 const PREVIEW_VIP_DISCOUNT_RATE = 0.05;
@@ -58,10 +64,24 @@ const loyaltyStateSchema = z.object({
   checkinMonthKey: z.string(),
   checkinDaysThisMonth: z.number(),
   lastCheckinDate: z.nullable(z.string()),
+  lifetimeSpend: z.optional(z.number()),
+  vipVoucherClaimedMonth: z.optional(z.nullable(z.string())),
   ledger: z.array(ledgerEntrySchema),
 });
 
-export type LoyaltyState = z.infer<typeof loyaltyStateSchema>;
+export interface LoyaltyState {
+  isZaloLinked: boolean;
+  isVip: boolean;
+  vipPhone: string;
+  orderPoints: number;
+  checkinBucket: number;
+  checkinMonthKey: string;
+  checkinDaysThisMonth: number;
+  lastCheckinDate: string | null;
+  lifetimeSpend: number;
+  vipVoucherClaimedMonth: string | null;
+  ledger: LedgerEntry[];
+}
 
 export const todayDateKey = (now = new Date()): string => {
   const y = now.getFullYear();
@@ -88,6 +108,8 @@ export const createInitialLoyaltyState = (now = new Date()): LoyaltyState => ({
   checkinMonthKey: monthKeyOf(todayDateKey(now)),
   checkinDaysThisMonth: 0,
   lastCheckinDate: null,
+  lifetimeSpend: 0,
+  vipVoucherClaimedMonth: null,
   ledger: [],
 });
 
@@ -102,14 +124,23 @@ export const readLoyaltyState = (
     const parsed = loyaltyStateSchema.safeParse(JSON.parse(raw));
     if (!parsed.success) return fallback;
     const currentMonth = monthKeyOf(todayDateKey(now));
-    if (parsed.data.checkinMonthKey !== currentMonth) {
+    const lifetimeSpend =
+      parsed.data.lifetimeSpend ??
+      (parsed.data.isVip ? VIP_SPEND_THRESHOLD : 0);
+    const vipVoucherClaimedMonth = parsed.data.vipVoucherClaimedMonth ?? null;
+    const normalized: LoyaltyState = {
+      ...parsed.data,
+      lifetimeSpend,
+      vipVoucherClaimedMonth,
+    };
+    if (normalized.checkinMonthKey !== currentMonth) {
       return {
-        ...parsed.data,
+        ...normalized,
         checkinMonthKey: currentMonth,
         checkinDaysThisMonth: 0,
       };
     }
-    return parsed.data;
+    return normalized;
   } catch {
     return fallback;
   }
@@ -182,6 +213,7 @@ export const applyRedeemAndEarn = (
     orderCode: string;
     redeemedPoints: number;
     earnedPoints: number;
+    orderTotal?: number;
   },
   now = new Date(),
 ): LoyaltyState => {
@@ -190,6 +222,8 @@ export const applyRedeemAndEarn = (
   const fromOrders = Math.min(state.orderPoints, redeem - fromCheckin);
   const actualRedeemed = fromCheckin + fromOrders;
   const dateLabel = formatShortDate(now);
+  const addedSpend = Math.max(0, Math.round(input.orderTotal ?? 0));
+  const nextSpend = state.lifetimeSpend + addedSpend;
 
   const newEntries: LedgerEntry[] = [];
   if (actualRedeemed > 0) {
@@ -213,6 +247,8 @@ export const applyRedeemAndEarn = (
 
   return {
     ...state,
+    isVip: state.isVip || nextSpend >= VIP_SPEND_THRESHOLD,
+    lifetimeSpend: nextSpend,
     checkinBucket: state.checkinBucket - fromCheckin,
     orderPoints: state.orderPoints - fromOrders + input.earnedPoints,
     ledger: [...newEntries, ...state.ledger].slice(0, 30),

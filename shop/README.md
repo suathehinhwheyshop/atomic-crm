@@ -79,6 +79,8 @@ Unlike `ops/` and `prototype/`, the storefront uses `shop/` as its Vite root
 - Loyalty & wallet rules: `1 point = 1đ`; redeem up to `10%` (`<= 100.000đ`) on any
   eligible order from `1.000.000đ`; always display full VND figures (`50.000đ`,
   `100.000đ`, `1.000.000đ`) rather than abbreviations like `50k`/`100k` in the wallet.
+  VIP tier unlocks at `5.000.000đ` cumulative purchase history and grants VIP pricing
+  plus 1 monthly `100.000đ` voucher for orders from `1.000.000đ`.
 
 ## Hosting: Cloudflare Pages
 

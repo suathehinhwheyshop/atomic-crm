@@ -124,3 +124,4 @@ Names only. No secret is needed for the storefront at this stage.
     - `1 point = 1đ`
     - Daily check-in: `+2.000đ/day`, capped at `50.000đ/month` (25 days) and unspent check-in bucket `<= 50.000đ`.
     - Redemption: up to `10%` (`<= 100.000đ`) on any eligible order from `1.000.000đ`.
+    - VIP tier: unlocked at `5.000.000đ` cumulative purchase spend; grants VIP pricing on main products plus 1 monthly VIP voucher (`100.000đ` off orders from `1.000.000đ`).

@@ -3,10 +3,13 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { KeyValueStore } from "../device-check/stores";
 import { normalizePhone } from "./cart";
 import {
+  VIP_SPEND_THRESHOLD,
   applyCheckin,
   applyRedeemAndEarn,
   getCheckinStatus,
+  monthKeyOf,
   readLoyaltyState,
+  todayDateKey,
   type LoyaltyState,
 } from "./loyalty";
 import {
@@ -29,6 +32,7 @@ export function LoyaltyProvider({
   );
   const [isZaloSheetOpen, setIsZaloSheetOpen] = useState(false);
   const [isVipSheetOpen, setIsVipSheetOpen] = useState(false);
+  const [isTierSheetOpen, setIsTierSheetOpen] = useState(false);
   const [pendingCheckin, setPendingCheckin] = useState(false);
   const [toast, setToast] = useState<{ text: string; isVip: boolean } | null>(
     null,
@@ -52,6 +56,9 @@ export function LoyaltyProvider({
 
   const totalBalance = loyalty.checkinBucket + loyalty.orderPoints;
   const checkinStatus = getCheckinStatus(loyalty);
+  const currentMonth = monthKeyOf(todayDateKey());
+  const isVipVoucherClaimedThisMonth =
+    loyalty.vipVoucherClaimedMonth === currentMonth;
 
   const value = useMemo<LoyaltyContextValue>(
     () => ({
@@ -61,6 +68,8 @@ export function LoyaltyProvider({
       toast,
       isZaloSheetOpen,
       isVipSheetOpen,
+      isTierSheetOpen,
+      isVipVoucherClaimedThisMonth,
       openZaloSheet: () => setIsZaloSheetOpen(true),
       closeZaloSheet: () => {
         setPendingCheckin(false);
@@ -68,6 +77,8 @@ export function LoyaltyProvider({
       },
       openVipSheet: () => setIsVipSheetOpen(true),
       closeVipSheet: () => setIsVipSheetOpen(false),
+      openTierSheet: () => setIsTierSheetOpen(true),
+      closeTierSheet: () => setIsTierSheetOpen(false),
       confirmZaloLink: () => {
         setIsZaloSheetOpen(false);
         setLoyalty((current) => {
@@ -113,10 +124,11 @@ export function LoyaltyProvider({
           ...current,
           isVip: true,
           vipPhone: cleaned,
+          lifetimeSpend: Math.max(current.lifetimeSpend, VIP_SPEND_THRESHOLD),
         }));
         setIsVipSheetOpen(false);
         showToast(
-          "Bạn đã mở Giá VIP WheyShop — toàn bộ giá đã được cập nhật.",
+          "Bạn đã mở Hạng VIP WheyShop — toàn bộ giá và ưu đãi đã kích hoạt.",
           true,
         );
         return true;
@@ -126,6 +138,25 @@ export function LoyaltyProvider({
         setIsVipSheetOpen(false);
         showToast("Đã chuyển về giá thường để nhập SĐT người nhận khác.");
       },
+      claimVipMonthlyVoucher: () => {
+        if (!loyalty.isVip) {
+          setIsTierSheetOpen(false);
+          setIsVipSheetOpen(true);
+          return;
+        }
+        if (loyalty.vipVoucherClaimedMonth === currentMonth) {
+          showToast("Bạn đã lưu Voucher VIP 100.000đ của tháng này rồi.", true);
+          return;
+        }
+        setLoyalty((current) => ({
+          ...current,
+          vipVoucherClaimedMonth: currentMonth,
+        }));
+        showToast(
+          "Đã lưu Voucher VIP giảm 100.000đ (đơn từ 1.000.000đ) cho tháng này.",
+          true,
+        );
+      },
       recordOrderPoints: (input) => {
         setLoyalty((current) => applyRedeemAndEarn(current, input));
       },
@@ -134,9 +165,12 @@ export function LoyaltyProvider({
       loyalty,
       totalBalance,
       checkinStatus,
+      currentMonth,
+      isVipVoucherClaimedThisMonth,
       toast,
       isZaloSheetOpen,
       isVipSheetOpen,
+      isTierSheetOpen,
       pendingCheckin,
     ],
   );

@@ -20,18 +20,24 @@ export interface LoyaltyContextValue {
   toast: { text: string; isVip: boolean } | null;
   isZaloSheetOpen: boolean;
   isVipSheetOpen: boolean;
+  isTierSheetOpen: boolean;
+  isVipVoucherClaimedThisMonth: boolean;
   openZaloSheet: () => void;
   closeZaloSheet: () => void;
   openVipSheet: () => void;
   closeVipSheet: () => void;
+  openTierSheet: () => void;
+  closeTierSheet: () => void;
   confirmZaloLink: () => void;
   triggerCheckin: () => void;
   activateVip: (phone: string) => boolean;
   deactivateVip: () => void;
+  claimVipMonthlyVoucher: () => void;
   recordOrderPoints: (input: {
     orderCode: string;
     redeemedPoints: number;
     earnedPoints: number;
+    orderTotal?: number;
   }) => void;
 }
 

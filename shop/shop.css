@@ -93,6 +93,26 @@
   border-radius: 999px;
 }
 
+.vip-tier-progress {
+  appearance: none;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.vip-tier-progress::-webkit-progress-bar {
+  background-color: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.vip-tier-progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #ffe494 0%, #f0b83a 100%);
+  border-radius: 999px;
+}
+
+.vip-tier-progress::-moz-progress-bar {
+  background: linear-gradient(90deg, #ffe494 0%, #f0b83a 100%);
+  border-radius: 999px;
+}
+
 /* Luxury Obsidian & Champagne Gold VIP system (CSP-safe, zero inline styles) */
 .vip-surface {
   background:

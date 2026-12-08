@@ -116,11 +116,15 @@ export function CheckoutPage() {
     }
 
     const created = placeOrder(draft, { pointsDiscount });
-    if (loyalty.isZaloLinked && (pointsDiscount > 0 || estEarn > 0)) {
+    if (
+      loyalty.isZaloLinked &&
+      (pointsDiscount > 0 || estEarn > 0 || finalTotal > 0)
+    ) {
       recordOrderPoints({
         orderCode: created.code,
         redeemedPoints: pointsDiscount,
         earnedPoints: estEarn,
+        orderTotal: finalTotal,
       });
     }
     setPlacedOrderCode(created.code);

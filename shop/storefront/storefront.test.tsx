@@ -222,6 +222,20 @@ describe("Phase 1 storefront flow", () => {
     await expect.element(screen.getByText("Combo")).not.toBeInTheDocument();
   });
 
+  it("opens membership tier benefits sheet from wallet with 5M VIP threshold and 100k monthly voucher", async () => {
+    const screen = await renderStorefront("/don-hang");
+
+    await screen.getByRole("button", { name: /HẠNG THÀNH VIÊN/ }).click();
+    await expect
+      .element(
+        screen.getByRole("dialog", { name: "Hạng thẻ và ưu đãi thành viên" }),
+      )
+      .toBeVisible();
+    await expect
+      .element(screen.getByText(/Voucher VIP giảm 100\.000đ/))
+      .toBeVisible();
+  });
+
   it("keeps the phase 0 device check reachable at /device-check", async () => {
     const screen = await renderStorefront("/device-check");
 
