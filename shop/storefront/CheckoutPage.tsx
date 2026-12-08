@@ -18,13 +18,14 @@ import {
 import { formatVnd } from "./format";
 import { computeEarnedPoints, computeMaxRedeemablePoints } from "./loyalty";
 import { shopMessages } from "./messages";
+import { createIdempotencyKey } from "./orderApi";
 import { ShopShell } from "./ShopShell";
 import { useLoyalty } from "./useLoyalty";
 import { useShop } from "./useShop";
 
 export function CheckoutPage() {
   const navigate = useNavigate();
-  const { summary, orders, placeOrder } = useShop();
+  const { summary, orders, submitOrder } = useShop();
   const {
     loyalty,
     totalBalance,
@@ -59,6 +60,9 @@ export function CheckoutPage() {
   );
   const [errors, setErrors] = useState<CheckoutErrors>({});
   const [placedOrderCode, setPlacedOrderCode] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [idempotencyKey] = useState(() => createIdempotencyKey());
 
   if (placedOrderCode !== null) {
     return <Navigate to={`/don-hang/${placedOrderCode}`} replace />;
@@ -97,8 +101,9 @@ export function CheckoutPage() {
     setUsePoints((prev) => !prev);
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
+    if (isSubmitting) return;
     const draft: CheckoutDraft = {
       phone: effectivePhone,
       customerName,
@@ -115,42 +120,66 @@ export function CheckoutPage() {
       return;
     }
 
-    const created = placeOrder(draft, { pointsDiscount });
-    if (
-      loyalty.isZaloLinked &&
-      (pointsDiscount > 0 || estEarn > 0 || finalTotal > 0)
-    ) {
-      recordOrderPoints({
-        orderCode: created.code,
-        redeemedPoints: pointsDiscount,
-        earnedPoints: estEarn,
-        orderTotal: finalTotal,
+    setSubmitError(null);
+    setIsSubmitting(true);
+    try {
+      const created = await submitOrder(draft, {
+        pointsDiscount,
+        idempotencyKey,
       });
+      if (
+        loyalty.isZaloLinked &&
+        (pointsDiscount > 0 || estEarn > 0 || finalTotal > 0)
+      ) {
+        recordOrderPoints({
+          orderCode: created.code,
+          redeemedPoints: pointsDiscount,
+          earnedPoints: estEarn,
+          orderTotal: finalTotal,
+        });
+      }
+      setPlacedOrderCode(created.code);
+    } catch {
+      setSubmitError(
+        "Không gửi được đơn hàng, vui lòng kiểm tra mạng và bấm Đặt hàng lại.",
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-    setPlacedOrderCode(created.code);
   };
 
   const stickySubmit = (
-    <div className="flex items-center justify-between border-t border-line bg-card/98 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xs">
-      <div>
-        <span className="block text-[11px] text-muted">
-          {shopMessages.checkout.summaryLine(
-            summary.totalItems,
-            summary.shakerGiftCount,
-          )}{" "}
-          · 0đ ship
-        </span>
-        <strong className="text-lg font-extrabold text-brand tabular-nums">
-          {formatVnd(finalTotal)}
-        </strong>
+    <div className="border-t border-line bg-card/98 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xs">
+      {submitError && (
+        <p
+          role="alert"
+          className="mb-2 rounded-lg bg-brand-weak px-2.5 py-1.5 text-xs font-semibold text-brand-ink"
+        >
+          {submitError}
+        </p>
+      )}
+      <div className="flex items-center justify-between">
+        <div>
+          <span className="block text-[11px] text-muted">
+            {shopMessages.checkout.summaryLine(
+              summary.totalItems,
+              summary.shakerGiftCount,
+            )}{" "}
+            · 0đ ship
+          </span>
+          <strong className="text-lg font-extrabold text-brand tabular-nums">
+            {formatVnd(finalTotal)}
+          </strong>
+        </div>
+        <button
+          type="submit"
+          form="checkout-form"
+          disabled={isSubmitting}
+          className="rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white active:opacity-85 disabled:opacity-60"
+        >
+          {isSubmitting ? "Đang gửi đơn..." : shopMessages.checkout.submitCta}
+        </button>
       </div>
-      <button
-        type="submit"
-        form="checkout-form"
-        className="rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white active:opacity-85"
-      >
-        {shopMessages.checkout.submitCta}
-      </button>
     </div>
   );
 

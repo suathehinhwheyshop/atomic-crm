@@ -51,6 +51,10 @@ export interface ShopContextValue {
     draft: CheckoutDraft,
     options?: { pointsDiscount?: number },
   ) => PlacedOrder;
+  submitOrder: (
+    draft: CheckoutDraft,
+    options?: { pointsDiscount?: number; idempotencyKey?: string },
+  ) => Promise<PlacedOrder>;
   markOrderTransferred: (code: string) => void;
 }
 

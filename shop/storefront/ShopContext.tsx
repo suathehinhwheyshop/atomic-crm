@@ -18,6 +18,7 @@ import {
   type PlacedOrder,
 } from "./cart";
 import { LoyaltyContext } from "./useLoyalty";
+import { createIdempotencyKey, submitOrderToBackend } from "./orderApi";
 import {
   DEFAULT_SHOP_STORAGE,
   ShopContext,
@@ -161,6 +162,71 @@ export function ShopProvider({
           total: Math.max(0, currentSummary.total - pointsDiscount),
           transferConfirmedByCustomer: false,
           lines: orderLines,
+        };
+        setOrders((current) => [created, ...current]);
+        setCart((current) => ({
+          ...current,
+          items: [],
+        }));
+        return created;
+      },
+      submitOrder: async (draft, options) => {
+        const currentSummary = computeCartSummary(cart, { isVip });
+        const pointsDiscount = Math.max(
+          0,
+          Math.min(currentSummary.total, options?.pointsDiscount ?? 0),
+        );
+        const fallbackCode = generateOrderCode(orders.length);
+        const orderLines: PlacedOrder["lines"] = currentSummary.lines.map(
+          (line) => ({
+            title: `${line.product.shortName} (${line.size.label})`,
+            subtitle: line.item.flavor,
+            quantity: line.item.quantity,
+            lineTotal: line.lineTotal - line.noGiftDiscount,
+            isGift: false,
+          }),
+        );
+        if (currentSummary.shakerGiftCount > 0) {
+          orderLines.push({
+            title: SHAKER_GIFT.name,
+            subtitle: "Quà tặng kèm",
+            quantity: currentSummary.shakerGiftCount,
+            lineTotal: 0,
+            isGift: true,
+          });
+        }
+        const candidate: PlacedOrder = {
+          code: fallbackCode,
+          createdAt: new Date().toISOString(),
+          customerName: draft.customerName.trim(),
+          phone: normalizePhone(draft.phone),
+          deliveryMode: draft.deliveryMode,
+          address: draft.address.trim(),
+          pickupBranch: draft.pickupBranch,
+          paymentMethod: draft.paymentMethod,
+          note: draft.note.trim(),
+          subtotal: currentSummary.regularSubtotal,
+          discountTotal:
+            currentSummary.vipSavings +
+            currentSummary.noGiftSavings +
+            currentSummary.couponSavings +
+            pointsDiscount,
+          total: Math.max(0, currentSummary.total - pointsDiscount),
+          transferConfirmedByCustomer: false,
+          lines: orderLines,
+        };
+
+        const result = await submitOrderToBackend({
+          idempotencyKey: options?.idempotencyKey ?? createIdempotencyKey(),
+          order: candidate,
+          couponCode: currentSummary.couponApplied ? cart.appliedCoupon : null,
+          isVip,
+          pointsUsed: pointsDiscount,
+        });
+
+        const created: PlacedOrder = {
+          ...candidate,
+          code: result.code,
         };
         setOrders((current) => [created, ...current]);
         setCart((current) => ({
