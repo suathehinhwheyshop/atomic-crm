@@ -81,6 +81,11 @@ Unlike `ops/` and `prototype/`, the storefront uses `shop/` as its Vite root
   `100.000đ`, `1.000.000đ`) rather than abbreviations like `50k`/`100k` in the wallet.
   VIP tier unlocks at `5.000.000đ` cumulative purchase history and grants VIP pricing
   plus 1 monthly `100.000đ` voucher for orders from `1.000.000đ`.
+- Points ledger & sales-file sync: keep an append-only ledger keyed by normalized
+  phone (`0xxxxxxxxx`) and deduplicated by `(order_code, source)`. Historical spend
+  and points from Nov 2026 onward are imported from the owner's Sapo sales export
+  (completed/paid orders only, excluding `thanh_ly` items, with automatic clawback
+  entries on cancellations/returns).
 
 ## Hosting: Cloudflare Pages
 

@@ -125,3 +125,7 @@ Names only. No secret is needed for the storefront at this stage.
     - Daily check-in: `+2.000đ/day`, capped at `50.000đ/month` (25 days) and unspent check-in bucket `<= 50.000đ`.
     - Redemption: up to `10%` (`<= 100.000đ`) on any eligible order from `1.000.000đ`.
     - VIP tier: unlocked at `5.000.000đ` cumulative purchase spend; grants VIP pricing on main products plus 1 monthly VIP voucher (`100.000đ` off orders from `1.000.000đ`).
+    - Transparent points ledger & historical sales-file ingestion (from Nov 2026 onward, confirmed 2026-12-08):
+      - Store points as an append-only ledger (`shop_point_ledger`) keyed by normalized phone (`0xxxxxxxxx`), never as a manually edited balance.
+      - Initial bootstrap + periodic sync uses the owner's Sapo sales export file (contains `order_code`, `date`, `phone`, `status`, `paid_amount`, `product/SKU`) before live Sapo webhook integration.
+      - Enforced safeguards: idempotent unique key on `(order_code, source)` to prevent duplicate credit on overlapping exports; credit `1%` and accumulate `lifetime_spend` only for completed/paid orders; exclude clearance (`thanh_ly`) items; record a negative clawback entry if a previously credited order later turns cancelled/returned; ignore walk-in orders without a valid phone.
