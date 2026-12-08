@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { render } from "vitest-browser-react";
 
 import { ShopRoutes } from "../App";
+import { ENABLE_BANK_TRANSFER_QR, ENABLE_VIP_PRICING } from "../config";
 import type { Diagnostics } from "../device-check/diagnostics";
 import { memoryStore } from "../device-check/memoryStore";
 import { LoyaltyProvider } from "./LoyaltyContext";
@@ -109,13 +110,21 @@ describe("Phase 1 storefront flow", () => {
       .getByLabelText("Địa chỉ nhận hàng")
       .fill("123 Cầu Giấy, Quận Cầu Giấy, Hà Nội");
 
+    if (!ENABLE_BANK_TRANSFER_QR) {
+      await expect
+        .element(screen.getByText("Chuyển khoản bằng mã QR"))
+        .not.toBeInTheDocument();
+    }
+
     await screen.getByRole("button", { name: "Xác nhận đặt hàng" }).click();
 
-    // Lands on order confirmation with order code WS-1024 and transfer note WS1024.
+    // Lands on order confirmation with order code WS-1024.
     await expect
       .element(screen.getByRole("heading", { name: "Đã nhận đơn WS-1024" }))
       .toBeVisible();
-    await expect.element(screen.getByText("WS1024")).toBeVisible();
+    if (ENABLE_BANK_TRANSFER_QR) {
+      await expect.element(screen.getByText("WS1024")).toBeVisible();
+    }
   });
 
   it("shows preorder badge and CTA on a preorder product", async () => {
@@ -168,42 +177,53 @@ describe("Phase 1 storefront flow", () => {
       .element(screen.getByText(/Đã điểm danh hôm nay \(\+2\.000đ\)/))
       .toBeVisible();
 
-    // Activate VIP pricing using a valid Vietnamese mobile number.
-    await screen.getByRole("button", { name: /Đặc quyền Giá VIP/ }).click();
-    await screen.getByLabelText("Số điện thoại VIP").fill("0912345678");
-    await screen.getByRole("button", { name: "Kiểm tra & mở Giá VIP" }).click();
+    if (ENABLE_VIP_PRICING) {
+      await screen.getByRole("button", { name: /Đặc quyền Giá VIP/ }).click();
+      await screen.getByLabelText("Số điện thoại VIP").fill("0912345678");
+      await screen
+        .getByRole("button", { name: "Kiểm tra & mở Giá VIP" })
+        .click();
 
-    await expect
-      .element(screen.getByText(/WHEYSHOP VIP · 0912345678/))
-      .toBeVisible();
+      await expect
+        .element(screen.getByText(/WHEYSHOP VIP · 0912345678/))
+        .toBeVisible();
+    } else {
+      await expect
+        .element(screen.getByRole("button", { name: /Đặc quyền Giá VIP/ }))
+        .not.toBeInTheDocument();
+    }
   });
 
-  it("recalculates price after WSGG30 coupon and cart totals when VIP is active", async () => {
+  it("recalculates price after WSGG30 coupon and hides VIP when disabled", async () => {
     const screen = await renderStorefront(
       "/san-pham/100-whey-gold-standard-5lbs-2-3kg-13-2x",
     );
 
-    // Before VIP: price after WSGG30 is based on regular price (2,950,000 - 30,000 = 2,920,000đ).
+    // Regular price after WSGG30 (2,950,000 - 30,000 = 2,920,000đ).
     await expect.element(screen.getByText(/2\.920\.000đ/)).toBeVisible();
+
+    if (!ENABLE_VIP_PRICING) {
+      await expect
+        .element(screen.getByRole("button", { name: /Đặc quyền Giá VIP/ }))
+        .not.toBeInTheDocument();
+      return;
+    }
 
     // Activate VIP from product page strip.
     await screen.getByRole("button", { name: /Đặc quyền Giá VIP/ }).click();
     await screen.getByLabelText("Số điện thoại VIP").fill("0912345678");
     await screen.getByRole("button", { name: "Kiểm tra & mở Giá VIP" }).click();
 
-    // After VIP: 2,950,000 * 0.95 rounded to 10k = 2,800,000đ; after WSGG30 = 2,770,000đ.
     await expect.element(screen.getByText(/2\.770\.000đ/)).toBeVisible();
     await expect
       .element(screen.getByRole("button", { name: /Đặt trước · 2\.800\.000đ/ }))
       .toBeVisible();
 
-    // Select flavor and gift before buying now.
     await screen.getByRole("button", { name: "Cookies & Cream" }).click();
     await screen
       .getByRole("button", { name: /Bình lắc WheyShop 700ml/ })
       .click();
 
-    // Buy now -> cart reflects VIP subtotal (2,800,000đ) and 150,000đ VIP discount.
     await screen
       .getByRole("button", { name: /Đặt trước · 2\.800\.000đ/ })
       .click();
@@ -251,18 +271,24 @@ describe("Phase 1 storefront flow", () => {
     await expect.element(screen.getByText("Combo")).not.toBeInTheDocument();
   });
 
-  it("opens membership tier benefits sheet from wallet with 5M VIP threshold and 100k monthly voucher", async () => {
+  it("hides VIP membership tier controls on wallet when VIP is disabled", async () => {
     const screen = await renderStorefront("/don-hang");
 
-    await screen.getByRole("button", { name: /HẠNG THÀNH VIÊN/ }).click();
-    await expect
-      .element(
-        screen.getByRole("dialog", { name: "Hạng thẻ và ưu đãi thành viên" }),
-      )
-      .toBeVisible();
-    await expect
-      .element(screen.getByText(/Voucher VIP giảm 100\.000đ/))
-      .toBeVisible();
+    if (ENABLE_VIP_PRICING) {
+      await screen.getByRole("button", { name: /HẠNG THÀNH VIÊN/ }).click();
+      await expect
+        .element(
+          screen.getByRole("dialog", { name: "Hạng thẻ và ưu đãi thành viên" }),
+        )
+        .toBeVisible();
+      await expect
+        .element(screen.getByText(/Voucher VIP giảm 100\.000đ/))
+        .toBeVisible();
+    } else {
+      await expect
+        .element(screen.getByRole("button", { name: /HẠNG THÀNH VIÊN/ }))
+        .not.toBeInTheDocument();
+    }
   });
 
   it("keeps the phase 0 device check reachable at /device-check", async () => {

@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router";
 
+import { ENABLE_VIP_PRICING } from "../config";
 import { formatVnd } from "./format";
 import {
   CHECKIN_BUCKET_CAP,
@@ -102,6 +103,7 @@ export function CheckinWidget() {
 
 export function VipStrip({ compact = false }: { compact?: boolean }) {
   const { loyalty, openVipSheet } = useLoyalty();
+  if (!ENABLE_VIP_PRICING) return null;
 
   return (
     <button
@@ -178,18 +180,20 @@ export function WalletCard() {
             <Wallet className="h-3.5 w-3.5" />
             {loyalty.isVip ? "Ví điểm VIP WheyShop" : "Ví điểm WheyShop"}
           </span>
-          <button
-            type="button"
-            onClick={openTierSheet}
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold tracking-wide active:opacity-85 ${
-              loyalty.isVip
-                ? "vip-btn-gold"
-                : "border border-[#ffe08a]/45 bg-[#ffe08a]/12 text-[#ffe08a]"
-            }`}
-          >
-            <Crown className="h-3 w-3" />
-            {loyalty.isVip ? "HẠNG VIP · ƯU ĐÃI ›" : "HẠNG THÀNH VIÊN ›"}
-          </button>
+          {ENABLE_VIP_PRICING && (
+            <button
+              type="button"
+              onClick={openTierSheet}
+              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10.5px] font-extrabold tracking-wide active:opacity-85 ${
+                loyalty.isVip
+                  ? "vip-btn-gold"
+                  : "border border-[#ffe08a]/45 bg-[#ffe08a]/12 text-[#ffe08a]"
+              }`}
+            >
+              <Crown className="h-3 w-3" />
+              {loyalty.isVip ? "HẠNG VIP · ƯU ĐÃI ›" : "HẠNG THÀNH VIÊN ›"}
+            </button>
+          )}
         </div>
 
         <div className="vip-gold-text mt-2 text-[28px] leading-tight font-extrabold tracking-tight tabular-nums">
@@ -203,37 +207,38 @@ export function WalletCard() {
           </p>
         </div>
 
-        {/* Clickable purchase history tier progress bar */}
-        <button
-          type="button"
-          onClick={openTierSheet}
-          className="mt-3 block w-full rounded-xl border border-[#ffe08a]/25 bg-white/6 p-3 text-left active:bg-white/10"
-        >
-          <div className="flex items-center justify-between gap-2 text-[11px]">
-            <span className="text-white/80">
-              Tích lũy lịch sử mua:{" "}
-              <strong className="text-white tabular-nums">
-                {formatVnd(loyalty.lifetimeSpend)}
-              </strong>{" "}
-              / {formatVnd(VIP_SPEND_THRESHOLD)}
+        {ENABLE_VIP_PRICING && (
+          <button
+            type="button"
+            onClick={openTierSheet}
+            className="mt-3 block w-full rounded-xl border border-[#ffe08a]/25 bg-white/6 p-3 text-left active:bg-white/10"
+          >
+            <div className="flex items-center justify-between gap-2 text-[11px]">
+              <span className="text-white/80">
+                Tích lũy lịch sử mua:{" "}
+                <strong className="text-white tabular-nums">
+                  {formatVnd(loyalty.lifetimeSpend)}
+                </strong>{" "}
+                / {formatVnd(VIP_SPEND_THRESHOLD)}
+              </span>
+              <span className="vip-gold-text inline-flex shrink-0 items-center font-bold">
+                Ưu đãi
+                <ChevronRight className="h-3.5 w-3.5" />
+              </span>
+            </div>
+            <progress
+              value={spendProgress}
+              max={VIP_SPEND_THRESHOLD}
+              aria-label="Tiến độ tích lũy lên hạng VIP"
+              className="vip-tier-progress mt-2 block h-1.5 w-full overflow-hidden rounded-full"
+            />
+            <span className="mt-1.5 block text-[10.5px] text-white/75">
+              {loyalty.isVip
+                ? "Đang ở Hạng VIP · Hưởng Giá VIP & Voucher 100.000đ mỗi tháng"
+                : `Còn ${formatVnd(remainingToVip)} để lên Hạng VIP (nhận Giá VIP + Voucher 100.000đ/tháng)`}
             </span>
-            <span className="vip-gold-text inline-flex shrink-0 items-center font-bold">
-              Ưu đãi
-              <ChevronRight className="h-3.5 w-3.5" />
-            </span>
-          </div>
-          <progress
-            value={spendProgress}
-            max={VIP_SPEND_THRESHOLD}
-            aria-label="Tiến độ tích lũy lên hạng VIP"
-            className="vip-tier-progress mt-2 block h-1.5 w-full overflow-hidden rounded-full"
-          />
-          <span className="mt-1.5 block text-[10.5px] text-white/75">
-            {loyalty.isVip
-              ? "Đang ở Hạng VIP · Hưởng Giá VIP & Voucher 100.000đ mỗi tháng"
-              : `Còn ${formatVnd(remainingToVip)} để lên Hạng VIP (nhận Giá VIP + Voucher 100.000đ/tháng)`}
-          </span>
-        </button>
+          </button>
+        )}
 
         <div className="mt-3.5 grid grid-cols-2 gap-2">
           <div className="rounded-xl border border-[#ffe08a]/20 bg-white/6 px-3 py-2 text-[11px]">

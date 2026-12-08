@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 
+import { ENABLE_VIP_PRICING } from "../config";
 import type { KeyValueStore } from "../device-check/stores";
 import { normalizePhone } from "./cart";
 import {
@@ -60,24 +61,34 @@ export function LoyaltyProvider({
   const isVipVoucherClaimedThisMonth =
     loyalty.vipVoucherClaimedMonth === currentMonth;
 
+  const effectiveLoyalty = useMemo(
+    () =>
+      ENABLE_VIP_PRICING ? loyalty : { ...loyalty, isVip: false, vipPhone: "" },
+    [loyalty],
+  );
+
   const value = useMemo<LoyaltyContextValue>(
     () => ({
-      loyalty,
+      loyalty: effectiveLoyalty,
       totalBalance,
       checkinStatus,
       toast,
       isZaloSheetOpen,
-      isVipSheetOpen,
-      isTierSheetOpen,
+      isVipSheetOpen: ENABLE_VIP_PRICING ? isVipSheetOpen : false,
+      isTierSheetOpen: ENABLE_VIP_PRICING ? isTierSheetOpen : false,
       isVipVoucherClaimedThisMonth,
       openZaloSheet: () => setIsZaloSheetOpen(true),
       closeZaloSheet: () => {
         setPendingCheckin(false);
         setIsZaloSheetOpen(false);
       },
-      openVipSheet: () => setIsVipSheetOpen(true),
+      openVipSheet: () => {
+        if (ENABLE_VIP_PRICING) setIsVipSheetOpen(true);
+      },
       closeVipSheet: () => setIsVipSheetOpen(false),
-      openTierSheet: () => setIsTierSheetOpen(true),
+      openTierSheet: () => {
+        if (ENABLE_VIP_PRICING) setIsTierSheetOpen(true);
+      },
       closeTierSheet: () => setIsTierSheetOpen(false),
       confirmZaloLink: () => {
         setIsZaloSheetOpen(false);
@@ -163,6 +174,7 @@ export function LoyaltyProvider({
     }),
     [
       loyalty,
+      effectiveLoyalty,
       totalBalance,
       checkinStatus,
       currentMonth,

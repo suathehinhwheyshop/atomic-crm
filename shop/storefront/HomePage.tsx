@@ -14,6 +14,7 @@ import {
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router";
 
+import { ENABLE_VIP_PRICING } from "../config";
 import {
   CATEGORIES,
   COUPON_WSGG30,
@@ -249,53 +250,54 @@ function DealsVoucherShowcase({
       </div>
 
       <div className="mt-3 space-y-2.5">
-        {/* VIP Monthly Voucher: 100.000đ for orders from 1.000.000đ (1x/month) */}
-        <article className="vip-surface flex items-stretch overflow-hidden rounded-2xl text-white">
-          <div className="voucher-stub relative flex w-24 shrink-0 flex-col items-center justify-center bg-black/35 px-2 py-3 text-center">
-            <Crown className="vip-gold-text h-4 w-4" />
-            <strong className="vip-gold-text mt-1 text-sm leading-none font-extrabold tabular-nums">
-              {formatVnd(VIP_MONTHLY_VOUCHER.discount)}
-            </strong>
-            <span className="mt-1 rounded-full bg-[#ffd86b]/20 px-2 py-0.5 text-[9px] font-extrabold text-[#ffe8a3]">
-              VIP THÁNG
-            </span>
-          </div>
-          <div className="flex min-w-0 flex-1 items-center justify-between gap-2.5 py-3 pr-3 pl-4">
-            <div className="min-w-0 text-xs">
-              <strong className="vip-gold-text block text-[13.5px] font-extrabold">
-                Voucher VIP giảm {formatVnd(VIP_MONTHLY_VOUCHER.discount)}
+        {ENABLE_VIP_PRICING && (
+          <article className="vip-surface flex items-stretch overflow-hidden rounded-2xl text-white">
+            <div className="voucher-stub relative flex w-24 shrink-0 flex-col items-center justify-center bg-black/35 px-2 py-3 text-center">
+              <Crown className="vip-gold-text h-4 w-4" />
+              <strong className="vip-gold-text mt-1 text-sm leading-none font-extrabold tabular-nums">
+                {formatVnd(VIP_MONTHLY_VOUCHER.discount)}
               </strong>
-              <p className="mt-0.5 text-[11px] text-white/80">
-                Đơn từ {formatVnd(VIP_MONTHLY_VOUCHER.minSubtotal)} · 1 lần mỗi
-                tháng
-              </p>
-              <span className="mt-1 inline-block text-[10px] text-white/65">
-                Khách tích lũy từ {formatVnd(VIP_SPEND_THRESHOLD)}
+              <span className="mt-1 rounded-full bg-[#ffd86b]/20 px-2 py-0.5 text-[9px] font-extrabold text-[#ffe8a3]">
+                VIP THÁNG
               </span>
             </div>
-            {loyalty.isVip ? (
-              <button
-                type="button"
-                onClick={claimVipMonthlyVoucher}
-                disabled={isVipVoucherClaimedThisMonth}
-                className="vip-btn-gold inline-flex shrink-0 items-center gap-1 rounded-xl px-3 py-2 text-xs font-extrabold active:opacity-90 disabled:opacity-75"
-              >
-                {isVipVoucherClaimedThisMonth && (
-                  <Check className="h-3.5 w-3.5" />
-                )}
-                {isVipVoucherClaimedThisMonth ? "Đã lưu" : "Lưu mã"}
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={openVipSheet}
-                className="vip-btn-gold shrink-0 rounded-xl px-3 py-2 text-xs font-extrabold active:opacity-90"
-              >
-                Mở VIP
-              </button>
-            )}
-          </div>
-        </article>
+            <div className="flex min-w-0 flex-1 items-center justify-between gap-2.5 py-3 pr-3 pl-4">
+              <div className="min-w-0 text-xs">
+                <strong className="vip-gold-text block text-[13.5px] font-extrabold">
+                  Voucher VIP giảm {formatVnd(VIP_MONTHLY_VOUCHER.discount)}
+                </strong>
+                <p className="mt-0.5 text-[11px] text-white/80">
+                  Đơn từ {formatVnd(VIP_MONTHLY_VOUCHER.minSubtotal)} · 1 lần
+                  mỗi tháng
+                </p>
+                <span className="mt-1 inline-block text-[10px] text-white/65">
+                  Khách tích lũy từ {formatVnd(VIP_SPEND_THRESHOLD)}
+                </span>
+              </div>
+              {loyalty.isVip ? (
+                <button
+                  type="button"
+                  onClick={claimVipMonthlyVoucher}
+                  disabled={isVipVoucherClaimedThisMonth}
+                  className="vip-btn-gold inline-flex shrink-0 items-center gap-1 rounded-xl px-3 py-2 text-xs font-extrabold active:opacity-90 disabled:opacity-75"
+                >
+                  {isVipVoucherClaimedThisMonth && (
+                    <Check className="h-3.5 w-3.5" />
+                  )}
+                  {isVipVoucherClaimedThisMonth ? "Đã lưu" : "Lưu mã"}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={openVipSheet}
+                  className="vip-btn-gold shrink-0 rounded-xl px-3 py-2 text-xs font-extrabold active:opacity-90"
+                >
+                  Mở VIP
+                </button>
+              )}
+            </div>
+          </article>
+        )}
 
         {/* Voucher 1: WSGG30 */}
         <article className="flex items-stretch overflow-hidden rounded-2xl border border-[#ffd8cb] bg-card shadow-2xs">

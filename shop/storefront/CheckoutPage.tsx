@@ -2,6 +2,7 @@ import { ArrowLeft, Coins, Crown, Lock, ShieldCheck } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
 
+import { ENABLE_BANK_TRANSFER_QR } from "../config";
 import {
   BRANCHES,
   COUPON_WSGG30,
@@ -52,7 +53,9 @@ export function CheckoutPage() {
   const [pickupBranch, setPickupBranch] = useState<BranchId>(
     () => lastOrder?.pickupBranch ?? "hn",
   );
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("qr");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(() =>
+    ENABLE_BANK_TRANSFER_QR ? "qr" : "cod",
+  );
   const [note, setNote] = useState("");
   const [usePoints, setUsePoints] = useState(true);
   const [isEditingRecipient, setIsEditingRecipient] = useState(
@@ -401,29 +404,31 @@ export function CheckoutPage() {
           </h2>
 
           <div className="mt-2.5 space-y-2 text-xs">
-            <button
-              type="button"
-              onClick={() => setPaymentMethod("qr")}
-              className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left ${
-                paymentMethod === "qr" ? "border-ink" : "border-line"
-              }`}
-            >
-              <span
-                className={`mt-0.5 h-4 w-4 shrink-0 rounded-full ${
-                  paymentMethod === "qr"
-                    ? "border-[5px] border-ink"
-                    : "border-[1.5px] border-muted/40"
+            {ENABLE_BANK_TRANSFER_QR && (
+              <button
+                type="button"
+                onClick={() => setPaymentMethod("qr")}
+                className={`flex w-full items-start gap-3 rounded-xl border p-3 text-left ${
+                  paymentMethod === "qr" ? "border-ink" : "border-line"
                 }`}
-              />
-              <div>
-                <strong className="block text-[13px] text-ink">
-                  {shopMessages.checkout.payQrTitle}
-                </strong>
-                <span className="text-muted">
-                  {shopMessages.checkout.payQrSub}
-                </span>
-              </div>
-            </button>
+              >
+                <span
+                  className={`mt-0.5 h-4 w-4 shrink-0 rounded-full ${
+                    paymentMethod === "qr"
+                      ? "border-[5px] border-ink"
+                      : "border-[1.5px] border-muted/40"
+                  }`}
+                />
+                <div>
+                  <strong className="block text-[13px] text-ink">
+                    {shopMessages.checkout.payQrTitle}
+                  </strong>
+                  <span className="text-muted">
+                    {shopMessages.checkout.payQrSub}
+                  </span>
+                </div>
+              </button>
+            )}
 
             <button
               type="button"
