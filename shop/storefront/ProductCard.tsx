@@ -1,4 +1,5 @@
 import { Plus, Star } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router";
 
 import { findSize, isClearanceProduct, type Product } from "./catalog";
@@ -6,6 +7,7 @@ import { discountPercent, formatVnd, pricePerServing } from "./format";
 import { computeVipPrice } from "./loyalty";
 import { shopMessages } from "./messages";
 import { ProductArtwork } from "./ProductArtwork";
+import { QuickAddSheet } from "./QuickAddSheet";
 import { useLoyalty } from "./useLoyalty";
 import { useShop } from "./useShop";
 
@@ -17,6 +19,7 @@ interface ProductCardProps {
 export function ProductCard({ product, compact = false }: ProductCardProps) {
   const { addItem } = useShop();
   const { loyalty } = useLoyalty();
+  const [quickAddOpen, setQuickAddOpen] = useState(false);
   const defaultSize = findSize(product);
   const isClearance = isClearanceProduct(product);
   const vipUnitPrice = computeVipPrice(defaultSize.price, isClearance);
@@ -40,12 +43,21 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
   const perServing = pricePerServing(displayPrice, defaultSize.servings);
   const isPreorder = product.status === "preorder";
 
+  const needsOptionSheet =
+    product.sizes.length > 1 ||
+    product.flavors.length > 0 ||
+    product.hasShakerGift;
+
   const handleQuickAdd = () => {
+    if (needsOptionSheet) {
+      setQuickAddOpen(true);
+      return;
+    }
     addItem({
       slug: product.slug,
       sizeId: defaultSize.id,
-      flavor: product.flavors[0] ?? "",
-      gift: product.hasShakerGift ? "shaker" : "none",
+      flavor: "",
+      gift: "none",
       productLabel: product.shortName,
     });
   };
@@ -168,6 +180,12 @@ export function ProductCard({ product, compact = false }: ProductCardProps) {
           )}
         </div>
       </div>
+      {quickAddOpen && (
+        <QuickAddSheet
+          product={product}
+          onClose={() => setQuickAddOpen(false)}
+        />
+      )}
     </article>
   );
 }

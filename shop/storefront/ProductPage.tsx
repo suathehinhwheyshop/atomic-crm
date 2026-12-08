@@ -43,16 +43,19 @@ export function ProductPage() {
   const { loyalty, openVipSheet } = useLoyalty();
   const product = findProduct(slug ?? "");
   const galleryRef = useRef<HTMLDivElement>(null);
+  const flavorSectionRef = useRef<HTMLDivElement>(null);
+  const giftSectionRef = useRef<HTMLDivElement>(null);
 
   const [selectedSizeId, setSelectedSizeId] = useState<string>(
     () => product?.sizes[product.sizes.length - 1]?.id ?? "",
   );
-  const [selectedFlavor, setSelectedFlavor] = useState<string>(
-    () => product?.flavors[0] ?? "",
+  const [selectedFlavor, setSelectedFlavor] = useState<string>(() =>
+    product && product.flavors.length === 1 ? product.flavors[0] : "",
   );
-  const [giftChoice, setGiftChoice] = useState<GiftOption>(() =>
-    product?.hasShakerGift ? "shaker" : "none",
+  const [giftChoice, setGiftChoice] = useState<GiftOption | null>(() =>
+    product?.hasShakerGift ? null : "none",
   );
+  const [selectionError, setSelectionError] = useState<string | null>(null);
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [zoomedImage, setZoomedImage] = useState<string | null>(null);
 
@@ -108,9 +111,17 @@ export function ProductPage() {
   const perServing = pricePerServing(displayPrice, activeSize.servings);
   const isCouponSaved = cart.savedCoupon === COUPON_WSGG30.code;
   const canUseWsgg30 = displayPrice >= COUPON_WSGG30.minSubtotal;
-  const activeFlavor = selectedFlavor || product.flavors[0] || "";
-  const isPreorder = isFlavorPreorder(product, activeFlavor);
-  const effectiveGift: GiftOption = product.hasShakerGift ? giftChoice : "none";
+  const activeFlavor =
+    product.flavors.length === 1 ? product.flavors[0] : selectedFlavor;
+  const needsFlavorChoice = product.flavors.length > 1;
+  const needsGiftChoice = product.hasShakerGift;
+  const isPreorder = isFlavorPreorder(
+    product,
+    activeFlavor || product.flavors[0] || "",
+  );
+  const effectiveGift: GiftOption = product.hasShakerGift
+    ? (giftChoice ?? "none")
+    : "none";
 
   const hasRating =
     product.ratingAvg !== undefined && (product.ratingCount ?? 0) > 0;
@@ -135,7 +146,29 @@ export function ProductPage() {
     }
   };
 
-  const handleAddToCart = () => {
+  const validateOptions = (): boolean => {
+    if (needsFlavorChoice && !selectedFlavor) {
+      setSelectionError("Vui lòng chọn hương vị trước khi thêm vào giỏ.");
+      flavorSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      return false;
+    }
+    if (needsGiftChoice && giftChoice === null) {
+      setSelectionError("Vui lòng chọn quà tặng kèm hoặc giảm 30.000đ.");
+      giftSectionRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+      return false;
+    }
+    setSelectionError(null);
+    return true;
+  };
+
+  const handleAddToCart = (): boolean => {
+    if (!validateOptions()) return false;
     addItem({
       slug: product.slug,
       sizeId: activeSize.id,
@@ -143,41 +176,52 @@ export function ProductPage() {
       gift: effectiveGift,
       productLabel: product.shortName,
     });
+    return true;
   };
 
   const handleBuyNow = () => {
-    handleAddToCart();
+    if (!handleAddToCart()) return;
     navigate("/gio-hang");
   };
 
   const oaChatHref = ZALO_OA_ID ? zaloOaChatUrl(ZALO_OA_ID) : "/don-hang";
 
   const stickyBar = (
-    <div className="flex items-center gap-2 border-t border-line bg-card/98 px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-xs">
-      <a
-        href={oaChatHref}
-        aria-label={shopMessages.product.chatConsult}
-        className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line text-ink active:bg-paper"
-      >
-        <MessageCircle className="h-5 w-5" strokeWidth={1.85} />
-      </a>
-      <button
-        type="button"
-        onClick={handleAddToCart}
-        className="h-11 flex-1 rounded-xl border-[1.5px] border-ink text-xs font-bold text-ink active:opacity-80"
-      >
-        {shopMessages.product.addToCart}
-      </button>
-      <button
-        type="button"
-        onClick={handleBuyNow}
-        className="h-11 flex-[1.25] rounded-xl bg-brand text-xs font-bold text-white active:opacity-85"
-      >
-        {isPreorder
-          ? shopMessages.product.preorderCta
-          : shopMessages.product.buyNow}{" "}
-        · {formatVnd(displayPrice)}
-      </button>
+    <div className="border-t border-line bg-card/98 px-3 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-xs">
+      {selectionError && (
+        <p
+          role="alert"
+          className="mb-2 rounded-lg bg-brand-weak px-2.5 py-1.5 text-center text-xs font-semibold text-brand-ink"
+        >
+          {selectionError}
+        </p>
+      )}
+      <div className="flex items-center gap-2">
+        <a
+          href={oaChatHref}
+          aria-label={shopMessages.product.chatConsult}
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line text-ink active:bg-paper"
+        >
+          <MessageCircle className="h-5 w-5" strokeWidth={1.85} />
+        </a>
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="h-11 flex-1 rounded-xl border-[1.5px] border-ink text-xs font-bold text-ink active:opacity-80"
+        >
+          {shopMessages.product.addToCart}
+        </button>
+        <button
+          type="button"
+          onClick={handleBuyNow}
+          className="h-11 flex-[1.25] rounded-xl bg-brand text-xs font-bold text-white active:opacity-85"
+        >
+          {isPreorder
+            ? shopMessages.product.preorderCta
+            : shopMessages.product.buyNow}{" "}
+          · {formatVnd(displayPrice)}
+        </button>
+      </div>
     </div>
   );
 
@@ -500,10 +544,20 @@ export function ProductPage() {
         )}
 
         {product.flavors.length > 0 && (
-          <div className="mt-4 border-t border-line pt-3.5">
-            <strong className="block text-xs text-ink">
-              {shopMessages.product.flavorHeading}
-            </strong>
+          <div
+            ref={flavorSectionRef}
+            className="mt-4 border-t border-line pt-3.5"
+          >
+            <div className="flex items-center justify-between">
+              <strong className="block text-xs text-ink">
+                {shopMessages.product.flavorHeading}
+              </strong>
+              {needsFlavorChoice && !selectedFlavor && (
+                <span className="text-[11px] font-semibold text-brand-ink">
+                  Vui lòng chọn vị
+                </span>
+              )}
+            </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {product.flavors.map((flavor) => {
                 const isSelected = flavor === activeFlavor;
@@ -514,7 +568,10 @@ export function ProductPage() {
                   <button
                     key={flavor}
                     type="button"
-                    onClick={() => setSelectedFlavor(flavor)}
+                    onClick={() => {
+                      setSelectedFlavor(flavor);
+                      setSelectionError(null);
+                    }}
                     className={`rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
                       isSelected
                         ? "border-ink bg-ink text-white"
@@ -532,15 +589,28 @@ export function ProductPage() {
         )}
 
         {product.hasShakerGift && (
-          <div className="mt-4 border-t border-line pt-3.5">
-            <h2 className="flex items-center gap-1.5 text-xs font-bold text-ink">
-              <Gift className="h-4 w-4 text-brand" />
-              {shopMessages.product.giftHeading}
-            </h2>
+          <div
+            ref={giftSectionRef}
+            className="mt-4 border-t border-line pt-3.5"
+          >
+            <div className="flex items-center justify-between">
+              <h2 className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                <Gift className="h-4 w-4 text-brand" />
+                {shopMessages.product.giftHeading}
+              </h2>
+              {giftChoice === null && (
+                <span className="text-[11px] font-semibold text-brand-ink">
+                  Vui lòng chọn quà
+                </span>
+              )}
+            </div>
             <div className="mt-2 grid grid-cols-2 gap-2 text-xs">
               <button
                 type="button"
-                onClick={() => setGiftChoice("shaker")}
+                onClick={() => {
+                  setGiftChoice("shaker");
+                  setSelectionError(null);
+                }}
                 className={`rounded-xl border p-2.5 text-left ${
                   giftChoice === "shaker"
                     ? "border-brand bg-brand-weak/55"
@@ -557,7 +627,10 @@ export function ProductPage() {
 
               <button
                 type="button"
-                onClick={() => setGiftChoice("discount30k")}
+                onClick={() => {
+                  setGiftChoice("discount30k");
+                  setSelectionError(null);
+                }}
                 className={`rounded-xl border p-2.5 text-left ${
                   giftChoice === "discount30k"
                     ? "border-brand bg-brand-weak/55"

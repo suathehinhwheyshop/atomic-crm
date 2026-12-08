@@ -59,7 +59,30 @@ describe("Phase 1 storefront flow", () => {
       .element(screen.getByText(/Khoảng 49\.300đ mỗi lần dùng/))
       .toBeVisible();
 
-    // Buy now navigates directly to the cart with the shaker gift and WSGG30 discount.
+    // Clicking buy now before selecting flavor/gift prompts the user to choose.
+    await screen.getByRole("button", { name: /Mua ngay/ }).click();
+    await expect
+      .element(
+        screen.getByText("Vui lòng chọn hương vị trước khi thêm vào giỏ."),
+      )
+      .toBeVisible();
+
+    // Select a flavor, then verify gift selection is still required.
+    await screen
+      .getByRole("button", { name: /Gourmet Chocolate/i })
+      .first()
+      .click();
+    await screen.getByRole("button", { name: /Mua ngay/ }).click();
+    await expect
+      .element(
+        screen.getByText("Vui lòng chọn quà tặng kèm hoặc giảm 30.000đ."),
+      )
+      .toBeVisible();
+
+    // Select the shaker gift, then buy now navigates directly to the cart.
+    await screen
+      .getByRole("button", { name: /Bình lắc WheyShop 700ml/ })
+      .click();
     await screen.getByRole("button", { name: /Mua ngay/ }).click();
 
     await expect
@@ -173,6 +196,12 @@ describe("Phase 1 storefront flow", () => {
     await expect
       .element(screen.getByRole("button", { name: /Đặt trước · 2\.800\.000đ/ }))
       .toBeVisible();
+
+    // Select flavor and gift before buying now.
+    await screen.getByRole("button", { name: "Cookies & Cream" }).click();
+    await screen
+      .getByRole("button", { name: /Bình lắc WheyShop 700ml/ })
+      .click();
 
     // Buy now -> cart reflects VIP subtotal (2,800,000đ) and 150,000đ VIP discount.
     await screen
