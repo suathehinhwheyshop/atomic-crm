@@ -5,9 +5,9 @@
 // WheyShop link whose chat button opens another account.
 export const ZALO_OA_ID = "2976595427428579246";
 
-// Real VIP prices are loaded from gia-vip.csv; bank transfer QR stays hidden
-// until the receiving bank account details are provided.
-export const ENABLE_VIP_PRICING = true;
+// VIP pricing stays temporarily disabled until the real VIP customer phone list
+// is imported; bank transfer QR stays disabled until bank details are provided.
+export const ENABLE_VIP_PRICING = false;
 export const ENABLE_BANK_TRANSFER_QR = false;
 
 export const zaloOaChatUrl = (oaId: string): string =>
